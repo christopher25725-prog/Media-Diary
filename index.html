@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Media Diary</title>
+<meta name="theme-color" content="#0d1015">
+<meta name="description" content="Christopher's books, games and TV shows in one place: one timeline and one year in review.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE  personal, warm, a little celebratory — three diaries meeting
+IDEA   a shared shelf: one strip of colour per medium, side by side
+PICTURE covers in a running timeline; the year as three coloured rhythms
+COLOUR night ground; amber = books, violet = games, teal = shows
+TYPE   Inter, heavy for numbers; LAYOUT one column, wide cards, stacks on phones
+*/
+:root{--bg:#0d1015;--bg2:#141920;--bg3:#1c232c;--bg4:#26303b;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--hi:#f1f4f8;--txt:#cdd5df;--mut:#8f9cad;
+--book:#f5b544;--game:#a78bfa;--show:#2dd4bf;--r:16px;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--txt);font:15.5px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh;
+background-image:radial-gradient(900px 500px at 8% -10%,rgba(245,181,68,.10),transparent 60%),radial-gradient(900px 520px at 55% -18%,rgba(167,139,250,.11),transparent 60%),radial-gradient(900px 520px at 100% -8%,rgba(45,212,191,.10),transparent 60%);background-attachment:fixed}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{position:sticky;top:0;z-index:20;background:rgba(13,16,21,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.hd{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--hi);text-decoration:none;font-size:17px;letter-spacing:-.01em;flex:none}
+.mark{display:flex;gap:3px;align-items:flex-end;height:22px}.mark i{width:6px;border-radius:2px;display:block}
+.mark i:nth-child(1){height:22px;background:var(--book)}.mark i:nth-child(2){height:16px;background:var(--game)}.mark i:nth-child(3){height:19px;background:var(--show)}
+nav.tabs{display:flex;gap:4px}
+nav.tabs a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--mut);font-weight:600;font-size:14.5px;flex:none}
+nav.tabs a.on{background:var(--bg3);color:var(--hi)}
+nav.tabs a:hover{color:var(--hi)}
+.hr{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--line2);background:var(--bg2);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--hi);min-height:38px;flex:none}
+.btn:hover{background:var(--bg3)}
+.btn.pri{background:var(--hi);color:#0d1015;border-color:transparent}
+.btn.sm{padding:6px 12px;min-height:32px;font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.dot{width:9px;height:9px;border-radius:3px;display:inline-block;flex:none}
+.d-book{background:var(--book)}.d-game{background:var(--game)}.d-show{background:var(--show)}
+main{padding:26px 0 70px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 6px;color:var(--hi);letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:21px;color:var(--hi);margin:34px 0 14px;letter-spacing:-.01em}
+.muted{color:var(--mut)}
+.lead{color:var(--mut);margin:0 0 20px;max-width:640px}
+/* filters */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 8px}
+.seg{display:flex;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px;overflow-x:auto;max-width:100%}
+.seg a{padding:7px 13px;border-radius:999px;text-decoration:none;color:var(--mut);font-weight:600;font-size:13.5px;display:inline-flex;gap:7px;align-items:center;flex:none;cursor:pointer}
+.seg a.on{background:var(--bg4);color:var(--hi)}
+.search{flex:1 1 220px;max-width:340px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:16px;outline:none}
+.search:focus{border-color:var(--line2)}
+/* now strip */
+.now{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.nowc{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;cursor:pointer}
+.nowc:hover{border-color:var(--line2)}
+.nowc .cov{width:42px;height:62px}
+.nowc b{display:block;color:var(--hi);font-size:14.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* timeline */
+.month{margin-top:30px}
+.mhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;position:sticky;top:62px;z-index:5;background:linear-gradient(var(--bg) 70%,transparent);padding:10px 0 8px}
+.mhead h3{margin:0;font-size:18px;color:var(--hi)}
+.mcount{display:flex;gap:12px;flex-wrap:wrap}
+.evs{display:flex;flex-direction:column;gap:8px}
+.ev{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:10px 14px 10px 10px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;position:relative;overflow:hidden}
+.ev::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.ev:hover{border-color:var(--line2);background:#171d25}
+.ev.book{--c:var(--book)}.ev.game{--c:var(--game)}.ev.show{--c:var(--show)}
+.cov{width:46px;height:68px;border-radius:7px;overflow:hidden;background:var(--bg3);flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:rgba(255,255,255,.75);text-align:center;padding:2px;line-height:1.1}
+.cov img{width:100%;height:100%;object-fit:cover;display:block}
+.evk{font-size:12.5px;color:var(--mut);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.evk .t{color:var(--c);font-weight:700}
+.evt{color:var(--hi);font-weight:650;font-size:15.5px;line-height:1.3;margin:2px 0 1px}
+.evs2{font-size:13.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.evr{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+.evr .muted{font-size:12.5px;white-space:nowrap}
+.sc{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;padding:0 8px;border-radius:8px;font-weight:800;font-size:14px;color:#fff;white-space:nowrap}
+.sc small{font-weight:600;opacity:.75;font-size:10.5px;margin-left:1px}
+.more{display:flex;justify-content:center;margin-top:24px}
+.empty{padding:40px;text-align:center;color:var(--mut);background:var(--bg2);border:1px dashed var(--line2);border-radius:var(--r)}
+/* year */
+.yhead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;justify-content:space-between}
+.bigyear{font-size:clamp(64px,13vw,128px);font-weight:800;line-height:.9;letter-spacing:-.05em;margin:0;background:linear-gradient(100deg,var(--book) 0%,var(--game) 50%,var(--show) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ysel{display:flex;gap:4px;overflow-x:auto;max-width:min(560px,100%);padding-bottom:4px;scrollbar-width:thin}
+.ysel a{flex:none}
+.ysel a{padding:6px 11px;border-radius:999px;text-decoration:none;color:var(--mut);font-weight:600;font-size:13.5px;border:1px solid transparent}
+.ysel a.on{border-color:var(--line2);color:var(--hi);background:var(--bg2)}
+.ysel a.off{opacity:.45}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:var(--c);opacity:.12}
+.stat.book{--c:var(--book)}.stat.game{--c:var(--game)}.stat.show{--c:var(--show)}
+.stat .lab{font-weight:700;color:var(--c);font-size:13.5px;display:flex;align-items:center;gap:8px}
+.stat .n{font-size:44px;font-weight:800;color:var(--hi);line-height:1.05;margin-top:6px;letter-spacing:-.03em}
+.stat .n small{font-size:15px;font-weight:600;color:var(--mut);letter-spacing:0;margin-left:6px}
+.stat .rest{color:var(--mut);font-size:13.5px;margin-top:4px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;color:var(--mut);font-size:14px}
+.facts b{color:var(--hi)}
+.rhythm{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px 12px}
+.rgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:170px}
+.rcol{display:flex;gap:3px;align-items:flex-end;height:100%;justify-content:center}
+.rcol i{display:block;width:30%;max-width:12px;border-radius:4px 4px 2px 2px;min-height:3px}
+.rcol i.z{opacity:.18}
+.rlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:8px;text-align:center;font-size:12px;color:var(--mut)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mut)}
+.hl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hlc{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.hlc:hover{border-color:var(--line2)}
+.hlimg{height:150px;background:var(--bg3);position:relative}
+.hlimg img{width:100%;height:100%;object-fit:cover;display:block}
+.hlimg .sc{position:absolute;right:10px;bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.hlb{padding:12px 14px 14px}
+.hlb .k{font-size:12.5px;font-weight:700;color:var(--c)}
+.hlb b{display:block;color:var(--hi);font-size:15.5px;line-height:1.3;margin-top:2px}
+.hlc.book{--c:var(--book)}.hlc.game{--c:var(--game)}.hlc.show{--c:var(--show)}
+.tops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.top{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.top h3{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px;color:var(--hi)}
+.trow{display:grid;grid-template-columns:18px 34px 1fr auto;gap:10px;align-items:center;padding:6px 4px;border-radius:10px;cursor:pointer}
+.trow:hover{background:var(--bg3)}
+.trow .cov{width:34px;height:50px;border-radius:5px}
+.trow .i{color:var(--mut);font-weight:700;font-size:13px;text-align:center}
+.trow b{display:block;color:var(--hi);font-size:14px;line-height:1.25;font-weight:600}
+.trow span.muted{font-size:12.5px}
+.mosaic{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.mosaic .cov{width:100%;height:auto;aspect-ratio:2/3;cursor:pointer;border:2px solid transparent;border-radius:8px}
+.mosaic .cov.book{border-color:rgba(245,181,68,.55)}.mosaic .cov.game{border-color:rgba(167,139,250,.6)}.mosaic .cov.show{border-color:rgba(45,212,191,.55)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(5,7,10,.7);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;backdrop-filter:blur(4px)}
+.modal.open{display:flex}
+.dlg{background:var(--bg2);border:1px solid var(--line2);border-radius:20px;width:min(720px,100%);max-height:88vh;overflow:auto;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.dlg.sm{width:min(430px,100%)}
+.dtop{display:flex;gap:18px;align-items:flex-start}
+.dtop .cov{width:96px;height:142px;border-radius:10px}
+.dtop h2{margin:4px 0 6px;font-size:24px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mut);font-size:13.5px;margin-top:6px}
+.review{margin-top:16px;color:var(--txt);font-size:15.5px}
+.review p{margin:0 0 12px;white-space:pre-wrap}
+.review .h{color:var(--hi);font-weight:700;margin:16px 0 6px}
+.eplist{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.ep{background:var(--bg3);border-radius:12px;padding:12px 14px}
+.ep .top2{display:flex;gap:10px;align-items:center}
+.ep b{color:var(--hi)}
+.ep p{margin:8px 0 0;white-space:pre-wrap;font-size:14.5px}
+.drow{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field input{background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:11px 13px;font-size:16px}
+.err{color:#ff8a8a;font-size:13.5px;min-height:18px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-top:12px}
+.cats div{background:var(--bg3);border-radius:10px;padding:7px 10px;font-size:13px}
+.cats b{color:var(--hi)}
+/* loading + footer */
+.loading{display:grid;gap:10px;max-width:420px;margin:60px auto;text-align:left}
+.lrow{display:flex;gap:10px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lrow .st{margin-left:auto;color:var(--mut);font-size:13px}
+.spin{width:14px;height:14px;border:2px solid var(--line2);border-top-color:var(--hi);border-radius:50%;animation:sp 1s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+footer{border-top:1px solid var(--line);padding:18px 0 calc(18px + env(safe-area-inset-bottom));color:var(--mut);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.src{display:flex;gap:14px;flex-wrap:wrap}
+/* diary switcher (same menu as in the three diaries) */
+.dsw-menu{position:fixed;z-index:9999;background:#151a21;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:6px;min-width:240px;box-shadow:0 18px 50px rgba(0,0,0,.55);font:500 14.5px/1.3 Inter,system-ui,sans-serif}
+.dsw-menu a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#e9edf2;text-decoration:none}
+.dsw-menu a:hover,.dsw-menu a.on{background:rgba(255,255,255,.07)}
+.dsw-menu i{width:12px;height:12px;border-radius:4px;flex:none}
+.dsw-menu small{display:block;color:#93a0b0;font-size:12px;margin-top:1px}
+@media (max-width:900px){.hl{grid-template-columns:repeat(2,minmax(0,1fr))}.tops{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .hd{gap:10px;height:56px}.brand span.bt{display:none}
+  nav.tabs a{padding:7px 11px;font-size:14px}
+  .mhead{top:56px}
+  .cards3{grid-template-columns:minmax(0,1fr)}
+  .stat .n{font-size:38px}
+  .ev{gap:11px;padding:9px 11px 9px 9px}
+  .cov{width:40px;height:60px}
+  .rgrid{height:130px;gap:3px}.rlab{gap:3px;font-size:10.5px}.rcol{gap:2px}.rcol i{width:28%}
+  .hlimg{height:120px}
+  .dtop .cov{width:76px;height:112px}
+  .dlg{padding:18px;border-radius:18px}
+  .modal{padding:10px;align-items:flex-end}
+  .dlg{max-height:92vh}
+  .search{max-width:none}
+  .btn.sync span,.bt2{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+  <a class="brand" href="#timeline"><span class="mark"><i></i><i></i><i></i></span><span class="bt">Media Diary</span></a>
+  <nav class="tabs" id="tabs"><a href="#timeline" data-p="timeline">Timeline</a><a href="#year" data-p="year">Year in review</a></nav>
+  <div class="hr">
+    <button class="btn sync" id="syncBtn" data-act="signin" hidden>☁ <span>Sign in</span></button>
+    <button class="btn" id="dswBtn" aria-label="Switch diary" aria-haspopup="menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.6"/><rect x="9" y="1" width="6" height="6" rx="1.6"/><rect x="1" y="9" width="6" height="6" rx="1.6"/><rect x="9" y="9" width="6" height="6" rx="1.6"/></svg><span class="bt2">Diaries</span></button>
+  </div>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap"><span class="src" id="src"></span><span style="margin-left:auto">Reads your Book, Video Game and Series Diaries. Nothing is changed in them.</span></div></footer>
+<div class="modal" id="modal"><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" async></script>
+<script>
+{
+"use strict";
+/* ---------------- where the three diaries live (next to this app on the same site) ---------------- */
+const APPS = {
+  book: {name: "Book Diary", url: "../Book-Diary/", word: "Books"},
+  game: {name: "Video Game Diary", url: "../Video-Game-Diary/", word: "Games"},
+  show: {name: "Series Diary", url: "../Series-Diary/", word: "Shows"}
+};
+const CLOUD = {url: "https://marpfyvhlhpksjqcbttw.supabase.co", key: "sb_publishable_IDoJHrp9nDGjN4F286FeUQ_z-XlJlaS"};
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+const fmt = v => v == null ? "–" : (Math.abs(v - Math.round(v)) < .05 ? String(Math.round(v)) : v.toFixed(1));
+const hue = v10 => Math.max(0, Math.min(125, (v10 - 1) / 9 * 125));
+const scol = v10 => v10 == null ? "var(--bg4)" : `hsl(${hue(v10)} 60% 38%)`;
+const words = t => (String(t || "").match(/\S+/g) || []).length;
+const dayStr = iso => `${+iso.slice(8, 10)} ${MON[+iso.slice(5, 7) - 1]}`;
+const fullDay = iso => `${+iso.slice(8, 10)} ${MON[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}`;
+const isoOk = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
+const pad = n => String(n).padStart(2, "0");
+const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+function gradient(t) { let h = 0; for (const ch of String(t)) h = (h * 31 + ch.charCodeAt(0)) % 360; return `linear-gradient(160deg,hsl(${h} 35% 32%),hsl(${(h + 40) % 360} 40% 15%))`; }
+function cover(src, title, cls = "") {
+  return `<div class="cov ${cls}" style="background:${gradient(title)}" data-t="${esc(String(title).slice(0, 22))}">${src ? `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.parentNode.textContent=this.parentNode.dataset.t">` : esc(String(title).slice(0, 22))}</div>`;
+}
+function scoreHTML(it) {
+  if (it.score10 == null) return "";
+  return `<span class="sc" style="background:${scol(it.score10)}">${esc(it.scoreText)}</span>`;
+}
+
+/* ---------------- reading what's stored on this device (never creating anything) ---------------- */
+function lsJSON(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+async function idbGet(name, store, key) {
+  try {
+    if (!indexedDB.databases) return null;
+    const list = await indexedDB.databases();
+    if (!list.some(d => d.name === name)) return null;
+    return await new Promise(res => {
+      const r = indexedDB.open(name);
+      r.onupgradeneeded = e => { try { e.target.transaction.abort(); } catch (x) {} res(null); };
+      r.onerror = () => res(null);
+      r.onblocked = () => res(null);
+      r.onsuccess = () => {
+        const db = r.result;
+        try {
+          if (!db.objectStoreNames.contains(store)) { db.close(); return res(null); }
+          const q = db.transaction(store, "readonly").objectStore(store).get(key);
+          q.onsuccess = () => { res(q.result ?? null); db.close(); };
+          q.onerror = () => { res(null); db.close(); };
+        } catch (e) { db.close(); res(null); }
+      };
+    });
+  } catch (e) { return null; }
+}
+async function getText(url) {
+  const r = await fetch(url, {cache: "no-cache"});
+  if (!r.ok) throw new Error(r.status + " for " + url);
+  return r.text();
+}
+
+/* ---------------- your account (the same sign-in as the three diaries) ---------------- */
+const Cloud = {
+  client: null, user: null, ok: false,
+  async init() {
+    for (let i = 0; i < 50 && !(window.supabase && window.supabase.createClient); i++) await new Promise(r => setTimeout(r, 100));
+    if (!(window.supabase && window.supabase.createClient)) return;
+    this.client = window.supabase.createClient(CLOUD.url, CLOUD.key, {auth: {persistSession: true, autoRefreshToken: true, storageKey: "vgd-cloud-auth"}});
+    this.ok = true;
+    try { const {data} = await this.client.auth.getSession(); this.user = data.session ? data.session.user : null; } catch (e) { this.user = null; }
+  },
+  async rows() {
+    const out = new Map();
+    for (let from = 0; ; from += 1000) {
+      const {data, error} = await this.client.from("diary_items").select("key,data").range(from, from + 999);
+      if (error) throw error;
+      for (const r of data) out.set(r.key, r.data);
+      if (data.length < 1000) break;
+    }
+    return out;
+  }
+};
+
+/* ---------------- turning each diary into one list of things that happened ---------------- */
+let EV = [], NOW = [], SRC = {}, LOADED = false;
+const view = {f: "all", q: "", months: 8, year: null};
+
+function bookItems(base, journal) {
+  const norm = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim();
+  const key = b => norm(b.title) + "|" + norm(b.author);
+  journal = journal || {};
+  const deleted = new Set(journal.deleted || []), edits = journal.edits || {};
+  const baseKeys = new Set(base.entries.map(key));
+  const entries = [
+    ...base.entries.filter(b => !deleted.has(b.title)).map(b => ({...b, ...(edits[b.title] || {}), author: (edits[b.title] || {}).author || b.author})),
+    ...(journal.books || []).filter(b => !baseKeys.has(key(b)))
+  ];
+  const img = b => { const s = (b.images || [])[0]; if (!s) return null; return /^(https?:|data:)/.test(s) ? s : APPS.book.url + s; };
+  const out = [];
+  for (const b of entries) {
+    const r = typeof b.rating === "number" ? b.rating : (b.rating != null && b.rating !== "" ? Number(b.rating) : null);
+    const it = {app: "book", type: "finish", title: b.title, sub: [b.author, b.kind && b.kind !== "Book" ? b.kind : "", b.pages ? b.pages + " pages" : ""].filter(Boolean).join(" · "),
+      img: img(b), score10: Number.isFinite(r) ? r : null, scoreText: Number.isFinite(r) ? fmt(r) : "", raw: b, pages: Number(b.pages) || 0,
+      words: words((b.body || []).join(" "))};
+    const reading = b.status ? b.status === "reading" : !!(b.start && !b.end && r == null);
+    if (reading) { NOW.push({...it, type: "reading", date: b.start || null}); continue; }
+    if (isoOk(b.end)) out.push({...it, date: b.end, year: +b.end.slice(0, 4)});
+    else if (b.year && (b.status === "finished" || r != null)) out.push({...it, date: null, year: +b.year});
+  }
+  return out;
+}
+function gameDates(g) {
+  const year = parseInt(g.year);
+  const toks = [];
+  for (const p of (g.paragraphs || []).slice(0, 3)) {
+    if (/^\s*playtime/i.test(p) || /^\s*\(?\d+\s*\/\s*\d+\)?\s*$/.test(p)) continue;
+    for (const m of String(p).matchAll(/(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?/g)) {
+      const d = +m[1], mo = +m[2]; let y = m[3] ? +m[3] : null; if (y && y < 100) y += 2000;
+      if (d >= 1 && d <= 31 && mo >= 1 && mo <= 12) toks.push({d, mo, y});
+    }
+    if (toks.length) break;
+  }
+  if (!toks.length || !year) return {start: null, end: null};
+  const e = toks[toks.length - 1], s = toks[0];
+  const ey = e.y || year, sy = s.y || (s.mo > e.mo ? ey - 1 : ey);
+  return {start: `${sy}-${pad(s.mo)}-${pad(s.d)}`, end: `${ey}-${pad(e.mo)}-${pad(e.d)}`};
+}
+function gameItems(base, reviews, drafts) {
+  const out = [];
+  const add = (g, extra) => {
+    const sc = Number(g.score);
+    out.push({app: "game", type: "finish", title: g.title, img: g.img,
+      sub: [g.status && g.status !== "Finished" ? g.status : "", g.hours ? g.hours + " h" : "", g.replay ? "Replay" : ""].filter(Boolean).join(" · "),
+      score10: Number.isFinite(sc) && sc > 0 ? sc / 10 : null, scoreText: Number.isFinite(sc) && sc > 0 ? String(Math.round(sc)) : "",
+      hours: Number(g.hours) || 0, raw: g, words: words((g.paragraphs || []).join(" ")), ...extra});
+  };
+  for (const g of base.games || []) {
+    if (g.parent != null && g.children == null && false) continue;
+    const {start, end} = gameDates(g);
+    const img = (g.images || [])[0];
+    const hours = parseFloat(g.hours);
+    const item = {title: g.title, score: g.score, status: g.status, hours: Number.isFinite(hours) ? Math.round(hours * 10) / 10 : null, img: img ? (/^(https?:|data:)/.test(img) ? img : APPS.game.url + img) : null,
+      paragraphs: g.paragraphs || [], categories: g.categories || {}, start, end};
+    add(item, end ? {date: end, year: +end.slice(0, 4)} : {date: null, year: parseInt(g.year)});
+  }
+  for (const r of reviews || []) {
+    if (!r || r.deleted || r.removed || !r.title) continue;
+    const photo = (r.photos || []).find(p => p.slot === "cover") || (r.photos || [])[0];
+    const item = {title: r.title, score: r.score, status: r.status, hours: r.hours, img: photo ? photo.src : null,
+      paragraphs: String(r.text || "").split(/\n\s*\n/).map(s => s.trim()).filter(Boolean), categories: r.categories || {},
+      start: isoOk(r.startDate) ? r.startDate : null, end: isoOk(r.date) ? r.date : null, replay: !!r.replayOf || (r.revisitType && r.revisitType !== "review")};
+    add(item, item.end ? {date: item.end, year: +item.end.slice(0, 4)} : {date: null, year: +(String(r.updated || "").slice(0, 4)) || null});
+  }
+  for (const d of drafts || []) if (d && !d.removed && d.title) NOW.push({app: "game", type: "draft", title: d.title, sub: "Review in progress", img: ((d.photos || [])[0] || {}).src || null, raw: d});
+  return out;
+}
+function showItems(shows, images, userImages) {
+  const out = [];
+  const imgOf = ref => !ref ? null : /^(https?:|data:)/.test(ref) ? ref : (userImages[ref] || images[ref] || null);
+  const toIso = d => d && d.y && d.m && d.d ? `${d.y}-${pad(d.m)}-${pad(d.d)}` : null;
+  for (const s of shows) {
+    const poster = imgOf(s.poster);
+    const days = new Map();
+    s.seasons.forEach((se, si) => (se.episodes || []).forEach(e => {
+      const logs = [];
+      if (isoOk(e.d) && (e.r != null || e.rev)) logs.push({r: e.r, d: e.d, rev: e.rev, re: (e.watches || []).length > 0});
+      (e.watches || []).forEach((w, k) => { if (isoOk(w.d)) logs.push({r: w.r, d: w.d, rev: w.rev, re: k > 0}); });
+      for (const l of logs) {
+        if (!days.has(l.d)) days.set(l.d, []);
+        days.get(l.d).push({se: se.label, si, n: e.n, t: e.t, r: l.r, rev: l.rev, re: l.re});
+      }
+    }));
+    for (const [d, eps] of days) {
+      eps.sort((a, b) => a.si - b.si || a.n - b.n);
+      const rs = eps.map(e => e.r).filter(v => typeof v === "number"), av = mean(rs);
+      const short = l => String(l).replace(/^Season\s*/i, "S");
+      const span = eps.length === 1 ? `${short(eps[0].se)} E${eps[0].n}${eps[0].t ? " · " + eps[0].t : ""}` : `${short(eps[0].se)} E${eps[0].n} – ${short(eps[eps.length - 1].se)} E${eps[eps.length - 1].n}`;
+      out.push({app: "show", type: "eps", title: s.title, sub: (eps.length > 1 ? eps.length + " episodes · " : "") + span, img: poster, date: d, year: +d.slice(0, 4),
+        score10: av, scoreText: av == null ? "" : fmt(av), eps, show: s, count: eps.length, words: eps.reduce((n, e) => n + words(e.rev), 0)});
+    }
+    const st = toIso(s.dates && s.dates.start), en = toIso(s.dates && s.dates.end);
+    const sr = typeof s.rating === "number" ? s.rating : null;
+    if (en) out.push({app: "show", type: "showEnd", title: s.title, sub: "Finished the show", img: poster, date: en, year: +en.slice(0, 4), score10: sr, scoreText: sr == null ? "" : fmt(sr), show: s});
+    if (st) out.push({app: "show", type: "showStart", title: s.title, sub: "Started watching", img: poster, date: st, year: +st.slice(0, 4), show: s});
+    if (s.status === "Watching") NOW.push({app: "show", type: "watching", title: s.title, sub: "Watching", img: poster, show: s, date: [...days.keys()].sort().pop() || st || null});
+  }
+  return out;
+}
+
+/* ---------------- loading ---------------- */
+function loadingScreen(state) {
+  const row = (k, label) => { const s = state[k]; return `<div class="lrow"><span class="dot d-${k}"></span>${label}<span class="st">${s === "done" ? "✓" : s === "fail" ? "couldn't load" : `<span class="spin"></span>`}</span></div>`; };
+  $("#app").innerHTML = `<div class="loading"><h1 style="font-size:28px">Opening your diaries…</h1>${row("book", "Book Diary")}${row("game", "Video Game Diary")}${row("show", "Series Diary")}<p class="muted" style="font-size:13.5px">The first time this takes a moment. After that it's quick and works offline.</p></div>`;
+}
+async function load() {
+  const state = {book: "", game: "", show: ""};
+  if (!LOADED) loadingScreen(state);
+  const step = (k, p) => p.then(v => { state[k] = "done"; if (!LOADED) loadingScreen(state); return v; }, e => { state[k] = "fail"; if (!LOADED) loadingScreen(state); console.warn(k, e); return null; });
+  const bookP = step("book", getText(APPS.book.url + "data.js").then(t => JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1))));
+  const gameP = step("game", getText(APPS.game.url + "index.html").then(t => {
+    const a = t.indexOf('Promise.resolve({"games"'), b = t.indexOf("}).then(async d=>{D=hydrateJournalAssets", a);
+    if (a < 0 || b < 0) throw new Error("game data not found");
+    return JSON.parse(t.slice(a + 16, b + 1));
+  }));
+  const showP = step("show", getText(APPS.show.url + "index.html").then(t => {
+    const grab = id => { const tag = `<script id="${id}" type="application/json">`, a = t.indexOf(tag); if (a < 0) return null; const b = t.indexOf("</" + "script>", a); return JSON.parse(t.slice(a + tag.length, b)); };
+    const seed = grab("seed"); if (!seed) throw new Error("series data not found");
+    return {seed, images: grab("images") || {}};
+  }));
+  const cloudP = Cloud.init();
+  const [bookBase, gameBase, showBase] = await Promise.all([bookP, gameP, showP]);
+  await cloudP;
+  $("#syncBtn").hidden = !Cloud.ok;
+  $("#syncBtn").innerHTML = Cloud.user ? `☁ <span>Synced</span>` : `☁ <span>Sign in</span>`;
+  let rows = null;
+  if (Cloud.user) { try { rows = await Cloud.rows(); } catch (e) { console.warn("account", e); } }
+  const has = p => rows && [...rows.keys()].some(k => k.startsWith(p));
+  EV = []; NOW = []; SRC = {};
+  // books
+  if (bookBase) {
+    let journal = null;
+    if (has("book:")) {
+      journal = {books: [], edits: {}, deleted: []};
+      const st = rows.get("book:state"); if (st && Array.isArray(st.deleted)) journal.deleted = st.deleted;
+      for (const [k, d] of rows) { if (k.startsWith("book:entry:") && d && d.book) journal.books.push(d.book); else if (k.startsWith("book:edit:") && d && d.title) journal.edits[d.title] = d.changes || {}; }
+      SRC.book = "account";
+    } else { journal = lsJSON("book-diary-custom-v1"); SRC.book = journal ? "device" : "file"; }
+    EV.push(...bookItems(bookBase, journal));
+  } else SRC.book = "missing";
+  // games
+  if (gameBase) {
+    let reviews = [], drafts = [];
+    if (has("review:") || has("draft:")) {
+      for (const [k, d] of rows) { if (k.startsWith("review:") && d && !d.removed) reviews.push(d); else if (k.startsWith("draft:") && d && !d.removed) drafts.push(d); }
+      SRC.game = "account";
+    } else {
+      const doc = await idbGet("vgd-personal-diary-v1", "documents", "journal");
+      if (doc) { reviews = doc.reviews || []; drafts = doc.drafts || []; SRC.game = "device"; } else SRC.game = "file";
+    }
+    EV.push(...gameItems(gameBase, reviews, drafts));
+  } else SRC.game = "missing";
+  // shows
+  if (showBase) {
+    let shows = showBase.seed.shows, userImages = {};
+    if (has("series:")) {
+      const st = rows.get("series:state"), byId = {};
+      for (const [k, d] of rows) if (k.startsWith("series:show:") && d && d.show) byId[k.slice(12)] = d.show;
+      const seedById = Object.fromEntries(shows.map(s => [s.id, s]));
+      const order = st && Array.isArray(st.order) ? st.order : Object.keys(byId);
+      shows = order.map(id => byId[id] || seedById[id]).filter(Boolean);
+      for (const id of Object.keys(byId)) if (!order.includes(id)) shows.push(byId[id]);
+      SRC.show = "account";
+    } else {
+      const local = (await idbGet("series-diary", "kv", "db")) || lsJSON("sd-db");
+      if (local && Array.isArray(local.shows)) { shows = local.shows; userImages = local.userImages || {}; SRC.show = "device"; } else SRC.show = "file";
+    }
+    EV.push(...showItems(shows, showBase.images, userImages));
+  } else SRC.show = "missing";
+  const key = it => it.date || (it.year ? it.year + "-00-00" : "0000");
+  EV.sort((a, b) => key(b).localeCompare(key(a)));
+  EV.forEach((it, i) => it.i = i);
+  NOW.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  NOW.forEach((it, i) => it.ni = i);
+  LOADED = true;
+  footer();
+  render();
+}
+function footer() {
+  const word = {account: "from your account", device: "from this device", file: "file data only", missing: "couldn't be opened"};
+  $("#src").innerHTML = Object.keys(APPS).map(k => `<span class="chip"><span class="dot d-${k}"></span>${esc(APPS[k].word)}: ${word[SRC[k]] || "…"}</span>`).join("");
+}
+
+/* ---------------- pages ---------------- */
+function filtered() {
+  const q = view.q.trim().toLowerCase();
+  return EV.filter(it => (view.f === "all" || it.app === view.f) && (!q || (it.title + " " + (it.sub || "")).toLowerCase().includes(q)));
+}
+function evHTML(it) {
+  const what = {finish: it.app === "book" ? "Finished reading" : (it.raw && /dnf/i.test(it.raw.status || "") ? "Stopped playing" : "Finished playing"), eps: "Watched", showEnd: "Finished the show", showStart: "Started watching"}[it.type] || "";
+  const kind = it.app === "book" ? ((it.raw && it.raw.kind) || "Book") : it.app === "game" ? "Game" : "Show";
+  return `<div class="ev ${it.app}" data-act="open" data-i="${it.i}" tabindex="0" role="button">
+    ${cover(it.img, it.title)}
+    <div><div class="evk"><span class="t">${esc(what)}</span><span>· ${esc(kind)}</span></div>
+      <div class="evt">${esc(it.title)}</div>${it.sub && it.type !== "showStart" && it.type !== "showEnd" ? `<div class="evs2">${esc(it.sub)}</div>` : ""}</div>
+    <div class="evr">${scoreHTML(it)}<span class="muted">${it.date ? dayStr(it.date) : ""}</span></div></div>`;
+}
+function pageTimeline() {
+  const list = filtered();
+  const groups = [];
+  for (const it of list) {
+    const g = it.date ? it.date.slice(0, 7) : (it.year || "?") + "-00";
+    if (!groups.length || groups[groups.length - 1].k !== g) groups.push({k: g, items: []});
+    groups[groups.length - 1].items.push(it);
+  }
+  const shown = groups.slice(0, view.months);
+  const nowAll = NOW.filter(n => view.f === "all" || n.app === view.f), now = view.nowAll ? nowAll : nowAll.slice(0, 8);
+  const counts = items => {
+    const b = items.filter(x => x.app === "book").length, g = items.filter(x => x.app === "game").length;
+    const e = items.filter(x => x.type === "eps").reduce((n, x) => n + x.count, 0);
+    return [b ? `<span class="chip"><span class="dot d-book"></span>${b} book${b > 1 ? "s" : ""}</span>` : "", g ? `<span class="chip"><span class="dot d-game"></span>${g} game${g > 1 ? "s" : ""}</span>` : "", e ? `<span class="chip"><span class="dot d-show"></span>${e} episode${e > 1 ? "s" : ""}</span>` : ""].join("");
+  };
+  const title = k => { const [y, m] = k.split("-"); return m === "00" ? `${y} · no exact date` : `${MONTHS[+m - 1]} ${y}`; };
+  return `<h1>Timeline</h1><p class="lead">Everything you finished, played and watched, across all three diaries.</p>
+    ${now.length && !view.q ? `<h2 style="margin-top:20px">Right now</h2><div class="now">${now.map(n => `<a class="nowc" data-act="openNow" data-i="${n.ni}">${cover(n.img, n.title)}<div><span class="chip"><span class="dot d-${n.app}"></span>${esc(n.type === "reading" ? "Reading" : n.type === "draft" ? "Review in progress" : "Watching")}</span><b>${esc(n.title)}</b>${n.date ? `<span class="muted" style="font-size:12.5px">${n.type === "reading" ? "since" : "last"} ${esc(fullDay(n.date))}</span>` : ""}</div></a>`).join("")}</div>${nowAll.length > 8 ? `<div style="margin-top:10px"><button class="btn sm" data-act="nowAll">${view.nowAll ? "Show fewer" : "Show all " + nowAll.length}</button></div>` : ""}` : ""}
+    <div class="bar"><div class="seg">${[["all", "All"], ["book", "Books"], ["game", "Games"], ["show", "Shows"]].map(([k, l]) => `<a data-act="filter" data-f="${k}" class="${view.f === k ? "on" : ""}">${k !== "all" ? `<span class="dot d-${k}"></span>` : ""}${l}</a>`).join("")}</div>
+      <input class="search" id="q" type="search" placeholder="Search titles" value="${esc(view.q)}" autocomplete="off" aria-label="Search titles"></div>
+    ${shown.length ? shown.map(g => `<section class="month"><div class="mhead"><h3>${esc(title(g.k))}</h3><div class="mcount">${counts(g.items)}</div></div><div class="evs">${g.items.map(evHTML).join("")}</div></section>`).join("")
+      : `<div class="empty">Nothing here${view.q ? " for “" + esc(view.q) + "”" : ""}.</div>`}
+    ${groups.length > view.months ? `<div class="more"><button class="btn" data-act="moreMonths">Show earlier months</button></div>` : ""}`;
+}
+function yearsWithData() { return [...new Set(EV.map(e => e.year).filter(y => y && y > 1900))].sort((a, b) => b - a); }
+function pageYear(yArg) {
+  const years = yearsWithData();
+  if (!years.length) return `<div class="empty">Nothing logged yet.</div>`;
+  const cur = new Date().getFullYear();
+  const y = yArg && years.includes(+yArg) ? +yArg : (years.includes(cur) && EV.filter(e => e.year === cur).length > 5 ? cur : years[0]);
+  view.year = y;
+  const inY = EV.filter(e => e.year === y);
+  const books = inY.filter(e => e.app === "book"), games = inY.filter(e => e.app === "game");
+  const days = inY.filter(e => e.type === "eps"), epCount = days.reduce((n, d) => n + d.count, 0);
+  const showsWatched = new Map(); days.forEach(d => { const k = d.show.id; if (!showsWatched.has(k)) showsWatched.set(k, {show: d.show, img: d.img, rs: [], n: 0, first: d.date}); const x = showsWatched.get(k); x.n += d.count; d.eps.forEach(e => { if (typeof e.r === "number") x.rs.push(e.r); }); if (d.date < x.first) x.first = d.date; });
+  const ended = inY.filter(e => e.type === "showEnd");
+  const pages = books.reduce((n, b) => n + b.pages, 0), hours = games.reduce((n, g) => n + g.hours, 0);
+  const revWords = books.reduce((n, b) => n + b.words, 0) + games.reduce((n, g) => n + g.words, 0) + days.reduce((n, d) => n + d.words, 0);
+  // month rhythm
+  const per = {book: Array(12).fill(0), game: Array(12).fill(0), show: Array(12).fill(0)};
+  for (const e of inY) if (e.date) { const m = +e.date.slice(5, 7) - 1; if (e.app === "book") per.book[m]++; else if (e.app === "game" && e.type === "finish") per.game[m]++; else if (e.type === "eps") per.show[m] += e.count; }
+  const mx = k => Math.max(1, ...per[k]);
+  const rcol = m => ["book", "game", "show"].map(k => `<i class="${per[k][m] ? "" : "z"}" style="height:${per[k][m] ? Math.max(6, per[k][m] / mx(k) * 100) : 3}%;background:var(--${k})" title="${MONTHS[m]}: ${per[k][m]} ${k === "show" ? "episodes" : k === "book" ? "books" : "games"}"></i>`).join("");
+  // streak + busiest
+  const act = [...new Set(inY.filter(e => e.date).map(e => e.date))].sort();
+  let best = 0, run = 0, prev = null, bestEnd = null;
+  for (const d of act) { const t = Date.parse(d); run = prev != null && t - prev <= 86400000 * 1.5 ? run + 1 : 1; prev = t; if (run > best) { best = run; bestEnd = d; } }
+  const monthTot = Array.from({length: 12}, (_, m) => per.book[m] + per.game[m] + per.show[m]);
+  const busy = monthTot.indexOf(Math.max(...monthTot));
+  // best of
+  const topB = [...books].filter(b => b.score10 != null).sort((a, b) => b.score10 - a.score10 || (b.date || "").localeCompare(a.date || "")).slice(0, 5);
+  const topG = [...games].filter(g => g.score10 != null).sort((a, b) => b.score10 - a.score10).slice(0, 5);
+  const topS = [...showsWatched.values()].filter(x => x.rs.length >= 3).map(x => ({...x, avg: mean(x.rs)})).sort((a, b) => b.avg - a.avg).slice(0, 5);
+  const allEps = days.flatMap(d => d.eps.filter(e => typeof e.r === "number").map(e => ({...e, d: d.date, show: d.show, img: d.img, di: d.i})));
+  const topE = allEps.sort((a, b) => b.r - a.r || (b.rev || "").length - (a.rev || "").length)[0];
+  const row = (i, it, sub, sc, act) => `<div class="trow" data-act="${act || "open"}" data-i="${it.i}">${`<span class="i">${i + 1}</span>`}${cover(it.img, it.title)}<div><b>${esc(it.title)}</b><span class="muted">${esc(sub)}</span></div>${sc}</div>`;
+  const pill = (v10, txt) => `<span class="sc" style="background:${scol(v10)}">${esc(txt)}</span>`;
+  const hlCard = (cls, k, it, txt, sc, act, data) => it ? `<div class="hlc ${cls}" data-act="${act}" ${data}><div class="hlimg">${it.img ? `<img src="${esc(it.img)}" alt="" loading="lazy" onerror="this.remove()">` : `<div style="width:100%;height:100%;background:${gradient(it.title)}"></div>`}${sc}</div><div class="hlb"><div class="k">${esc(k)}</div><b>${esc(txt)}</b></div></div>` : "";
+  const showDay = x => days.find(d => d.show.id === x.show.id);
+  const mosaic = [...books, ...games.filter(g => g.type === "finish"), ...[...showsWatched.values()].map(x => ({...showDay(x), title: x.show.title, img: x.img, date: x.first}))]
+    .sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
+  const stat = (k, label, n, unit, rest) => `<div class="stat ${k}"><div class="lab"><span class="dot d-${k}"></span>${label}</div><div class="n">${n}<small>${unit}</small></div><div class="rest">${rest}</div></div>`;
+  const dnf = games.filter(g => g.raw && /dnf/i.test(g.raw.status || "")).length;
+  return `<div class="yhead"><div><div class="muted" style="font-weight:600">Your year in books, games and shows</div><h1 class="bigyear">${y}</h1></div>
+      <div class="ysel">${years.map(x => `<a href="#year-${x}" class="${x === y ? "on" : ""}">${x}</a>`).join("")}</div></div>
+    <div class="cards3">
+      ${stat("book", "Books", books.length, books.length === 1 ? "finished" : "finished", pages ? pages.toLocaleString("en-GB") + " pages" + (topB[0] ? " · avg " + fmt(mean(books.filter(b => b.score10 != null).map(b => b.score10))) : "") : books.length ? "" : "No books this year")}
+      ${stat("game", "Games", games.length, games.length === 1 ? "played" : "played", (hours ? Math.round(hours).toLocaleString("en-GB") + " hours" : games.length ? "" : "No games this year") + (dnf ? ` · ${dnf} dropped` : ""))}
+      ${stat("show", "Shows", epCount.toLocaleString("en-GB"), "episodes", showsWatched.size ? `${showsWatched.size} show${showsWatched.size > 1 ? "s" : ""}${ended.length ? ` · ${ended.length} finished` : ""}` : "No episodes logged this year")}
+    </div>
+    <div class="facts">${revWords ? `<span><b>${revWords.toLocaleString("en-GB")}</b> words of reviews</span>` : ""}${best > 1 ? `<span><b>${best}-day</b> streak, ending ${esc(fullDay(bestEnd))}</span>` : ""}${monthTot[busy] ? `<span>Busiest month: <b>${MONTHS[busy]}</b></span>` : ""}${act.length ? `<span><b>${act.length}</b> days with something finished or watched</span>` : ""}</div>
+    <h2>Month by month</h2>
+    <div class="rhythm"><div class="rgrid">${Array.from({length: 12}, (_, m) => `<div class="rcol">${rcol(m)}</div>`).join("")}</div>
+      <div class="rlab">${MON.map(m => `<span>${m}</span>`).join("")}</div>
+      <div class="legend"><span class="chip"><span class="dot d-book"></span>Books finished</span><span class="chip"><span class="dot d-game"></span>Games played</span><span class="chip"><span class="dot d-show"></span>Episodes watched</span><span>Each colour has its own scale — tap a bar for the number.</span></div></div>
+    ${topB[0] || topG[0] || topS[0] || topE ? `<h2>The best of ${y}</h2><div class="hl">
+      ${hlCard("book", "Book of the year", topB[0], topB[0] && topB[0].title, topB[0] ? pill(topB[0].score10, topB[0].scoreText) : "", "open", topB[0] ? `data-i="${topB[0].i}"` : "")}
+      ${hlCard("game", "Game of the year", topG[0], topG[0] && topG[0].title, topG[0] ? pill(topG[0].score10, topG[0].scoreText) : "", "open", topG[0] ? `data-i="${topG[0].i}"` : "")}
+      ${topS[0] ? hlCard("show", "Show of the year", {img: topS[0].img, title: topS[0].show.title}, topS[0].show.title, pill(topS[0].avg, fmt(topS[0].avg)), "open", `data-i="${showDay(topS[0]).i}"`) : ""}
+      ${topE ? hlCard("show", "Episode of the year", {img: topE.img, title: topE.show.title}, `${topE.t || "Episode " + topE.n} · ${topE.show.title}`, pill(topE.r, fmt(topE.r)), "open", `data-i="${topE.di}"`) : ""}
+    </div>` : ""}
+    <div class="tops" style="margin-top:12px">
+      <div class="top"><h3><span class="dot d-book"></span>Top books</h3>${topB.map((b, i) => row(i, b, (b.raw.author || "") + (b.date ? " · " + dayStr(b.date) : ""), pill(b.score10, b.scoreText))).join("") || `<p class="muted">No rated books this year.</p>`}</div>
+      <div class="top"><h3><span class="dot d-game"></span>Top games</h3>${topG.map((g, i) => row(i, g, (g.hours ? g.hours + " h" : "") + (g.date ? (g.hours ? " · " : "") + dayStr(g.date) : ""), pill(g.score10, g.scoreText))).join("") || `<p class="muted">No games this year.</p>`}</div>
+      <div class="top"><h3><span class="dot d-show"></span>Top shows <span class="muted" style="font-weight:500;font-size:12.5px">3+ episodes</span></h3>${topS.map((x, i) => row(i, {...showDay(x), title: x.show.title, img: x.img}, x.n + " episodes", pill(x.avg, fmt(x.avg)))).join("") || `<p class="muted">No shows this year.</p>`}</div>
+    </div>
+    ${mosaic.length ? `<h2>Everything from ${y}</h2><p class="muted" style="margin:-6px 0 12px">In the order you finished or started them. Amber = books, violet = games, teal = shows.</p><div class="mosaic">${mosaic.map(it => `<div data-act="open" data-i="${it.i}" title="${esc(it.title)}">${cover(it.img, it.title, it.app)}</div>`).join("")}</div>` : ""}
+    <h2>Dig deeper</h2><div class="links"><a class="btn" href="${APPS.book.url}"><span class="dot d-book"></span>Book Diary</a><a class="btn" href="${APPS.game.url}"><span class="dot d-game"></span>Video Game Diary · Year in Review</a><a class="btn" href="${APPS.show.url}#year-${y}"><span class="dot d-show"></span>Series Diary · ${y} in review</a></div>`;
+}
+
+/* ---------------- detail window ---------------- */
+function openModal(html, cls = "") { const d = $("#dlg"); d.className = "dlg " + cls; d.innerHTML = html; $("#modal").classList.add("open"); d.scrollTop = 0; }
+function closeModal() { $("#modal").classList.remove("open"); }
+function paras(list) {
+  return (list || []).map(p => { const t = String(p).trim(); if (!t) return ""; if (/^[A-Z][\w &'-]{1,30}:$/.test(t)) return `<div class="h">${esc(t.slice(0, -1))}</div>`; if (/^\(\d+\s*\/\s*\d+\)$/.test(t)) return ""; return `<p>${esc(t)}</p>`; }).join("");
+}
+function detail(it) {
+  const head = (meta, extra = "") => `<div class="dtop">${cover(it.img, it.title)}<div style="flex:1"><div class="chip"><span class="dot d-${it.app}"></span>${esc(APPS[it.app].name)}</div><h2>${esc(it.title)}</h2>${it.score10 != null ? scoreHTML(it) : ""}<div class="meta">${meta.filter(Boolean).map(m => `<span>${esc(m)}</span>`).join("")}</div>${extra}</div></div>`;
+  let body = "", link = APPS[it.app].url;
+  if (it.app === "book") {
+    const b = it.raw;
+    body = head([b.author, b.kind, b.pages ? b.pages + " pages" : "", b.start && b.end ? `${fullDay(b.start)} – ${fullDay(b.end)}` : b.end ? fullDay(b.end) : b.start ? "since " + fullDay(b.start) : ""]) + `<div class="review">${paras(b.body) || `<p class="muted">No review written.</p>`}</div>`;
+  } else if (it.app === "game") {
+    const g = it.raw, cats = Object.entries(g.categories || {}).filter(([, v]) => Array.isArray(v));
+    body = head([g.status, g.hours ? g.hours + " hours" : "", g.start && g.end && g.start !== g.end ? `${fullDay(g.start)} – ${fullDay(g.end)}` : g.end ? fullDay(g.end) : it.year ? String(it.year) : "", g.replay ? "Replay" : ""],
+      cats.length ? `<div class="cats">${cats.map(([k, v]) => `<div>${esc(k)} <b>${esc(v[0])}</b><span class="muted">/${esc(v[1])}</span></div>`).join("")}</div>` : "") +
+      `<div class="review">${paras((g.paragraphs || []).filter((p, i) => !(i < 3 && (/^\s*playtime/i.test(p) || /^\s*\d{1,2}\.\d{1,2}/.test(p))))) || `<p class="muted">No review written.</p>`}</div>`;
+  } else {
+    link = APPS.show.url + "#show-" + encodeURIComponent(it.show.id);
+    if (it.type === "eps") body = head([fullDay(it.date), it.count + (it.count > 1 ? " episodes" : " episode")]) + `<div class="eplist">${it.eps.map(e => `<div class="ep"><div class="top2">${typeof e.r === "number" ? `<span class="sc" style="background:${scol(e.r)}">${fmt(e.r)}</span>` : ""}<div><b>${esc(e.t || "Episode " + e.n)}</b><div class="muted" style="font-size:12.5px">${esc(e.se)} · Episode ${e.n}${e.re ? " · rewatch" : ""}</div></div></div>${e.rev ? `<p>${esc(e.rev)}</p>` : ""}</div>`).join("")}</div>`;
+    else body = head([it.type === "showEnd" ? "Finished " + fullDay(it.date) : "Started " + fullDay(it.date), it.show.status, (it.show.genres || []).join(", ")]) + `<div class="review">${paras((it.show.thoughts || []).map(b => b && b.x).filter(Boolean)) || ""}</div>`;
+  }
+  openModal(body + `<div class="drow"><a class="btn" href="${esc(link)}">Open in ${esc(APPS[it.app].name)}</a><button class="btn pri" data-act="close">Close</button></div>`);
+}
+function signInModal() {
+  if (Cloud.user) {
+    openModal(`<h2 style="margin-top:0">Your account</h2><p class="muted">Signed in as <b>${esc(Cloud.user.email || "")}</b>. The hub reads what your three diaries have synced, so it matches every device.</p>
+      <div class="drow"><button class="btn" data-act="reload">Refresh now</button><button class="btn" data-act="signout">Sign out</button><button class="btn pri" data-act="close">Close</button></div>`, "sm");
+    return;
+  }
+  openModal(`<h2 style="margin-top:0">Sign in</h2><p class="muted">Use the same account as your diaries' ☁ Sync. Then this hub shows what you logged on any device.</p>
+    <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email"></div>
+    <div class="field"><label for="f-pw">Password</label><input id="f-pw" type="password" autocomplete="current-password"></div>
+    <div class="err" id="f-err"></div>
+    <div class="drow"><button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="doSignin">Sign in</button></div>`, "sm");
+}
+
+/* ---------------- routing + events ---------------- */
+function render() {
+  if (!LOADED) return;
+  const h = location.hash.replace(/^#\/?/, "");
+  const page = h.startsWith("year") ? "year" : "timeline";
+  document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.p === page));
+  $("#app").innerHTML = page === "year" ? pageYear(h.split("-")[1]) : pageTimeline();
+  document.title = page === "year" ? `${view.year} in review · Media Diary` : "Media Diary";
+}
+window.addEventListener("hashchange", () => { closeModal(); render(); window.scrollTo(0, 0); });
+document.addEventListener("input", e => {
+  if (e.target.id === "q") { view.q = e.target.value; view.months = 8; const pos = e.target.selectionStart; render(); const q = $("#q"); if (q) { q.focus(); try { q.setSelectionRange(pos, pos); } catch (x) {} } }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeModal();
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".ev[data-act]")) { e.preventDefault(); e.target.click(); }
+  if (e.key === "Enter" && (e.target.id === "f-pw" || e.target.id === "f-email")) doSignin();
+});
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+async function doSignin() {
+  const err = $("#f-err"); err.textContent = "";
+  try {
+    const {error} = await Cloud.client.auth.signInWithPassword({email: $("#f-email").value.trim(), password: $("#f-pw").value});
+    if (error) throw error;
+    const {data} = await Cloud.client.auth.getSession(); Cloud.user = data.session ? data.session.user : null;
+    closeModal(); await load();
+  } catch (x) { err.textContent = (x && x.message) || "Couldn't sign in"; }
+}
+document.addEventListener("click", async e => {
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  const act = a.dataset.act;
+  if (a.tagName === "A" && !a.getAttribute("href")) e.preventDefault();
+  if (act === "open") detail(EV[+a.dataset.i]);
+  else if (act === "openNow") { const n = NOW[+a.dataset.i]; if (n.app === "show") location.href = APPS.show.url + "#show-" + encodeURIComponent(n.show.id); else if (n.app === "book") detail({...n, i: -1}); else location.href = APPS.game.url; }
+  else if (act === "filter") { view.f = a.dataset.f; view.months = 8; render(); }
+  else if (act === "nowAll") { view.nowAll = !view.nowAll; render(); }
+  else if (act === "moreMonths") { view.months += 8; render(); }
+  else if (act === "close") closeModal();
+  else if (act === "signin") signInModal();
+  else if (act === "doSignin") doSignin();
+  else if (act === "signout") { try { await Cloud.client.auth.signOut(); } catch (x) {} Cloud.user = null; closeModal(); await load(); }
+  else if (act === "reload") { closeModal(); await load(); }
+});
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && LOADED && Cloud.user) load(); });
+
+/* ---------------- diary switcher ---------------- */
+(function () {
+  const ME = "hub";
+  const LIST = [["hub", "Media Diary", "Everything together", "../Media-Diary/", "linear-gradient(135deg,#f5b544,#a78bfa,#2dd4bf)"], ["book", "Book Diary", "Books, comics & audio dramas", "../Book-Diary/", "#f5b544"], ["game", "Video Game Diary", "Games", "../Video-Game-Diary/", "#a78bfa"], ["show", "Series Diary", "TV shows", "../Series-Diary/", "#2dd4bf"]];
+  let m = null;
+  const close = () => { if (m) { m.remove(); m = null; } };
+  $("#dswBtn").addEventListener("click", ev => {
+    ev.stopPropagation(); if (m) return close();
+    m = document.createElement("div"); m.className = "dsw-menu"; m.setAttribute("role", "menu");
+    m.innerHTML = LIST.map(([k, n, s, u, c]) => `<a role="menuitem" href="${u}" class="${k === ME ? "on" : ""}"><i style="background:${c}"></i><span>${n}<small>${k === ME ? "You're here" : s}</small></span></a>`).join("");
+    document.body.appendChild(m);
+    const r = ev.currentTarget.getBoundingClientRect();
+    m.style.top = (r.bottom + 8) + "px"; m.style.right = Math.max(8, innerWidth - r.right) + "px";
+  });
+  document.addEventListener("click", ev => { if (m && !m.contains(ev.target)) close(); });
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape") close(); });
+  window.addEventListener("scroll", close, {passive: true});
+})();
+
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && location.hostname !== "localhost") navigator.serviceWorker.register("sw.js").catch(() => {});
+window.__hub = {ev: () => EV, now: () => NOW};
+load();
+}
+</script>
+</body>
+</html>
