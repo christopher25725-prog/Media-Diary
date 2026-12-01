@@ -283,8 +283,8 @@ const Cloud = {
   },
   async rows() {
     const out = new Map();
-    for (let from = 0; ; from += 1000) {
-      const {data, error} = await this.client.from("diary_items").select("key,data").range(from, from + 999);
+    for (const prefix of ["book:", "series:", "review:", "draft:"]) for (let from = 0; ; from += 1000) {
+      const {data, error} = await this.client.from("diary_items").select("key,data").like("key", prefix + "%").range(from, from + 999);
       if (error) throw error;
       // Book and Series Diary store {body, updated} (or {removed: true}); the game diary stores the review itself
       for (const r of data) {
@@ -299,7 +299,7 @@ const Cloud = {
 };
 
 /* ---------------- turning each diary into one list of things that happened ---------------- */
-let EV = [], NOW = [], SRC = {}, LOADED = false;
+let EV = [], NOW = [], SRC = {}, PROBLEMS = [], LOADED = false;
 const view = {f: "all", q: "", months: 8, year: null};
 
 function bookItems(base, journal) {
@@ -412,7 +412,8 @@ function loadingScreen(state) {
 async function load() {
   const state = {book: "", game: "", show: ""};
   if (!LOADED) loadingScreen(state);
-  const step = (k, p) => p.then(v => { state[k] = "done"; if (!LOADED) loadingScreen(state); return v; }, e => { state[k] = "fail"; if (!LOADED) loadingScreen(state); console.warn(k, e); return null; });
+  const ERR = {};
+  const step = (k, p) => p.then(v => { state[k] = "done"; if (!LOADED) loadingScreen(state); return v; }, e => { state[k] = "fail"; ERR[k] = (e && e.message) || String(e); if (!LOADED) loadingScreen(state); console.warn(k, e); return null; });
   const bookP = step("book", getText(APPS.book.url + "data.js").then(t => JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1))));
   const gameP = step("game", getText(APPS.game.url + "index.html").then(t => {
     const a = t.indexOf('Promise.resolve({"games"'), b = t.indexOf("}).then(async d=>{D=hydrateJournalAssets", a);
@@ -430,9 +431,11 @@ async function load() {
   $("#syncBtn").hidden = !Cloud.ok;
   $("#syncBtn").innerHTML = Cloud.user ? `☁ <span>Synced</span>` : `☁ <span>Sign in</span>`;
   let rows = null;
-  if (Cloud.user) { try { rows = await Cloud.rows(); } catch (e) { console.warn("account", e); } }
+  if (Cloud.user) { try { rows = await Cloud.rows(); } catch (e) { console.warn("account", e); ERR.account = (e && e.message) || String(e); } }
   const has = p => rows && [...rows.keys()].some(k => k.startsWith(p));
-  EV = []; NOW = []; SRC = {};
+  EV = []; NOW = []; SRC = {}; PROBLEMS = [];
+  if (ERR.account) PROBLEMS.push("Couldn't read your account (" + ERR.account + ") — using what's saved on this device.");
+  for (const k of ["book", "game", "show"]) if (ERR[k]) PROBLEMS.push(`Couldn't open the ${APPS[k].name} (${ERR[k]}).`);
   // books
   if (bookBase) {
     let journal = null;
@@ -472,7 +475,11 @@ async function load() {
       const local = (await idbGet("series-diary", "kv", "db")) || lsJSON("sd-db");
       if (local && Array.isArray(local.shows)) { shows = local.shows; userImages = local.userImages || {}; SRC.show = "device"; } else SRC.show = "file";
     }
-    EV.push(...showItems(shows, showBase.images, userImages));
+    try {
+      const items = showItems(shows.filter(s => s && Array.isArray(s.seasons)), showBase.images, userImages);
+      if (!items.length && SRC.show !== "file") { SRC.show = "file"; EV.push(...showItems(showBase.seed.shows, showBase.images, {})); PROBLEMS.push("Your Series Diary data had no watched episodes, so the hub used the Series Diary's file data."); }
+      else EV.push(...items);
+    } catch (e) { PROBLEMS.push("Couldn't read the Series Diary (" + e.message + ")."); }
   } else SRC.show = "missing";
   const key = it => it.date || (it.year ? it.year + "-00-00" : "0000");
   EV.sort((a, b) => key(b).localeCompare(key(a)));
@@ -519,6 +526,7 @@ function pageTimeline() {
   };
   const title = k => { const [y, m] = k.split("-"); return m === "00" ? `${y} · no exact date` : `${MONTHS[+m - 1]} ${y}`; };
   return `<h1>Timeline</h1><p class="lead">Everything you finished, played and watched, across all three diaries.</p>
+    ${PROBLEMS.map(p => `<div class="empty" style="padding:12px 16px;text-align:left;margin-bottom:10px;border-color:#ff8a8a;color:var(--txt)">⚠ ${esc(p)}</div>`).join("")}
     ${now.length && !view.q ? `<h2 style="margin-top:20px">Right now</h2><div class="now">${now.map(n => `<a class="nowc" data-act="openNow" data-i="${n.ni}">${cover(n.img, n.title)}<div><span class="chip"><span class="dot d-${n.app}"></span>${esc(n.type === "reading" ? "Reading" : n.type === "draft" ? "Review in progress" : "Watching")}</span><b>${esc(n.title)}</b>${n.date ? `<span class="muted" style="font-size:12.5px">${n.type === "reading" ? "since" : "last"} ${esc(fullDay(n.date))}</span>` : ""}</div></a>`).join("")}</div>${nowAll.length > 8 ? `<div style="margin-top:10px"><button class="btn sm" data-act="nowAll">${view.nowAll ? "Show fewer" : "Show all " + nowAll.length}</button></div>` : ""}` : ""}
     <div class="bar"><div class="seg">${[["all", "All"], ["book", "Books"], ["game", "Games"], ["show", "Shows"]].map(([k, l]) => `<a data-act="filter" data-f="${k}" class="${view.f === k ? "on" : ""}">${k !== "all" ? `<span class="dot d-${k}"></span>` : ""}${l}</a>`).join("")}</div>
       <input class="search" id="q" type="search" placeholder="Search titles" value="${esc(view.q)}" autocomplete="off" aria-label="Search titles"></div>
