@@ -3,8 +3,8 @@
 Christopher's books, games and TV shows in one place — the hub for the
 [Book Diary](../Book-Diary/), [Video Game Diary](../Video-Game-Diary/) and [Series Diary](../Series-Diary/).
 
-- **Timeline** – everything finished, played and watched across the three diaries, month by month, with filters and search; "Right now" shows what's being read and watched.
-- **Year in review** – books, games and episodes for any year: month-by-month rhythm, streaks, book / game / show / episode of the year, top 5s, and a mosaic of everything from that year.
+- **Timeline** – everything finished, played and watched across the three diaries. Pick a year (or "Before 2020"), jump to a month, filter by books / games / shows, or search all years; "Right now" shows what's being read and watched.
+- **Year in review** – every year from 2020, each in its own colours (new years appear by themselves): books, games and episodes with the change against the year before, month-by-month rhythm, streaks, book / game / show / episode of the year, top 5s, records (longest book and game, biggest binge, most watched show, most read author, first and last of the year), your busiest weekday, harsher or kinder than usual, what you read and watched, the ones that didn't land, and a mosaic of everything from that year.
 - **Diary switcher** – the ▦ menu (also in each diary) jumps between the four apps.
 
 It only reads; nothing in the diaries is changed. It reads each diary's data file from the same site,

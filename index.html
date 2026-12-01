@@ -66,7 +66,7 @@ h2{font-size:21px;color:var(--hi);margin:34px 0 14px;letter-spacing:-.01em}
 .nowc b{display:block;color:var(--hi);font-size:14.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* timeline */
 .month{margin-top:30px}
-.mhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;position:sticky;top:62px;z-index:5;background:linear-gradient(var(--bg) 70%,transparent);padding:10px 0 8px}
+.mhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:6px 0 10px}
 .mhead h3{margin:0;font-size:18px;color:var(--hi)}
 .mcount{display:flex;gap:12px;flex-wrap:wrap}
 .evs{display:flex;flex-direction:column;gap:8px}
@@ -86,13 +86,27 @@ h2{font-size:21px;color:var(--hi);margin:34px 0 14px;letter-spacing:-.01em}
 .sc small{font-weight:600;opacity:.75;font-size:10.5px;margin-left:1px}
 .more{display:flex;justify-content:center;margin-top:24px}
 .empty{padding:40px;text-align:center;color:var(--mut);background:var(--bg2);border:1px dashed var(--line2);border-radius:var(--r)}
+/* timeline navigation */
+.tlnav{position:sticky;top:62px;z-index:6;background:rgba(13,16,21,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin:0 calc(-1 * max(4vw,16px));padding:10px max(4vw,16px) 10px;border-bottom:1px solid var(--line)}
+.yrow,.mrow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.yrow::-webkit-scrollbar,.mrow::-webkit-scrollbar{display:none}
+.mrow{margin-top:8px}
+.ychip{flex:none;padding:6px 13px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--mut);cursor:pointer;text-decoration:none;background:var(--bg2)}
+.ychip.on{color:#0d1015;background:linear-gradient(110deg,var(--y1),var(--y2));border-color:transparent}
+.mchip{flex:none;padding:5px 11px;border-radius:10px;font-size:13px;color:var(--txt);cursor:pointer;background:var(--bg3);display:flex;gap:6px;align-items:center}
+.mchip span{color:var(--mut);font-size:12px}
+.mchip:hover{background:var(--bg4)}
+.tlfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px}
+.month{scroll-margin-top:170px}
 /* year */
 .yhead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;justify-content:space-between}
-.bigyear{font-size:clamp(64px,13vw,128px);font-weight:800;line-height:.9;letter-spacing:-.05em;margin:0;background:linear-gradient(100deg,var(--book) 0%,var(--game) 50%,var(--show) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ypage{position:relative}
+.ypage::before{content:"";position:absolute;left:calc(-1 * max(4vw,16px));right:calc(-1 * max(4vw,16px));top:-80px;height:420px;background:radial-gradient(600px 300px at 15% 20%,var(--y1),transparent 70%),radial-gradient(600px 300px at 70% 0%,var(--y2),transparent 70%);opacity:.16;pointer-events:none;z-index:-1}
+.bigyear{font-size:clamp(64px,13vw,128px);font-weight:800;line-height:.9;letter-spacing:-.05em;margin:0;background:linear-gradient(100deg,var(--y1) 0%,var(--y2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ysel{display:flex;gap:4px;overflow-x:auto;max-width:min(560px,100%);padding-bottom:4px;scrollbar-width:thin}
 .ysel a{flex:none}
 .ysel a{padding:6px 11px;border-radius:999px;text-decoration:none;color:var(--mut);font-weight:600;font-size:13.5px;border:1px solid transparent}
-.ysel a.on{border-color:var(--line2);color:var(--hi);background:var(--bg2)}
+.ysel a.on{color:#0d1015;background:linear-gradient(110deg,var(--y1),var(--y2));border-color:transparent}
+.ysel a:not(.on):hover{color:var(--hi)}
 .ysel a.off{opacity:.45}
 .cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .stat{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;position:relative;overflow:hidden}
@@ -134,6 +148,25 @@ h2{font-size:21px;color:var(--hi);margin:34px 0 14px;letter-spacing:-.01em}
 .mosaic .cov{width:100%;height:auto;aspect-ratio:2/3;cursor:pointer;border:2px solid transparent;border-radius:8px}
 .mosaic .cov.book{border-color:rgba(245,181,68,.55)}.mosaic .cov.game{border-color:rgba(167,139,250,.6)}.mosaic .cov.show{border-color:rgba(45,212,191,.55)}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.delta{font-size:12.5px;font-weight:700;margin-left:6px}.delta.up{color:#6ee7a8}.delta.down{color:#fda4a4}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.rec{display:flex;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer}
+.rec:hover{border-color:var(--line2)}
+.rec .cov{width:42px;height:62px}
+.rec .k{font-size:12.5px;color:var(--mut)}.rec b{display:block;color:var(--hi);font-size:14.5px;line-height:1.3}.rec .v{font-size:13px;color:var(--y1);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.panel h3{margin:0 0 4px;font-size:15px;color:var(--hi)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:120px;margin-top:12px}
+.week div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;font-size:12px;color:var(--mut)}
+.week i{display:block;width:70%;border-radius:6px 6px 3px 3px;background:linear-gradient(var(--y1),var(--y2));min-height:4px}
+.week div.top{color:var(--hi);font-weight:700}
+.rrow{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rrow:last-child{border-bottom:0}
+.rbar{height:8px;border-radius:5px;background:var(--bg3);position:relative}
+.rbar i{position:absolute;top:-3px;width:3px;height:14px;border-radius:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{background:var(--bg3);border-radius:999px;padding:5px 11px;font-size:13px}.tag b{color:var(--hi);margin-left:4px}
 /* modal */
 .modal{position:fixed;inset:0;background:rgba(5,7,10,.7);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;backdrop-filter:blur(4px)}
 .modal.open{display:flex}
@@ -174,11 +207,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 .dsw-menu a:hover,.dsw-menu a.on{background:rgba(255,255,255,.07)}
 .dsw-menu i{width:12px;height:12px;border-radius:4px;flex:none}
 .dsw-menu small{display:block;color:#93a0b0;font-size:12px;margin-top:1px}
-@media (max-width:900px){.hl{grid-template-columns:repeat(2,minmax(0,1fr))}.tops{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.hl{grid-template-columns:repeat(2,minmax(0,1fr))}.tops,.two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
   .hd{gap:10px;height:56px}.brand span.bt{display:none}
   nav.tabs a{padding:7px 11px;font-size:14px}
-  .mhead{top:56px}
+  .tlnav{top:56px}.month{scroll-margin-top:160px}
   .cards3{grid-template-columns:minmax(0,1fr)}
   .stat .n{font-size:38px}
   .ev{gap:11px;padding:9px 11px 9px 9px}
@@ -199,7 +232,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
   <a class="brand" href="#timeline"><span class="mark"><i></i><i></i><i></i></span><span class="bt">Media Diary</span></a>
   <nav class="tabs" id="tabs"><a href="#timeline" data-p="timeline">Timeline</a><a href="#year" data-p="year">Year in review</a></nav>
   <div class="hr">
-    <button class="btn" id="installBtn" data-act="install" hidden>⤓ <span class="bt2">Install</span></button>
     <button class="btn sync" id="syncBtn" data-act="signin" hidden>☁ <span>Sign in</span></button>
     <button class="btn" id="dswBtn" aria-label="Switch diary" aria-haspopup="menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.6"/><rect x="9" y="1" width="6" height="6" rx="1.6"/><rect x="1" y="9" width="6" height="6" rx="1.6"/><rect x="9" y="9" width="6" height="6" rx="1.6"/></svg><span class="bt2">Diaries</span></button>
   </div>
@@ -300,7 +332,7 @@ const Cloud = {
 
 /* ---------------- turning each diary into one list of things that happened ---------------- */
 let EV = [], NOW = [], SRC = {}, PROBLEMS = [], LOADED = false;
-const view = {f: "all", q: "", months: 8, year: null};
+const view = {f: "all", q: "", tly: null, year: null};
 
 function bookItems(base, journal) {
   const norm = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim();
@@ -510,14 +542,18 @@ function evHTML(it) {
     <div class="evr">${scoreHTML(it)}<span class="muted">${it.date ? dayStr(it.date) : ""}</span></div></div>`;
 }
 function pageTimeline() {
-  const list = filtered();
+  const list = filtered(), searching = !!view.q.trim();
+  const yOf = it => it.date ? +it.date.slice(0, 4) : it.year;
+  const bucket = it => { const y = yOf(it); return y && y >= FIRST_YEAR ? String(y) : "earlier"; };
+  const buckets = [...new Set(list.map(bucket))];
+  if (!searching && (!view.tly || !buckets.includes(view.tly))) view.tly = buckets[0];
+  const items = searching ? list : list.filter(it => bucket(it) === view.tly);
   const groups = [];
-  for (const it of list) {
+  for (const it of items) {
     const g = it.date ? it.date.slice(0, 7) : (it.year || "?") + "-00";
     if (!groups.length || groups[groups.length - 1].k !== g) groups.push({k: g, items: []});
     groups[groups.length - 1].items.push(it);
   }
-  const shown = groups.slice(0, view.months);
   const nowAll = NOW.filter(n => view.f === "all" || n.app === view.f), now = view.nowAll ? nowAll : nowAll.slice(0, 8);
   const counts = items => {
     const b = items.filter(x => x.app === "book").length, g = items.filter(x => x.app === "game").length;
@@ -525,16 +561,30 @@ function pageTimeline() {
     return [b ? `<span class="chip"><span class="dot d-book"></span>${b} book${b > 1 ? "s" : ""}</span>` : "", g ? `<span class="chip"><span class="dot d-game"></span>${g} game${g > 1 ? "s" : ""}</span>` : "", e ? `<span class="chip"><span class="dot d-show"></span>${e} episode${e > 1 ? "s" : ""}</span>` : ""].join("");
   };
   const title = k => { const [y, m] = k.split("-"); return m === "00" ? `${y} · no exact date` : `${MONTHS[+m - 1]} ${y}`; };
-  return `<h1>Timeline</h1><p class="lead">Everything you finished, played and watched, across all three diaries.</p>
+  const short = k => { const [y, m] = k.split("-"); return m === "00" ? "No date" + (view.tly === "earlier" ? " " + y : "") : MON[+m - 1] + (view.tly === "earlier" || searching ? " " + y.slice(2) : ""); };
+  const bi = buckets.indexOf(view.tly), newer = bi > 0 ? buckets[bi - 1] : null, older = bi >= 0 && bi < buckets.length - 1 ? buckets[bi + 1] : null;
+  const bl = b => b === "earlier" ? "Before " + FIRST_YEAR : b;
+  const nav = `<div class="tlnav">
+      ${searching ? `<div class="muted" style="font-size:13.5px">${items.length} result${items.length === 1 ? "" : "s"} for “${esc(view.q)}” across all years</div>` :
+      `<div class="yrow">${buckets.map(b => `<a class="ychip ${b === view.tly ? "on" : ""}" data-act="tly" data-y="${b}" style="${b === "earlier" ? "--y1:#94a3b8;--y2:#cbd5e1" : yVars(+b)}">${bl(b)}</a>`).join("")}</div>`}
+      ${groups.length > 1 ? `<div class="mrow">${groups.map(g => `<a class="mchip" data-act="jump" data-m="${g.k}">${short(g.k)}<span>${g.items.length}</span></a>`).join("")}</div>` : ""}
+    </div>`;
+  return `<h1>Timeline</h1><p class="lead">Everything you finished, played and watched, across all three diaries. Pick a year, then jump to a month.</p>
     ${PROBLEMS.map(p => `<div class="empty" style="padding:12px 16px;text-align:left;margin-bottom:10px;border-color:#ff8a8a;color:var(--txt)">⚠ ${esc(p)}</div>`).join("")}
-    ${now.length && !view.q ? `<h2 style="margin-top:20px">Right now</h2><div class="now">${now.map(n => `<a class="nowc" data-act="openNow" data-i="${n.ni}">${cover(n.img, n.title)}<div><span class="chip"><span class="dot d-${n.app}"></span>${esc(n.type === "reading" ? "Reading" : n.type === "draft" ? "Review in progress" : "Watching")}</span><b>${esc(n.title)}</b>${n.date ? `<span class="muted" style="font-size:12.5px">${n.type === "reading" ? "since" : "last"} ${esc(fullDay(n.date))}</span>` : ""}</div></a>`).join("")}</div>${nowAll.length > 8 ? `<div style="margin-top:10px"><button class="btn sm" data-act="nowAll">${view.nowAll ? "Show fewer" : "Show all " + nowAll.length}</button></div>` : ""}` : ""}
+    ${now.length && !searching ? `<h2 style="margin-top:20px">Right now</h2><div class="now">${now.map(n => `<a class="nowc" data-act="openNow" data-i="${n.ni}">${cover(n.img, n.title)}<div><span class="chip"><span class="dot d-${n.app}"></span>${esc(n.type === "reading" ? "Reading" : n.type === "draft" ? "Review in progress" : "Watching")}</span><b>${esc(n.title)}</b>${n.date ? `<span class="muted" style="font-size:12.5px">${n.type === "reading" ? "since" : "last"} ${esc(fullDay(n.date))}</span>` : ""}</div></a>`).join("")}</div>${nowAll.length > 8 ? `<div style="margin-top:10px"><button class="btn sm" data-act="nowAll">${view.nowAll ? "Show fewer" : "Show all " + nowAll.length}</button></div>` : ""}` : ""}
     <div class="bar"><div class="seg">${[["all", "All"], ["book", "Books"], ["game", "Games"], ["show", "Shows"]].map(([k, l]) => `<a data-act="filter" data-f="${k}" class="${view.f === k ? "on" : ""}">${k !== "all" ? `<span class="dot d-${k}"></span>` : ""}${l}</a>`).join("")}</div>
-      <input class="search" id="q" type="search" placeholder="Search titles" value="${esc(view.q)}" autocomplete="off" aria-label="Search titles"></div>
-    ${shown.length ? shown.map(g => `<section class="month"><div class="mhead"><h3>${esc(title(g.k))}</h3><div class="mcount">${counts(g.items)}</div></div><div class="evs">${g.items.map(evHTML).join("")}</div></section>`).join("")
-      : `<div class="empty">Nothing here${view.q ? " for “" + esc(view.q) + "”" : ""}.</div>`}
-    ${groups.length > view.months ? `<div class="more"><button class="btn" data-act="moreMonths">Show earlier months</button></div>` : ""}`;
+      <input class="search" id="q" type="search" placeholder="Search all years" value="${esc(view.q)}" autocomplete="off" aria-label="Search titles"></div>
+    ${nav}
+    ${groups.length ? groups.map(g => `<section class="month" id="m-${g.k}"><div class="mhead"><h3>${esc(title(g.k))}</h3><div class="mcount">${counts(g.items)}</div></div><div class="evs">${g.items.map(evHTML).join("")}</div></section>`).join("")
+      : `<div class="empty" style="margin-top:16px">Nothing here${view.q ? " for “" + esc(view.q) + "”" : ""}.</div>`}
+    ${!searching && groups.length ? `<div class="tlfoot">${newer ? `<button class="btn" data-act="tly" data-y="${newer}">← ${bl(newer)}</button>` : "<span></span>"}<button class="btn" data-act="top">↑ Back to top</button>${older ? `<button class="btn" data-act="tly" data-y="${older}">${bl(older)} →</button>` : "<span></span>"}</div>` : ""}`;
 }
-function yearsWithData() { return [...new Set(EV.map(e => e.year).filter(y => y && y > 1900))].sort((a, b) => b - a); }
+const FIRST_YEAR = 2020;
+function yearsWithData() { return [...new Set(EV.map(e => e.year).filter(y => y && y >= FIRST_YEAR))].sort((a, b) => b - a); }
+/* every year has its own colours; years without a set pair get one from their number */
+const YEAR_COLOURS = {2020: ["#38bdf8", "#818cf8"], 2021: ["#4ade80", "#22d3ee"], 2022: ["#f472b6", "#fb7185"], 2023: ["#fb923c", "#facc15"], 2024: ["#a78bfa", "#f472b6"], 2025: ["#2dd4bf", "#60a5fa"], 2026: ["#fbbf24", "#f87171"]};
+function yearColours(y) { if (YEAR_COLOURS[y]) return YEAR_COLOURS[y]; const h = (y * 67) % 360; return [`hsl(${h} 85% 66%)`, `hsl(${(h + 45) % 360} 85% 64%)`]; }
+const yVars = y => { const [a, b] = yearColours(y); return `--y1:${a};--y2:${b}`; };
 function pageYear(yArg) {
   const years = yearsWithData();
   if (!years.length) return `<div class="empty">Nothing logged yet.</div>`;
@@ -571,14 +621,54 @@ function pageYear(yArg) {
   const showDay = x => days.find(d => d.show.id === x.show.id);
   const mosaic = [...books, ...games.filter(g => g.type === "finish"), ...[...showsWatched.values()].map(x => ({...showDay(x), title: x.show.title, img: x.img, date: x.first}))]
     .sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
+  // ---- compared with the year before
+  const sumY = yy => { const L = EV.filter(e => e.year === yy); return {book: L.filter(e => e.app === "book").length, game: L.filter(e => e.app === "game").length, show: L.filter(e => e.type === "eps").reduce((n, d) => n + d.count, 0)}; };
+  const prevY = y - 1, prevSum = sumY(prevY), hasPrev = EV.some(e => e.year === prevY);
+  const delta = (k, now) => { if (!hasPrev || !prevSum[k]) return ""; const d = now - prevSum[k]; return d ? `<span class="delta ${d > 0 ? "up" : "down"}">${d > 0 ? "▲" : "▼"} ${Math.abs(d).toLocaleString("en-GB")} vs ${prevY}</span>` : `<span class="delta">= ${prevY}</span>`; };
+  // ---- records
+  const recs = [];
+  const longB = [...books].filter(b => b.pages).sort((a, b) => b.pages - a.pages)[0];
+  if (longB) recs.push({k: "Longest book", it: longB, v: longB.pages.toLocaleString("en-GB") + " pages"});
+  const longG = [...games].filter(g => g.hours).sort((a, b) => b.hours - a.hours)[0];
+  if (longG) recs.push({k: "Longest game", it: longG, v: Math.round(longG.hours) + " hours"});
+  const binge = [...days].sort((a, b) => b.count - a.count)[0];
+  if (binge && binge.count > 1) recs.push({k: "Biggest binge", it: binge, v: `${binge.count} episodes on ${dayStr(binge.date)}`});
+  const most = [...showsWatched.values()].sort((a, b) => b.n - a.n)[0];
+  if (most) recs.push({k: "Most watched", it: {...showDay(most), title: most.show.title, img: most.img}, v: most.n + " episodes"});
+  const authors = {}; books.forEach(b => { const a = b.raw && b.raw.author; if (a) (authors[a] = authors[a] || []).push(b); });
+  const topAuthor = Object.entries(authors).sort((a, b) => b[1].length - a[1].length)[0];
+  if (topAuthor && topAuthor[1].length > 1) recs.push({k: "Most read author", it: topAuthor[1][0], v: `${topAuthor[1].length} books`, title: topAuthor[0]});
+  const firstIt = inY.filter(e => e.date && e.type !== "showStart").sort((a, b) => a.date.localeCompare(b.date))[0];
+  if (firstIt) recs.push({k: "First of the year", it: firstIt, v: fullDay(firstIt.date)});
+  const lastIt = inY.filter(e => e.date && e.type !== "showStart").sort((a, b) => b.date.localeCompare(a.date))[0];
+  if (lastIt && lastIt !== firstIt) recs.push({k: y === new Date().getFullYear() ? "Most recent" : "Last of the year", it: lastIt, v: fullDay(lastIt.date)});
+  // ---- weekdays
+  const wk = Array(7).fill(0);
+  for (const e of inY) if (e.date) { const w = (new Date(e.date + "T12:00:00").getDay() + 6) % 7; wk[w] += e.type === "eps" ? e.count : e.type === "finish" ? 1 : 0; }
+  const wkMax = Math.max(...wk), wkTop = wk.indexOf(wkMax), WD = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], WDL = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  // ---- harsher or kinder than usual
+  const avgOf = L => mean(L.map(x => x.score10).filter(v => v != null));
+  const epAvgOf = L => mean(L.flatMap(d => d.eps.map(e => e.r)).filter(v => typeof v === "number"));
+  const rate = [["book", "Books", avgOf(books), avgOf(EV.filter(e => e.app === "book"))], ["game", "Games", avgOf(games), avgOf(EV.filter(e => e.app === "game"))], ["show", "Episodes", epAvgOf(days), epAvgOf(EV.filter(e => e.type === "eps"))]].filter(r => r[2] != null);
+  const rateRow = ([k, l, a, all]) => `<div class="rrow"><span><span class="dot d-${k}"></span> ${l}</span><div class="rbar"><i style="left:${(all - 1) / 9 * 100}%;background:var(--mut)" title="All-time ${fmt(all)}"></i><i style="left:${(a - 1) / 9 * 100}%;background:var(--${k})" title="${y}: ${fmt(a)}"></i></div><span><b style="color:var(--hi)">${k === "game" ? Math.round(a * 10) : fmt(a)}</b> <span class="muted" style="font-size:12.5px">${a - all > .15 ? "kinder" : all - a > .15 ? "harsher" : "as usual"}</span></span></div>`;
+  // ---- what you picked
+  const kinds = {}; books.forEach(b => { const k = (b.raw && b.raw.kind) || "Book"; kinds[k] = (kinds[k] || 0) + 1; });
+  const genres = {}; [...showsWatched.values()].forEach(x => (x.show.genres || []).forEach(g => { genres[g] = (genres[g] || 0) + x.n; }));
+  const topGenres = Object.entries(genres).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  // ---- the ones that didn't land
+  const lows = [
+    [...books].filter(b => b.score10 != null).sort((a, b) => a.score10 - b.score10)[0],
+    [...games].filter(g => g.score10 != null).sort((a, b) => a.score10 - b.score10)[0],
+    (() => { const x = [...showsWatched.values()].filter(x => x.rs.length >= 3).map(x => ({...x, avg: mean(x.rs)})).sort((a, b) => a.avg - b.avg)[0]; return x ? {...showDay(x), title: x.show.title, img: x.img, score10: x.avg, scoreText: fmt(x.avg)} : null; })()
+  ].filter(Boolean).filter(x => x.score10 < 6.5);
   const stat = (k, label, n, unit, rest) => `<div class="stat ${k}"><div class="lab"><span class="dot d-${k}"></span>${label}</div><div class="n">${n}<small>${unit}</small></div><div class="rest">${rest}</div></div>`;
   const dnf = games.filter(g => g.raw && /dnf/i.test(g.raw.status || "")).length;
-  return `<div class="yhead"><div><div class="muted" style="font-weight:600">Your year in books, games and shows</div><h1 class="bigyear">${y}</h1></div>
-      <div class="ysel">${years.map(x => `<a href="#year-${x}" class="${x === y ? "on" : ""}">${x}</a>`).join("")}</div></div>
+  return `<div class="ypage" style="${yVars(y)}"><div class="yhead"><div><div class="muted" style="font-weight:600">Your year in books, games and shows</div><h1 class="bigyear">${y}</h1></div>
+      <div class="ysel">${years.map(x => `<a href="#year-${x}" class="${x === y ? "on" : ""}" style="${yVars(x)}">${x}</a>`).join("")}</div></div>
     <div class="cards3">
-      ${stat("book", "Books", books.length, books.length === 1 ? "finished" : "finished", pages ? pages.toLocaleString("en-GB") + " pages" + (topB[0] ? " · avg " + fmt(mean(books.filter(b => b.score10 != null).map(b => b.score10))) : "") : books.length ? "" : "No books this year")}
-      ${stat("game", "Games", games.length, games.length === 1 ? "played" : "played", (hours ? Math.round(hours).toLocaleString("en-GB") + " hours" : games.length ? "" : "No games this year") + (dnf ? ` · ${dnf} dropped` : ""))}
-      ${stat("show", "Shows", epCount.toLocaleString("en-GB"), "episodes", showsWatched.size ? `${showsWatched.size} show${showsWatched.size > 1 ? "s" : ""}${ended.length ? ` · ${ended.length} finished` : ""}` : "No episodes logged this year")}
+      ${stat("book", "Books", books.length, "finished" + delta("book", books.length), pages ? pages.toLocaleString("en-GB") + " pages" + (topB[0] ? " · avg " + fmt(mean(books.filter(b => b.score10 != null).map(b => b.score10))) : "") : books.length ? "" : "No books this year")}
+      ${stat("game", "Games", games.length, "played" + delta("game", games.length), (hours ? Math.round(hours).toLocaleString("en-GB") + " hours" : games.length ? "" : "No games this year") + (dnf ? ` · ${dnf} dropped` : ""))}
+      ${stat("show", "Shows", epCount.toLocaleString("en-GB"), "episodes" + delta("show", epCount), showsWatched.size ? `${showsWatched.size} show${showsWatched.size > 1 ? "s" : ""}${ended.length ? ` · ${ended.length} finished` : ""}` : "No episodes logged this year")}
     </div>
     <div class="facts">${revWords ? `<span><b>${revWords.toLocaleString("en-GB")}</b> words of reviews</span>` : ""}${best > 1 ? `<span><b>${best}-day</b> streak, ending ${esc(fullDay(bestEnd))}</span>` : ""}${monthTot[busy] ? `<span>Busiest month: <b>${MONTHS[busy]}</b></span>` : ""}${act.length ? `<span><b>${act.length}</b> days with something finished or watched</span>` : ""}</div>
     <h2>Month by month</h2>
@@ -596,8 +686,18 @@ function pageYear(yArg) {
       <div class="top"><h3><span class="dot d-game"></span>Top games</h3>${topG.map((g, i) => row(i, g, (g.hours ? g.hours + " h" : "") + (g.date ? (g.hours ? " · " : "") + dayStr(g.date) : ""), pill(g.score10, g.scoreText))).join("") || `<p class="muted">No games this year.</p>`}</div>
       <div class="top"><h3><span class="dot d-show"></span>Top shows <span class="muted" style="font-weight:500;font-size:12.5px">3+ episodes</span></h3>${topS.map((x, i) => row(i, {...showDay(x), title: x.show.title, img: x.img}, x.n + " episodes", pill(x.avg, fmt(x.avg)))).join("") || `<p class="muted">No shows this year.</p>`}</div>
     </div>
+    ${recs.length ? `<h2>Records of ${y}</h2><div class="recs">${recs.map(r => `<div class="rec" data-act="open" data-i="${r.it.i}">${cover(r.it.img, r.it.title)}<div><div class="k">${esc(r.k)}</div><b>${esc(r.title || r.it.title)}</b><div class="v">${esc(r.v)}</div></div></div>`).join("")}</div>` : ""}
+    <div class="two" style="margin-top:12px">
+      ${wkMax ? `<div class="panel"><h3>Your week</h3><div class="muted" style="font-size:13.5px">You finished and watched the most on <b style="color:var(--hi)">${WDL[wkTop]}s</b>.</div><div class="week">${wk.map((n, i) => `<div class="${i === wkTop ? "top" : ""}" title="${WDL[i]}: ${n}"><i style="height:${n ? Math.max(5, n / wkMax * 100) : 3}%"></i>${WD[i]}</div>`).join("")}</div></div>` : ""}
+      ${rate.length ? `<div class="panel"><h3>Harsher or kinder?</h3><div class="muted" style="font-size:13.5px;margin-bottom:6px">Your average in ${y} (coloured) against your all-time average (grey).</div>${rate.map(rateRow).join("")}</div>` : ""}
+    </div>
+    ${Object.keys(kinds).length || topGenres.length ? `<div class="two" style="margin-top:12px">
+      ${Object.keys(kinds).length ? `<div class="panel"><h3><span class="dot d-book"></span> What you read</h3><div class="tags">${Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<span class="tag">${esc(k)}<b>${n}</b></span>`).join("")}</div></div>` : ""}
+      ${topGenres.length ? `<div class="panel"><h3><span class="dot d-show"></span> What you watched</h3><div class="tags">${topGenres.map(([g, n]) => `<span class="tag">${esc(g)}<b>${n} ep</b></span>`).join("")}</div></div>` : ""}
+    </div>` : ""}
+    ${lows.length ? `<h2>The ones that didn't land</h2><div class="recs">${lows.map(it => `<div class="rec" data-act="open" data-i="${it.i}">${cover(it.img, it.title)}<div><div class="k">${esc(APPS[it.app].word.slice(0, -1))}</div><b>${esc(it.title)}</b></div><span style="margin-left:auto">${scoreHTML(it)}</span></div>`).join("")}</div>` : ""}
     ${mosaic.length ? `<h2>Everything from ${y}</h2><p class="muted" style="margin:-6px 0 12px">In the order you finished or started them. Amber = books, violet = games, teal = shows.</p><div class="mosaic">${mosaic.map(it => `<div data-act="open" data-i="${it.i}" title="${esc(it.title)}">${cover(it.img, it.title, it.app)}</div>`).join("")}</div>` : ""}
-    <h2>Dig deeper</h2><div class="links"><a class="btn" href="${APPS.book.url}"><span class="dot d-book"></span>Book Diary</a><a class="btn" href="${APPS.game.url}"><span class="dot d-game"></span>Video Game Diary · Year in Review</a><a class="btn" href="${APPS.show.url}#year-${y}"><span class="dot d-show"></span>Series Diary · ${y} in review</a></div>`;
+    <h2>Dig deeper</h2><div class="links"><a class="btn" href="${APPS.book.url}"><span class="dot d-book"></span>Book Diary</a><a class="btn" href="${APPS.game.url}"><span class="dot d-game"></span>Video Game Diary · Year in Review</a><a class="btn" href="${APPS.show.url}#year-${y}"><span class="dot d-show"></span>Series Diary · ${y} in review</a></div></div>`;
 }
 
 /* ---------------- detail window ---------------- */
@@ -648,7 +748,7 @@ function render() {
 }
 window.addEventListener("hashchange", () => { closeModal(); render(); window.scrollTo(0, 0); });
 document.addEventListener("input", e => {
-  if (e.target.id === "q") { view.q = e.target.value; view.months = 8; const pos = e.target.selectionStart; render(); const q = $("#q"); if (q) { q.focus(); try { q.setSelectionRange(pos, pos); } catch (x) {} } }
+  if (e.target.id === "q") { view.q = e.target.value; const pos = e.target.selectionStart; render(); const q = $("#q"); if (q) { q.focus(); try { q.setSelectionRange(pos, pos); } catch (x) {} } }
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") closeModal();
@@ -671,10 +771,11 @@ document.addEventListener("click", async e => {
   if (a.tagName === "A" && !a.getAttribute("href")) e.preventDefault();
   if (act === "open") detail(EV[+a.dataset.i]);
   else if (act === "openNow") { const n = NOW[+a.dataset.i]; if (n.app === "show") location.href = APPS.show.url + "#show-" + encodeURIComponent(n.show.id); else if (n.app === "book") detail({...n, i: -1}); else location.href = APPS.game.url; }
-  else if (act === "filter") { view.f = a.dataset.f; view.months = 8; render(); }
-  else if (act === "install") install();
+  else if (act === "filter") { view.f = a.dataset.f; render(); }
+  else if (act === "tly") { view.tly = a.dataset.y; render(); window.scrollTo(0, Math.min(window.scrollY, (document.querySelector(".tlnav") || {}).offsetTop || 0)); }
+  else if (act === "jump") { const el = document.getElementById("m-" + a.dataset.m); if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); }
+  else if (act === "top") window.scrollTo({top: 0, behavior: "smooth"});
   else if (act === "nowAll") { view.nowAll = !view.nowAll; render(); }
-  else if (act === "moreMonths") { view.months += 8; render(); }
   else if (act === "close") closeModal();
   else if (act === "signin") signInModal();
   else if (act === "doSignin") doSignin();
@@ -703,25 +804,6 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 })();
 
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && location.hostname !== "localhost") navigator.serviceWorker.register("sw.js").catch(() => {});
-/* ---------------- install as an app ---------------- */
-let installEvt = null;
-const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-function showInstall() { $("#installBtn").hidden = standalone() || !/^https?:$/.test(location.protocol); }
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; showInstall(); });
-window.addEventListener("appinstalled", () => { installEvt = null; $("#installBtn").hidden = true; closeModal(); });
-async function install() {
-  if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {} installEvt = null; return; }
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const steps = ios
-    ? [["Open this page in Safari", "Other browsers on iPhone can't add apps to the Home Screen."], ["Tap the Share button", "The square with the arrow, at the bottom (or top) of Safari."], ["Choose “Add to Home Screen”", "Scroll down the list if you don't see it, then tap Add."]]
-    : /android/i.test(navigator.userAgent)
-      ? [["Open the browser menu", "The ⋮ in the top right corner of Chrome."], ["Tap “Install app” or “Add to Home screen”", "Then confirm with Install."]]
-      : [["Look at the right end of the address bar", "Chrome and Edge show a small install icon (a screen with an arrow)."], ["Or open the browser menu", "⋮ → “Cast, save and share” → “Install page as app…”, then Install."]];
-  openModal(`<h2 style="margin-top:0">Install Media Diary</h2><p class="muted">It then opens like an app, from your home screen, and works offline.</p>
-    <ol style="padding-left:20px;margin:14px 0 0">${steps.map(([a, b]) => `<li style="margin-bottom:10px"><b style="color:var(--hi)">${a}</b><div class="muted" style="font-size:14px">${b}</div></li>`).join("")}</ol>
-    <div class="drow"><button class="btn pri" data-act="close">Got it</button></div>`, "sm");
-}
-showInstall();
 window.__hub = {ev: () => EV, now: () => NOW};
 load();
 }
