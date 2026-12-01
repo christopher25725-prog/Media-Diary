@@ -155,6 +155,56 @@ h2{font-size:21px;color:var(--hi);margin:34px 0 14px;letter-spacing:-.01em}
 .legend2{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:10px}
 .prog{font-size:12px;color:var(--mut);margin-left:6px}
 .calsum{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;color:var(--mut);font-size:13.5px}
+/* on this day */
+.otd{background:linear-gradient(120deg,rgba(245,181,68,.10),rgba(167,139,250,.10),rgba(45,212,191,.10));border:1px solid var(--line2);border-radius:var(--r);padding:14px 16px;margin:6px 0 10px}
+.otd h2{margin:0 0 2px;font-size:18px}
+.otdy{display:flex;gap:10px;overflow-x:auto;margin-top:10px;scrollbar-width:none}.otdy::-webkit-scrollbar{display:none}
+.otdc{flex:none;width:250px;display:flex;gap:10px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer}
+.otdc .cov{width:36px;height:54px}
+.otdc .ago{font-size:12px;font-weight:700;color:var(--c)}.otdc.book{--c:var(--book)}.otdc.game{--c:var(--game)}.otdc.show{--c:var(--show)}
+.otdc b{display:block;color:var(--hi);font-size:14px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* heatmap */
+.heat{overflow-x:auto;padding-bottom:4px}
+.hgrid{display:grid;grid-template-rows:repeat(7,13px);grid-auto-flow:column;grid-auto-columns:13px;gap:3px;width:max-content}
+.hgrid i{border-radius:3px;background:var(--bg3);cursor:pointer}
+.hgrid i.l1{background:color-mix(in srgb,var(--y1) 30%,var(--bg3))}.hgrid i.l2{background:color-mix(in srgb,var(--y1) 55%,var(--bg3))}
+.hgrid i.l3{background:color-mix(in srgb,var(--y1) 80%,var(--bg3))}.hgrid i.l4{background:var(--y2)}
+.hgrid i.x{visibility:hidden}
+.hmon{display:grid;grid-auto-flow:column;grid-auto-columns:13px;gap:3px;font-size:11px;color:var(--mut);margin-bottom:4px;width:max-content}
+.hleg{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--mut);margin-top:8px}.hleg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+/* time spent */
+.tbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:12px 0 10px;background:var(--bg3)}
+.tbar i{display:block;height:100%}
+.tnum{font-size:34px;font-weight:800;color:var(--hi);letter-spacing:-.02em;line-height:1.1}
+.tleg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px;color:var(--mut)}.tleg b{display:block;color:var(--hi);font-size:16px}
+/* next */
+.pick{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:linear-gradient(120deg,rgba(245,181,68,.12),rgba(167,139,250,.12),rgba(45,212,191,.12));border:1px solid var(--line2);border-radius:20px;padding:18px;margin-top:6px}
+.pick .cov{width:110px;height:165px;border-radius:12px}
+.pick .cov.wide,.nitem .cov.wide{aspect-ratio:auto}
+.pick h3{margin:2px 0 4px;font-size:22px;color:var(--hi);line-height:1.2}
+.pick .why{color:var(--txt);font-size:14.5px;margin:8px 0 12px}
+.ncols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ncol{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-width:0}
+.ncol h3{margin:0 0 10px;font-size:15px;color:var(--hi);display:flex;gap:8px;align-items:center}
+.nitem{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 4px;border-radius:10px}
+.nitem .cov{width:34px;height:50px;border-radius:5px}
+.nitem b{display:block;color:var(--hi);font-size:14px;line-height:1.25;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nitem span.muted{font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fit{font-size:11px;font-weight:700;color:#0d1015;background:var(--y1,var(--show));border-radius:999px;padding:2px 7px;white-space:nowrap}
+.nmore{margin-top:8px}
+/* linked */
+.lgroup{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.lghead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.lghead h3{margin:0;font-size:18px;color:var(--hi)}
+.lgcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.lgcol h4{margin:0 0 6px;font-size:13px;color:var(--c);display:flex;gap:6px;align-items:center}.lgcol.book{--c:var(--book)}.lgcol.game{--c:var(--game)}.lgcol.show{--c:var(--show)}
+.verdict{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--bg3);font-size:14px}
+.verdict b{color:var(--hi)}
+.selchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.selchips span{background:var(--bg3);border-radius:999px;padding:5px 6px 5px 11px;font-size:13px;display:flex;gap:6px;align-items:center}
+.selchips button{border:0;background:var(--bg4);border-radius:50%;width:20px;height:20px;cursor:pointer;color:var(--hi);line-height:1}
+.sres2{max-height:44vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.sres2 .nitem{cursor:pointer}.sres2 .nitem:hover{background:var(--bg3)}
 /* year */
 .yhead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;justify-content:space-between}
 .ypage{position:relative}
@@ -267,7 +317,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 .dsw-menu a:hover,.dsw-menu a.on{background:rgba(255,255,255,.07)}
 .dsw-menu i{width:12px;height:12px;border-radius:4px;flex:none}
 .dsw-menu small{display:block;color:#93a0b0;font-size:12px;margin-top:1px}
-@media (max-width:900px){.hl{grid-template-columns:repeat(2,minmax(0,1fr))}.tops,.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.hl{grid-template-columns:repeat(2,minmax(0,1fr))}.tops,.two,.ncols{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
   body{font-size:15px;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   .hd{height:52px}.brand span.bt{display:inline}
@@ -294,6 +344,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
   .cov{width:40px;height:60px}
   .evt{font-size:15px}.evs2{font-size:13px}
   .tlfoot .btn{flex:1;justify-content:center}
+  .otdc{width:78%}
+  .pick{grid-template-columns:1fr;text-align:left}.pick .cov{width:96px;height:144px}
+  .bnav{grid-template-columns:repeat(5,1fr)}.bnav a{font-size:10.5px}
+  .yactions .btn{flex:1;justify-content:center}
   .modes{width:100%}.modes a{flex:1;justify-content:center}
   .calhead{gap:8px}.calhead h3{font-size:19px;min-width:0;flex:1;text-align:center}
   .calhead select{margin:0;flex-basis:100%;font-size:16px}
@@ -348,7 +402,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 <body>
 <header><div class="wrap hd">
   <a class="brand" href="#timeline"><span class="mark"><i></i><i></i><i></i></span><span class="bt">Media Diary</span></a>
-  <nav class="tabs" id="tabs"><a href="#timeline" data-p="timeline">Timeline</a><a href="#year" data-p="year">Year in review</a></nav>
+  <nav class="tabs" id="tabs"><a href="#timeline" data-p="timeline">Timeline</a><a href="#year" data-p="year">Year in review</a><a href="#next" data-p="next">What's next</a><a href="#linked" data-p="linked">Linked works</a></nav>
   <div class="hr">
     <button class="btn sync" id="syncBtn" data-act="signin" hidden>☁ <span>Sign in</span></button>
     <button class="btn" id="dswBtn" aria-label="Switch diary" aria-haspopup="menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.6"/><rect x="9" y="1" width="6" height="6" rx="1.6"/><rect x="1" y="9" width="6" height="6" rx="1.6"/><rect x="9" y="9" width="6" height="6" rx="1.6"/></svg><span class="bt2">Diaries</span></button>
@@ -358,8 +412,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 <nav class="bnav" aria-label="Main">
   <a href="#timeline" data-p="timeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg><span>Timeline</span></a>
   <a href="#year" data-p="year"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h2M14 15h2"/></svg><span>Year</span></a>
-  <a href="#" data-act="signin" id="bSync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.25 4.25 0 0 0 7 18z"/></svg><span>Sign in</span></a>
-  <a href="#" id="bDsw" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Diaries</span></a>
+  <a href="#next" data-p="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><span>Next</span></a>
+  <a href="#linked" data-p="linked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Linked</span></a>
+  <span id="bSync" hidden><span></span></span>
+  <a href="#" id="bDsw" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>More</span></a>
 </nav>
 <footer><div class="wrap"><span class="src" id="src"></span><span style="margin-left:auto">Reads your Book, Video Game and Series Diaries. Nothing is changed in them.</span></div></footer>
 <div class="modal" id="modal"><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
@@ -437,15 +493,20 @@ const Cloud = {
     this.ok = true;
     try { const {data} = await this.client.auth.getSession(); this.user = data.session ? data.session.user : null; } catch (e) { this.user = null; }
   },
+  async put(key, body) {
+    if (!this.user) return;
+    const {error} = await this.client.from("diary_items").upsert({user_id: this.user.id, key, data: {body, updated: new Date().toISOString()}, updated_at: new Date().toISOString()});
+    if (error) throw error;
+  },
   async rows() {
     const out = new Map();
-    for (const prefix of ["book:", "series:", "review:", "draft:"]) for (let from = 0; ; from += 1000) {
+    for (const prefix of ["book:", "series:", "review:", "draft:", "hub:"]) for (let from = 0; ; from += 1000) {
       const {data, error} = await this.client.from("diary_items").select("key,data").like("key", prefix + "%").range(from, from + 999);
       if (error) throw error;
       // Book and Series Diary store {body, updated} (or {removed: true}); the game diary stores the review itself
       for (const r of data) {
         const d = r.data;
-        if (/^(book|series):/.test(r.key)) { if (d && !d.removed && d.body !== undefined) out.set(r.key, d.body); else if (d && !d.removed && !("updated" in d)) out.set(r.key, d); }
+        if (/^(book|series|hub):/.test(r.key)) { if (d && !d.removed && d.body !== undefined) out.set(r.key, d.body); else if (d && !d.removed && !("updated" in d)) out.set(r.key, d); }
         else out.set(r.key, d);
       }
       if (data.length < 1000) break;
@@ -456,6 +517,7 @@ const Cloud = {
 
 /* ---------------- turning each diary into one list of things that happened ---------------- */
 let EV = [], NOW = [], SRC = {}, PROBLEMS = [], LOADED = false;
+let WANT = [], BACKLOG = [], SHOWLIST = [], TMDBKEY = "", LINKS = {links: [], hidden: []};
 const view = {f: "all", q: "", tly: null, year: null, calM: null, mode: (() => { try { return localStorage.getItem("media-diary-tl-mode") || "list"; } catch (e) { return "list"; } })()};
 
 function bookItems(base, journal) {
@@ -533,6 +595,8 @@ function showItems(shows, images, userImages) {
   const toIso = d => d && d.y && d.m && d.d ? `${d.y}-${pad(d.m)}-${pad(d.d)}` : null;
   for (const s of shows) {
     const poster = imgOf(s.poster);
+    const allR = s.seasons.flatMap(se => (se.episodes || []).map(e => e.r)).filter(v => typeof v === "number");
+    SHOWLIST.push({id: s.id, title: s.title, img: poster, s, rating: typeof s.rating === "number" ? s.rating : mean(allR)});
     const days = new Map();
     s.seasons.forEach((se, si) => (se.episodes || []).forEach(e => {
       const logs = [];
@@ -586,11 +650,14 @@ async function load() {
   await cloudP;
   $("#syncBtn").hidden = !Cloud.ok;
   $("#syncBtn").innerHTML = Cloud.user ? `☁ <span>Synced</span>` : `☁ <span>Sign in</span>`;
-  $("#bSync span").textContent = Cloud.user ? "Synced" : "Sign in"; $("#bSync").hidden = !Cloud.ok;
+  $("#bSync span").textContent = Cloud.user ? "Synced" : "Sign in"; $("#bSync").hidden = true;
   let rows = null;
   if (Cloud.user) { try { rows = await Cloud.rows(); } catch (e) { console.warn("account", e); ERR.account = (e && e.message) || String(e); } }
   const has = p => rows && [...rows.keys()].some(k => k.startsWith(p));
-  EV = []; NOW = []; SRC = {}; PROBLEMS = [];
+  EV = []; NOW = []; SRC = {}; PROBLEMS = []; SHOWLIST = []; WANT = []; BACKLOG = [];
+  try { if (!TMDBKEY) TMDBKEY = localStorage.getItem("series-diary-tmdb-key") || ""; } catch (e) {}
+  LINKS = (rows && rows.get("hub:links")) || lsJSON("media-diary-links") || {links: [], hidden: []};
+  if (!Array.isArray(LINKS.links)) LINKS.links = []; if (!Array.isArray(LINKS.hidden)) LINKS.hidden = [];
   if (ERR.account) PROBLEMS.push("Couldn't read your account (" + ERR.account + ") — using what's saved on this device.");
   for (const k of ["book", "game", "show"]) if (ERR[k]) PROBLEMS.push(`Couldn't open the ${APPS[k].name} (${ERR[k]}).`);
   // books
@@ -599,10 +666,13 @@ async function load() {
     if (has("book:")) {
       journal = {books: [], edits: {}, deleted: []};
       const st = rows.get("book:state"); if (st && Array.isArray(st.deleted)) journal.deleted = st.deleted;
+      if (st) { journal.wantAdded = st.wantAdded || []; journal.wantRemoved = st.wantRemoved || []; }
       for (const [k, d] of rows) { if (k.startsWith("book:entry:") && d && d.book) journal.books.push(d.book); else if (k.startsWith("book:edit:") && d && d.title) journal.edits[d.title] = d.changes || {}; }
       SRC.book = "account";
     } else { journal = lsJSON("book-diary-custom-v1"); SRC.book = journal ? "device" : "file"; }
     EV.push(...bookItems(bookBase, journal));
+    const removed = new Set((journal && journal.wantRemoved) || []), readT = new Set(EV.filter(e => e.app === "book").map(e => e.title.toLowerCase()));
+    WANT = [...(bookBase.wantToRead || []), ...((journal && journal.wantAdded) || [])].filter(w => w && w.title && !removed.has(w.id) && !readT.has(w.title.toLowerCase()));
   } else SRC.book = "missing";
   // games
   if (gameBase) {
@@ -615,12 +685,15 @@ async function load() {
       if (doc) { reviews = doc.reviews || []; drafts = doc.drafts || []; SRC.game = "device"; } else SRC.game = "file";
     }
     EV.push(...gameItems(gameBase, reviews, drafts));
+    const playedT = new Set(EV.filter(e => e.app === "game").map(e => e.title.toLowerCase()));
+    BACKLOG = (gameBase.backlog || []).filter(g => g && g.title && !playedT.has(g.title.toLowerCase()));
   } else SRC.game = "missing";
   // shows
   if (showBase) {
     let shows = showBase.seed.shows, userImages = {};
     if (has("series:")) {
       const st = rows.get("series:state"), byId = {};
+      if (st && st.tmdbKey) TMDBKEY = st.tmdbKey;
       for (const [k, d] of rows) if (k.startsWith("series:show:") && d && d.show) byId[k.slice(12)] = d.show;
       const seedById = Object.fromEntries(shows.map(s => [s.id, s]));
       const order = st && Array.isArray(st.order) ? st.order : Object.keys(byId);
@@ -630,7 +703,7 @@ async function load() {
       if (!shows.length) { shows = showBase.seed.shows; SRC.show = "file"; }
     } else {
       const local = (await idbGet("series-diary", "kv", "db")) || lsJSON("sd-db");
-      if (local && Array.isArray(local.shows)) { shows = local.shows; userImages = local.userImages || {}; SRC.show = "device"; } else SRC.show = "file";
+      if (local && Array.isArray(local.shows)) { shows = local.shows; userImages = local.userImages || {}; SRC.show = "device"; if (local.tmdbKey) TMDBKEY = local.tmdbKey; } else SRC.show = "file";
     }
     try {
       const items = showItems(shows.filter(s => s && Array.isArray(s.seasons)), showBase.images, userImages);
@@ -646,6 +719,7 @@ async function load() {
   LOADED = true;
   footer();
   render();
+  fetchRuntimes();
 }
 function footer() {
   const word = {account: "from your account", device: "from this device", file: "file data only", missing: "couldn't be opened"};
@@ -790,6 +864,7 @@ function pageTimeline() {
     </div>`;
   return `<h1>Timeline</h1><p class="lead">Everything you finished, played and watched, across all three diaries. Pick a year, then jump to a month.</p>
     ${PROBLEMS.map(p => `<div class="empty" style="padding:12px 16px;text-align:left;margin-bottom:10px;border-color:#ff8a8a;color:var(--txt)">⚠ ${esc(p)}</div>`).join("")}
+    ${!searching ? otdHTML() : ""}
     ${now.length && !searching ? `<h2 style="margin-top:20px">Right now</h2><div class="now">${now.map(n => `<a class="nowc" data-act="openNow" data-i="${n.ni}">${cover(n.img, n.title)}<div><span class="chip"><span class="dot d-${n.app}"></span>${esc(n.type === "reading" ? "Reading" : n.type === "draft" ? "Review in progress" : "Watching")}</span><b>${esc(n.title)}</b>${n.date ? `<span class="muted" style="font-size:12.5px">${n.type === "reading" ? "since" : "last"} ${esc(fullDay(n.date))}</span>` : ""}</div></a>`).join("")}</div>${nowAll.length > 8 ? `<div style="margin-top:10px"><button class="btn sm" data-act="nowAll">${view.nowAll ? "Show fewer" : "Show all " + nowAll.length}</button></div>` : ""}` : ""}
     <div class="bar"><div class="seg">${[["all", "All"], ["book", "Books"], ["game", "Games"], ["show", "Shows"]].map(([k, l]) => `<a data-act="filter" data-f="${k}" class="${view.f === k ? "on" : ""}">${k !== "all" ? `<span class="dot d-${k}"></span>` : ""}${l}</a>`).join("")}</div>
       <input class="search" id="q" type="search" placeholder="Search all years" value="${esc(view.q)}" autocomplete="off" aria-label="Search titles">
@@ -891,6 +966,9 @@ function pageYear(yArg) {
       ${stat("show", "Shows", epCount.toLocaleString("en-GB"), "episodes" + delta("show", epCount), showsWatched.size ? `${showsWatched.size} show${showsWatched.size > 1 ? "s" : ""}${ended.length ? ` · ${ended.length} finished` : ""}` : "No episodes logged this year")}
     </div>
     <div class="facts">${revWords ? `<span><b>${revWords.toLocaleString("en-GB")}</b> words of reviews</span>` : ""}${best > 1 ? `<span><b>${best}-day</b> streak, ending ${esc(fullDay(bestEnd))}</span>` : ""}${monthTot[busy] ? `<span>Busiest month: <b>${MONTHS[busy]}</b></span>` : ""}${act.length ? `<span><b>${act.length}</b> days with something finished or watched</span>` : ""}</div>
+    <div class="links yactions" style="margin-top:14px"><button class="btn" data-act="yearCard" data-y="${y}">⤓ Save ${y} as a picture</button></div>
+    ${timeHTML(y, books, games, days)}
+    <h2>Every day of ${y}</h2>${heatHTML(y, inY)}
     <h2>Month by month</h2>
     <div class="rhythm"><div class="rgrid">${Array.from({length: 12}, (_, m) => `<div class="rcol">${rcol(m)}</div>`).join("")}</div>
       <div class="rlab">${MON.map(m => `<span>${m}</span>`).join("")}</div>
@@ -918,6 +996,300 @@ function pageYear(yArg) {
     ${lows.length ? `<h2>The ones that didn't land</h2><div class="recs">${lows.map(it => `<div class="rec" data-act="open" data-i="${it.i}">${cover(it.img, it.title)}<div><div class="k">${esc(APPS[it.app].word.slice(0, -1))}</div><b>${esc(it.title)}</b></div><span style="margin-left:auto">${scoreHTML(it)}</span></div>`).join("")}</div>` : ""}
     ${mosaic.length ? `<h2>Everything from ${y}</h2><p class="muted" style="margin:-6px 0 12px">In the order you finished or started them. Amber = books, violet = games, teal = shows.</p><div class="mosaic">${mosaic.map(it => `<div data-act="open" data-i="${it.i}" title="${esc(it.title)}">${cover(it.img, it.title, it.app)}</div>`).join("")}</div>` : ""}
     <h2>Dig deeper</h2><div class="links"><a class="btn" href="${APPS.book.url}"><span class="dot d-book"></span>Book Diary</a><a class="btn" href="${APPS.game.url}"><span class="dot d-game"></span>Video Game Diary · Year in Review</a><a class="btn" href="${APPS.show.url}#year-${y}"><span class="dot d-show"></span>Series Diary · ${y} in review</a></div></div>`;
+}
+
+
+/* ================= On this day ================= */
+function otdHTML() {
+  const t = todayIso(), md = t.slice(5), y0 = +t.slice(0, 4);
+  const hits = EV.filter(e => e.date && e.date.slice(5) === md && +e.date.slice(0, 4) < y0 && (view.f === "all" || e.app === view.f));
+  if (!hits.length) return "";
+  hits.sort((a, b) => b.date.localeCompare(a.date));
+  const what = e => e.type === "eps" ? `Watched ${e.count > 1 ? e.count + " episodes" : "an episode"}` : e.type === "showStart" ? "Started watching" : e.type === "showEnd" ? "Finished the show" : e.app === "book" ? "Finished reading" : "Finished playing";
+  return `<div class="otd"><h2>On this day</h2><div class="muted" style="font-size:13.5px">${esc(fullDay(t).replace(/ \d{4}$/, ""))} in earlier years</div>
+    <div class="otdy">${hits.map(e => { const ago = y0 - +e.date.slice(0, 4); return `<div class="otdc ${e.app}" data-act="open" data-i="${e.i}" role="button" tabindex="0">${cover(e.img, e.title)}<div style="min-width:0"><div class="ago">${e.date.slice(0, 4)} · ${ago} year${ago > 1 ? "s" : ""} ago</div><b>${esc(e.title)}</b><span class="muted" style="font-size:12.5px">${esc(what(e))}</span></div>${scoreHTML(e)}</div>`; }).join("")}</div></div>`;
+}
+
+/* ================= heatmap ================= */
+function heatHTML(y, inY) {
+  const units = {};
+  for (const e of inY) if (e.date) units[e.date] = (units[e.date] || 0) + (e.type === "eps" ? e.count : e.type === "finish" ? 3 : 1);
+  const vals = Object.values(units).sort((a, b) => a - b);
+  if (!vals.length) return `<p class="muted">Nothing with a date this year.</p>`;
+  const q = f => vals[Math.min(vals.length - 1, Math.floor(f * vals.length))];
+  const cuts = [q(.25), q(.5), q(.8)];
+  const lvl = v => !v ? "" : v <= cuts[0] ? "l1" : v <= cuts[1] ? "l2" : v <= cuts[2] ? "l3" : "l4";
+  const jan1 = dnum(`${y}-01-01`), dec31 = dnum(`${y}-12-31`), lead = (new Date(Date.UTC(y, 0, 1)).getUTCDay() + 6) % 7;
+  const cells = [], months = [];
+  for (let i = 0; i < lead; i++) cells.push(`<i class="x"></i>`);
+  for (let d = jan1; d <= dec31; d++) {
+    const iso = diso(d), v = units[iso];
+    if (iso.slice(8) === "01") months.push({m: +iso.slice(5, 7) - 1, col: Math.floor((d - jan1 + lead) / 7)});
+    cells.push(`<i class="${lvl(v)}" data-act="calDay" data-all="1" data-d="${iso}" title="${esc(fullDay(iso))}${v ? "" : " · nothing"}"></i>`);
+  }
+  const cols = Math.ceil(cells.length / 7);
+  return `<div class="rhythm"><div class="heat"><div class="hmon" style="grid-template-columns:repeat(${cols},13px)">${months.map(x => `<span style="grid-column:${x.col + 1}">${MON[x.m]}</span>`).join("")}</div><div class="hgrid">${cells.join("")}</div></div>
+    <div class="hleg">Less <i style="background:var(--bg3)"></i><i class="l1" style="background:color-mix(in srgb,var(--y1) 30%,var(--bg3))"></i><i style="background:color-mix(in srgb,var(--y1) 55%,var(--bg3))"></i><i style="background:color-mix(in srgb,var(--y1) 80%,var(--bg3))"></i><i style="background:var(--y2)"></i> More <span style="margin-left:auto">Episodes count one each, finishing something counts three · tap a day.</span></div></div>`;
+}
+
+/* ================= time spent ================= */
+const RUNTIME_KEY = "media-diary-runtimes";
+let RUNTIMES = lsJSON(RUNTIME_KEY) || {};
+function showMinutes(show) {
+  if (show && show.tmdb && RUNTIMES[show.tmdb]) return RUNTIMES[show.tmdb];
+  const g = ((show && show.genres) || []).join(" ").toLowerCase();
+  return /sitcom|animation|anime|cartoon|comedy/.test(g) ? 23 : 45;
+}
+async function fetchRuntimes() {
+  if (!TMDBKEY || !/^https?:$/.test(location.protocol)) return;
+  const need = [...new Set(EV.filter(e => e.type === "eps" && e.show.tmdb && !RUNTIMES[e.show.tmdb]).map(e => e.show.tmdb))];
+  if (!need.length) return;
+  let got = 0;
+  for (const id of need.slice(0, 80)) {
+    try {
+      const u = new URL(`https://api.themoviedb.org/3/tv/${id}`), headers = {accept: "application/json"};
+      if (/^eyJ/.test(TMDBKEY)) headers.Authorization = "Bearer " + TMDBKEY; else u.searchParams.set("api_key", TMDBKEY);
+      const r = await fetch(u, {headers}); if (!r.ok) { if (r.status === 401) return; continue; }
+      const d = await r.json();
+      const rt = (d.episode_run_time || []).filter(n => n > 0);
+      const m = rt.length ? Math.round(mean(rt)) : (d.last_episode_to_air && d.last_episode_to_air.runtime) || null;
+      if (m) { RUNTIMES[id] = m; got++; }
+    } catch (e) { return; }
+  }
+  if (got) { try { localStorage.setItem(RUNTIME_KEY, JSON.stringify(RUNTIMES)); } catch (e) {} if (location.hash.startsWith("#year")) render(); }
+}
+function bookHours(b) {
+  const pg = b.pages || 0, kind = ((b.raw && b.raw.kind) || "").toLowerCase();
+  if (/audio/.test(kind)) return pg ? pg / 45 : 6;
+  if (/comic|manga/.test(kind)) return pg ? pg / 90 : 1.5;
+  return pg ? pg / 40 : 8;
+}
+function timeHTML(y, books, games, days) {
+  const bh = books.reduce((n, b) => n + bookHours(b), 0), gh = games.reduce((n, g) => n + (g.hours || 0), 0);
+  const sh = days.reduce((n, d) => n + d.count * showMinutes(d.show), 0) / 60;
+  const tot = bh + gh + sh; if (tot < 1) return "";
+  const pct = v => (v / tot * 100).toFixed(1) + "%";
+  const exact = days.length ? days.filter(d => d.show.tmdb && RUNTIMES[d.show.tmdb]).length / days.length : 1;
+  return `<h2>Time with stories</h2><div class="panel">
+    <div class="tnum">≈ ${Math.round(tot).toLocaleString("en-GB")} hours</div>
+    <div class="muted" style="font-size:13.5px">That's about ${Math.round(tot / 24)} full days, or ${(tot / 365).toFixed(1)} hours a day.</div>
+    <div class="tbar"><i style="width:${pct(bh)};background:var(--book)"></i><i style="width:${pct(gh)};background:var(--game)"></i><i style="width:${pct(sh)};background:var(--show)"></i></div>
+    <div class="tleg"><span><span class="dot d-book"></span> Reading<b>${Math.round(bh).toLocaleString("en-GB")} h</b></span><span><span class="dot d-game"></span> Playing<b>${Math.round(gh).toLocaleString("en-GB")} h</b></span><span><span class="dot d-show"></span> Watching<b>${Math.round(sh).toLocaleString("en-GB")} h</b></span></div>
+    <div class="muted" style="font-size:12px;margin-top:10px">Estimate: game hours as you logged them, books at about 40 pages an hour, episodes at ${exact > .5 ? "their real length from TMDB" : "about 45 minutes (23 for sitcoms and cartoons)"}.</div></div>`;
+}
+
+/* ================= shareable year card ================= */
+function loadImg(src) {
+  return new Promise(res => { if (!src) return res(null); const im = new Image(); if (!src.startsWith("data:")) im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; setTimeout(() => res(null), 6000); });
+}
+async function yearCard(y) {
+  toastMsg("Making your picture…");
+  const inY = EV.filter(e => e.year === y), books = inY.filter(e => e.app === "book"), games = inY.filter(e => e.app === "game"), days = inY.filter(e => e.type === "eps");
+  const eps = days.reduce((n, d) => n + d.count, 0), shows = new Set(days.map(d => d.show.id)).size;
+  const pages = books.reduce((n, b) => n + b.pages, 0), hours = games.reduce((n, g) => n + g.hours, 0);
+  const best = L => [...L].filter(x => x.score10 != null).sort((a, b) => b.score10 - a.score10)[0];
+  const sAvg = {}; days.forEach(d => d.eps.forEach(e => { if (typeof e.r === "number") (sAvg[d.show.id] = sAvg[d.show.id] || {d, r: []}).r.push(e.r); }));
+  const bs = Object.values(sAvg).filter(x => x.r.length >= 3).map(x => ({...x.d, title: x.d.show.title, score10: mean(x.r), scoreText: fmt(mean(x.r))})).sort((a, b) => b.score10 - a.score10)[0];
+  const picks = [["Book of the year", "book", best(books)], ["Game of the year", "game", best(games)], ["Show of the year", "show", bs]].filter(x => x[2]);
+  try { await document.fonts.ready; } catch (e) {}
+  const W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+  const [c1, c2] = yearColours(y), css = getComputedStyle(document.documentElement);
+  const col = k => css.getPropertyValue("--" + k).trim();
+  g.fillStyle = "#0d1015"; g.fillRect(0, 0, W, H);
+  const glow = (x, yy, r, color) => { const gr = g.createRadialGradient(x, yy, 0, x, yy, r); gr.addColorStop(0, color + "55"); gr.addColorStop(1, color + "00"); g.fillStyle = gr; g.fillRect(0, 0, W, H); };
+  glow(180, 260, 700, c1.startsWith("#") ? c1 : "#888888"); glow(950, 120, 700, c2.startsWith("#") ? c2 : "#888888");
+  const F = (w, sz) => `${w} ${sz}px Inter, system-ui, sans-serif`;
+  g.fillStyle = "#cdd5df"; g.font = F(600, 38); g.fillText("My year in books, games and shows", 80, 170);
+  const gr = g.createLinearGradient(80, 0, 900, 0); gr.addColorStop(0, c1); gr.addColorStop(1, c2);
+  g.fillStyle = gr; g.font = F(800, 300); g.fillText(String(y), 64, 450);
+  const stat = (x, k, n, lab, sub) => {
+    g.fillStyle = "rgba(255,255,255,.06)"; roundRect(g, x, 520, 290, 250, 28); g.fill();
+    g.fillStyle = col(k); g.font = F(700, 30); g.fillText(lab, x + 28, 575);
+    g.fillStyle = "#f1f4f8"; g.font = F(800, 96); g.fillText(n, x + 24, 680);
+    g.fillStyle = "#8f9cad"; g.font = F(500, 26); g.fillText(sub, x + 28, 735);
+  };
+  stat(80, "book", String(books.length), "Books", pages ? pages.toLocaleString("en-GB") + " pages" : "finished");
+  stat(395, "game", String(games.length), "Games", hours ? Math.round(hours) + " hours" : "played");
+  stat(710, "show", eps.toLocaleString("en-GB"), "Episodes", shows ? shows + " shows" : "watched");
+  let yy = 850;
+  g.fillStyle = "#f1f4f8"; g.font = F(800, 46); g.fillText("The best of " + y, 80, yy + 20); yy += 70;
+  const imgs = await Promise.all(picks.map(p => loadImg(p[2].img)));
+  picks.forEach(([lab, k, it], i) => {
+    const top = yy + i * 290;
+    g.fillStyle = "rgba(255,255,255,.05)"; roundRect(g, 80, top, 920, 260, 30); g.fill();
+    const im = imgs[i];
+    g.save(); roundRect(g, 104, top + 24, 141, 212, 16); g.clip();
+    if (im) { const r = Math.max(141 / im.width, 212 / im.height), w = im.width * r, h = im.height * r; g.drawImage(im, 104 + (141 - w) / 2, top + 24 + (212 - h) / 2, w, h); }
+    else { g.fillStyle = col(k); g.globalAlpha = .35; g.fillRect(104, top + 24, 141, 212); g.globalAlpha = 1; }
+    g.restore();
+    g.fillStyle = col(k); g.font = F(700, 30); g.fillText(lab, 280, top + 80);
+    g.fillStyle = "#f1f4f8"; g.font = F(700, 48); wrapText(g, it.title, 280, top + 140, 560, 56, 2);
+    const v = it.scoreText; g.font = F(800, 44); const tw = g.measureText(v).width + 36;
+    g.fillStyle = `hsl(${hue(it.score10)} 60% 38%)`; roundRect(g, 1000 - 24 - tw, top + 24, tw, 66, 16); g.fill();
+    g.fillStyle = "#fff"; g.fillText(v, 1000 - 24 - tw + 18, top + 72);
+  });
+  g.fillStyle = "#8f9cad"; g.font = F(600, 30); g.fillText("Media Diary", 80, H - 90);
+  const mk = [[col("book"), 0], [col("game"), 1], [col("show"), 2]]; mk.forEach(([cc, i]) => { g.fillStyle = cc; roundRect(g, 1000 - 70 + i * 24, H - 130 + [0, 14, 7][i], 16, 50 - [0, 14, 7][i], 4); g.fill(); });
+  const blob = await new Promise(r => c.toBlob(r, "image/png"));
+  if (!blob) { toastMsg("Couldn't make the picture"); return; }
+  const url = URL.createObjectURL(blob), file = new File([blob], `media-diary-${y}.png`, {type: "image/png"});
+  const canShare = navigator.canShare && navigator.canShare({files: [file]});
+  window.__card = file;
+  openModal(`<h2 style="margin-top:0">${y} as a picture</h2><img src="${url}" alt="Your ${y} in review" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:14px;border:1px solid var(--line2)">
+    <div class="drow">${canShare ? `<button class="btn" data-act="shareCard">Share…</button>` : ""}<a class="btn pri" href="${url}" download="media-diary-${y}.png">Save picture</a></div>`, "sm");
+}
+function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function wrapText(g, text, x, y, maxW, lh, maxLines) {
+  const words = String(text).split(/\s+/); let line = "", n = 0;
+  for (let i = 0; i < words.length; i++) {
+    const t = line ? line + " " + words[i] : words[i];
+    if (g.measureText(t).width > maxW && line) {
+      if (n === maxLines - 1) { while (g.measureText(line + "…").width > maxW && line.length) line = line.slice(0, -1); g.fillText(line + "…", x, y + n * lh); return; }
+      g.fillText(line, x, y + n * lh); n++; line = words[i];
+    } else line = t;
+  }
+  g.fillText(line, x, y + n * lh);
+}
+let toastTimer = null;
+function toastMsg(t) { let el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.style.cssText = "position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--hi);color:#0d1015;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.4)"; document.body.appendChild(el); } el.textContent = t; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => el.hidden = true, 2200); }
+
+/* ================= what's next ================= */
+const TASTE_ALIAS = {"science fiction": "sci-fi", "scifi": "sci-fi", "sci-fi & fantasy": "sci-fi", "action & adventure": "action", "rpg": "rpg", "role-playing": "rpg", "horror": "horror", "survival horror": "horror", "psychological horror": "horror", "mystery": "mystery", "crime": "crime", "thriller": "thriller", "fantasy": "fantasy", "drama": "drama", "comedy": "comedy", "sitcom": "comedy", "animation": "animation", "anime": "anime"};
+const normTag = t => { t = String(t || "").toLowerCase().trim(); return TASTE_ALIAS[t] || t; };
+function candidates() {
+  const steamImg = g => (g.info && g.info.image) || (g.info && g.info.appid ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.info.appid}/header.jpg` : null);
+  const books = WANT.map(w => ({app: "book", title: w.title, sub: [w.author, w.pages ? w.pages + " pages" : ""].filter(Boolean).join(" · "), img: (w.images || [])[0] ? (/^(https?:|data:)/.test(w.images[0]) ? w.images[0] : APPS.book.url + w.images[0]) : (w.isbn ? `https://covers.openlibrary.org/b/isbn/${w.isbn}-M.jpg?default=false` : null), tags: (w.tags || []).map(normTag), added: w.added || "", raw: w}));
+  const games = BACKLOG.map(g => ({app: "game", title: (g.info && g.info.status === "matched" && g.info.title) || g.title, sub: [g.platform, g.genre].filter(Boolean).join(" · "), img: steamImg(g), wide: true, tags: [g.genre, ...((g.info && g.info.genres) || [])].filter(Boolean).flatMap(x => String(x).split(/[\/,]/)).map(normTag), raw: g}));
+  const shows = SHOWLIST.filter(x => x.s.status === "Watchlist" || x.s.status === "On Hold").map(x => ({app: "show", title: x.title, sub: x.s.status === "On Hold" ? "On hold — pick it back up" : "On your watchlist", img: x.img, tags: (x.s.genres || []).map(normTag), show: x.s, held: x.s.status === "On Hold"}));
+  return {book: books, game: games, show: shows};
+}
+function tasteProfile() {
+  const since = diso(dnum(todayIso()) - 365), w = {}, why = {};
+  const add = (tags, it, k) => tags.forEach(t => { t = normTag(t); if (!t || t === "favorites") return; w[t] = (w[t] || 0) + k; (why[t] = why[t] || []).push(it.title); });
+  for (const e of EV) {
+    if (!e.date || e.date < since || e.score10 == null) continue;
+    const k = e.score10 >= 8 ? 2 : e.score10 >= 7 ? 1 : e.score10 <= 4 ? -1 : 0; if (!k) continue;
+    if (e.app === "book") add((e.raw && e.raw.tags) || [], e, k);
+    else if (e.type === "eps") add((e.show.genres || []), e, k * Math.min(1, e.count / 3));
+  }
+  return {w, why};
+}
+function scoreCand(c, taste) {
+  let sc = 0, best = null;
+  for (const t of c.tags) { const v = taste.w[t] || 0; sc += v; if (v > 0 && (!best || v > taste.w[best])) best = t; }
+  if (c.held) sc += 1;
+  return {sc, best};
+}
+function pickFor(app) {
+  const C = candidates(), taste = tasteProfile();
+  const pool = (app === "any" ? [...C.book, ...C.game, ...C.show] : C[app] || []).map(c => ({c, ...scoreCand(c, taste)}));
+  if (!pool.length) return null;
+  pool.sort((a, b) => b.sc - a.sc);
+  const top = pool.slice(0, Math.max(5, Math.ceil(pool.length * .15)));
+  const p = top[Math.floor(Math.random() * top.length)];
+  const loved = p.best ? [...new Set(taste.why[p.best])].slice(0, 3) : [];
+  const g = p.c.raw || {}, gen = p.c.app === "game" ? (g.genre || "").trim() : "";
+  const fallback = p.c.held ? "You put this on hold — maybe it's time." : p.c.app === "game" ? `${gen ? (/^[aeiou]/i.test(gen) || /^[FHLMNRSX][A-Z]/.test(gen) ? "An " : "A ") + gen + " game" : "Something"} from your ${g.platform ? g.platform + " " : ""}backlog.` : p.c.app === "book" && p.c.raw && p.c.raw.added ? `On your list since ${fullDay(p.c.raw.added)}.` : "Something different for a change.";
+  return {...p, why: p.best ? `You've been loving ${p.best} lately (${loved.join(", ")}).` : fallback};
+}
+function pageNext() {
+  const C = candidates(), taste = tasteProfile();
+  if (!view.pick) view.pick = pickFor(view.pickApp || "any");
+  const p = view.pick;
+  const label = {book: "Book", game: "Game", show: "Show"};
+  const list = (app, title, items, limit) => {
+    const sorted = items.map(c => ({c, ...scoreCand(c, taste)})).sort((a, b) => b.sc - a.sc);
+    const shown = view.nextAll === app ? sorted : sorted.slice(0, limit);
+    return `<div class="ncol"><h3><span class="dot d-${app}"></span>${title} <span class="muted" style="font-weight:500;font-size:12.5px">${items.length}</span></h3>
+      ${shown.map(({c, best}) => `<div class="nitem">${cover(c.img, c.title, c.wide ? "wide" : "")}<div style="min-width:0"><b>${esc(c.title)}</b><span class="muted">${esc(c.sub || "")}</span></div>${best ? `<span class="fit" title="Fits your recent taste">${esc(best)}</span>` : ""}</div>`).join("") || `<p class="muted">Nothing here.</p>`}
+      ${sorted.length > limit ? `<button class="btn sm nmore" data-act="nextAll" data-app="${app}">${view.nextAll === app ? "Show fewer" : "Show all " + sorted.length}</button>` : ""}</div>`;
+  };
+  return `<h1>What's next</h1><p class="lead">Your want-to-read list, game backlog and show watchlist in one place, ordered by what fits your recent favourites.</p>
+    <div class="bar" style="margin-top:0"><div class="seg">${[["any", "Anything"], ["book", "A book"], ["game", "A game"], ["show", "A show"]].map(([k, l]) => `<a data-act="pickApp" data-app="${k}" class="${(view.pickApp || "any") === k ? "on" : ""}">${k !== "any" ? `<span class="dot d-${k}"></span>` : ""}${l}</a>`).join("")}</div></div>
+    ${p ? `<div class="pick">${cover(p.c.img, p.c.title, p.c.wide ? "wide" : "")}<div><div class="chip"><span class="dot d-${p.c.app}"></span>${label[p.c.app]} · picked for you</div><h3>${esc(p.c.title)}</h3><div class="muted">${esc(p.c.sub || "")}</div><div class="why">${esc(p.why)}</div>
+      <div class="links" style="margin:0"><button class="btn pri" data-act="pickAgain">🎲 Pick another</button><a class="btn" href="${APPS[p.c.app].url}${p.c.app === "show" ? "#show-" + encodeURIComponent(p.c.show.id) : ""}">Open in ${esc(APPS[p.c.app].name)}</a></div></div></div>` : `<div class="empty">Nothing on your lists yet.</div>`}
+    <h2>Your lists</h2>
+    <div class="ncols">${list("book", "Want to read", C.book, 8)}${list("game", "Game backlog", C.game, 8)}${list("show", "Watchlist & on hold", C.show, 8)}</div>
+    <p class="muted" style="font-size:12.5px;margin-top:12px">“Fits” tags show which of your recent favourites a pick lines up with, from books and shows you rated 7 or more in the last year.</p>`;
+}
+
+/* ================= linked works ================= */
+function entities() {
+  const out = [], seen = new Set();
+  for (const e of EV) {
+    if ((e.app === "book" || e.app === "game") && e.type === "finish") {
+      const key = (e.app === "book" ? "b:" : "g:") + e.title; if (seen.has(key)) continue; seen.add(key);
+      out.push({key, app: e.app, title: e.title, img: e.img, score10: e.score10, scoreText: e.scoreText, i: e.i, year: e.year});
+    }
+  }
+  for (const x of SHOWLIST) {
+    const anyEv = EV.find(e => e.app === "show" && e.show.id === x.id);
+    out.push({key: "s:" + x.id, app: "show", title: x.title, img: x.img, score10: x.rating, scoreText: x.rating == null ? "" : fmt(x.rating), i: anyEv ? anyEv.i : null, show: x.s});
+  }
+  return out;
+}
+const STOP = new Set(["the", "a", "an", "der", "die", "das", "of", "and", "season", "series", "complete", "compendium", "volume", "vol", "book", "part", "edition", "remastered", "definitive", "legacy", "collection"]);
+function franchiseKey(title) {
+  let t = String(title).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
+  t = t.split(/\s*[:\-–(]\s+|\s*:\s*/)[0];
+  const w = t.replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(x => x && !STOP.has(x) && !/^(\d+|[ivx]+)$/.test(x));
+  const k = w.join(" ");
+  return k.length >= 4 ? k : "";
+}
+function linkGroups() {
+  const ents = entities(), byKey = Object.fromEntries(ents.map(e => [e.key, e]));
+  const groups = [], used = new Set();
+  for (const L of LINKS.links) {
+    const members = L.members.map(k => byKey[k]).filter(Boolean);
+    if (members.length >= 2) { groups.push({id: L.id, name: L.name, members, manual: true}); }
+  }
+  const fk = {};
+  for (const e of ents) { const k = franchiseKey(e.title); if (k) (fk[k] = fk[k] || []).push(e); }
+  for (const [k, members] of Object.entries(fk)) {
+    if (new Set(members.map(m => m.app)).size < 2 || LINKS.hidden.includes(k)) continue;
+    if (groups.some(g => g.manual && g.members.every(m => members.includes(m)))) continue;
+    groups.push({id: "auto:" + k, name: members.find(m => m.app === "show")?.title || members[0].title.split(":")[0], members, auto: k});
+  }
+  return groups;
+}
+function pageLinked() {
+  const groups = linkGroups(), label = {book: "Books", game: "Games", show: "Show"};
+  const card = g => {
+    const by = {}; g.members.forEach(m => (by[m.app] = by[m.app] || []).push(m));
+    const avgs = Object.entries(by).map(([app, L]) => [app, mean(L.map(m => m.score10).filter(v => v != null))]).filter(x => x[1] != null).sort((a, b) => b[1] - a[1]);
+    const word = {book: "the book" + ((by.book || []).length > 1 ? "s" : ""), game: "the game" + ((by.game || []).length > 1 ? "s" : ""), show: "the show"};
+    const verdict = avgs.length >= 2 ? (Math.abs(avgs[0][1] - avgs[avgs.length - 1][1]) < .5 ? `You liked them about the same (${avgs.map(([a, v]) => word[a] + " " + fmt(v)).join(", ")}).` : `You liked <b>${word[avgs[0][0]]}</b> more: ${fmt(avgs[0][1])} against ${fmt(avgs[avgs.length - 1][1])} for ${word[avgs[avgs.length - 1][0]]}.`) : "";
+    return `<div class="lgroup"><div class="lghead"><h3>${esc(g.name)}</h3><span class="muted" style="font-size:12.5px">${g.manual ? "linked by you" : "found by title"}</span><span style="margin-left:auto"></span>${g.manual ? `<button class="btn sm" data-act="linkEdit" data-id="${esc(g.id)}">Edit</button>` : `<button class="btn sm" data-act="linkHide" data-k="${esc(g.auto)}">Not related</button>`}</div>
+      <div class="lgcols">${["book", "game", "show"].filter(a => by[a]).map(a => `<div class="lgcol ${a}"><h4><span class="dot d-${a}"></span>${label[a]}</h4>${by[a].map(m => `<div class="nitem" ${m.i != null ? `data-act="open" data-i="${m.i}" style="cursor:pointer"` : ""}>${cover(m.img, m.title)}<div style="min-width:0"><b>${esc(m.title)}</b>${m.year ? `<span class="muted">${m.year}</span>` : ""}</div>${m.score10 != null ? `<span class="sc" style="background:${scol(m.score10)}">${esc(m.scoreText)}</span>` : ""}</div>`).join("")}</div>`).join("")}</div>
+      ${verdict ? `<div class="verdict">${verdict}</div>` : ""}</div>`;
+  };
+  return `<h1>Linked works</h1><p class="lead">The same story across books, games and shows, with what you thought of each. Found by matching titles, plus any you link yourself.</p>
+    <div class="links" style="margin:0 0 16px"><button class="btn pri" data-act="linkNew">＋ Link works yourself</button>${LINKS.hidden.length ? `<button class="btn" data-act="linkUnhide">Show ${LINKS.hidden.length} hidden</button>` : ""}</div>
+    ${groups.length ? groups.map(card).join("") : `<div class="empty">No links yet — try linking a book and its show.</div>`}`;
+}
+async function saveLinks() {
+  try { localStorage.setItem("media-diary-links", JSON.stringify(LINKS)); } catch (e) {}
+  if (Cloud.user) { try { await Cloud.put("hub:links", LINKS); } catch (e) { toastMsg("Saved on this device (couldn't reach your account)"); } }
+}
+function linkModal(id) {
+  const L = id ? LINKS.links.find(x => x.id === id) : null;
+  view.linkSel = L ? [...L.members] : []; view.linkId = id || null; view.linkName = L ? L.name : "";
+  drawLinkModal("");
+}
+function drawLinkModal(q) {
+  const ents = entities(), byKey = Object.fromEntries(ents.map(e => [e.key, e]));
+  const ql = q.trim().toLowerCase();
+  const res = ql ? ents.filter(e => e.title.toLowerCase().includes(ql) && !view.linkSel.includes(e.key)).slice(0, 30) : [];
+  const sel = view.linkSel.map(k => byKey[k]).filter(Boolean);
+  openModal(`<h2 style="margin-top:0">${view.linkId ? "Edit link" : "Link works"}</h2>
+    <p class="muted" style="margin-top:0">Pick two or more books, games or shows that belong together.</p>
+    <div class="field"><label for="f-lname">Name</label><input id="f-lname" value="${esc(view.linkName || "")}" placeholder="e.g. Buffyverse"></div>
+    <div class="selchips">${sel.map(e => `<span><span class="dot d-${e.app}"></span>${esc(e.title)}<button data-act="linkUnsel" data-k="${esc(e.key)}" aria-label="Remove">×</button></span>`).join("") || `<span class="muted" style="background:none;padding:0">Nothing picked yet.</span>`}</div>
+    <div class="field"><input id="f-lq" placeholder="Search your books, games and shows" value="${esc(q)}" autocomplete="off"></div>
+    <div class="sres2">${res.map(e => `<div class="nitem" data-act="linkSel" data-k="${esc(e.key)}">${cover(e.img, e.title)}<div style="min-width:0"><b>${esc(e.title)}</b><span class="muted">${esc(APPS[e.app].word.slice(0, -1))}${e.year ? " · " + e.year : ""}</span></div></div>`).join("")}</div>
+    <div class="drow">${view.linkId ? `<button class="btn" data-act="linkDelete">Delete link</button>` : ""}<button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="linkSave" ${sel.length < 2 ? "disabled" : ""}>Save</button></div>`, "sm");
+  const inp = $("#f-lq"); inp.focus(); try { inp.setSelectionRange(q.length, q.length); } catch (e) {}
+  inp.oninput = () => { view.linkName = $("#f-lname").value; drawLinkModal(inp.value); };
 }
 
 /* ---------------- detail window ---------------- */
@@ -961,12 +1333,12 @@ function signInModal() {
 function render() {
   if (!LOADED) return;
   const h = location.hash.replace(/^#\/?/, "");
-  const page = h.startsWith("year") ? "year" : "timeline";
+  const page = h.startsWith("year") ? "year" : h.startsWith("next") ? "next" : h.startsWith("linked") ? "linked" : "timeline";
   document.querySelectorAll("#tabs a, .bnav a[data-p]").forEach(a => a.classList.toggle("on", a.dataset.p === page));
-  $("#app").innerHTML = page === "year" ? pageYear(h.split("-")[1]) : pageTimeline();
+  $("#app").innerHTML = page === "year" ? pageYear(h.split("-")[1]) : page === "next" ? pageNext() : page === "linked" ? pageLinked() : pageTimeline();
   document.body.style.cssText = page === "year" && view.year ? yVars(view.year) : "";
 
-  document.title = page === "year" ? `${view.year} in review · Media Diary` : "Media Diary";
+  document.title = page === "year" ? `${view.year} in review · Media Diary` : page === "next" ? "What's next · Media Diary" : page === "linked" ? "Linked works · Media Diary" : "Media Diary";
 }
 window.addEventListener("hashchange", () => { closeModal(); render(); window.scrollTo(0, 0); });
 document.addEventListener("change", e => { if (e.target.dataset && e.target.dataset.actChange === "calPick") { view.calM = e.target.value; render(); } });
@@ -1001,10 +1373,11 @@ document.addEventListener("click", async e => {
   else if (act === "mode") { view.mode = a.dataset.m; try { localStorage.setItem("media-diary-tl-mode", view.mode); } catch (x) {} render(); }
   else if (act === "calGo") { view.calM = a.dataset.m; render(); }
   else if (act === "calDay") {
-    const d = a.dataset.d, week = a.dataset.week, n0 = dnum(d), n1 = week ? n0 + 6 : n0;
+    const d = a.dataset.d, week = a.dataset.week, n0 = dnum(d), n1 = week ? n0 + 6 : n0, src = a.dataset.all ? EV : filtered();
+    if (a.dataset.all) view.calSpans = spansFor(EV);
     const on = (view.calSpans || []).map((sp, k) => ({sp, k})).filter(({sp}) => dnum(sp.s) <= n1 && dnum(sp.e) >= n0);
-    const happened = filtered().filter(x => x.date && dnum(x.date) >= n0 && dnum(x.date) <= n1 && x.type !== "eps");
-    const eps = filtered().filter(x => x.type === "eps" && dnum(x.date) >= n0 && dnum(x.date) <= n1);
+    const happened = src.filter(x => x.date && dnum(x.date) >= n0 && dnum(x.date) <= n1 && x.type !== "eps");
+    const eps = src.filter(x => x.type === "eps" && dnum(x.date) >= n0 && dnum(x.date) <= n1);
     const lbl = {book: "Reading", game: "Playing", show: "Watching"};
     const row = ({sp, k}) => { const len = dnum(sp.e) - dnum(sp.s) + 1, at = n0 - dnum(sp.s) + 1;
       return `<div class="ev ${sp.app}" data-act="spanOpen" data-k="${k}" role="button" tabindex="0">${cover(sp.it.img, sp.title)}<div><div class="evk"><span class="t">${lbl[sp.app]}</span>${!week && len > 1 ? `<span class="prog">day ${at} of ${sp.ongoing ? len + " so far" : len}</span>` : ""}</div><div class="evt">${esc(sp.title)}</div><div class="evs2">${esc(fullDay(sp.s))} – ${sp.ongoing ? "now" : esc(fullDay(sp.e))}${sp.eps ? ` · ${sp.eps} episodes` : ""}</div></div><div class="evr">${scoreHTML(sp.it)}</div></div>`; };
@@ -1018,6 +1391,24 @@ document.addEventListener("click", async e => {
   }
   else if (act === "spanOpen") { const sp = (view.calSpans || [])[+a.dataset.k]; if (!sp) return; if (sp.now) detail({...sp.now, i: -1}); else if (sp.days && sp.days.length > 1) { const all = {...sp.it, eps: sp.days.flatMap(x => x.eps.map(e => ({...e, d: x.date}))), count: sp.eps, date: sp.e, runStart: sp.s}; detail(all); } else detail(sp.it); }
   else if (act === "nowAll") { view.nowAll = !view.nowAll; render(); }
+  else if (act === "yearCard") yearCard(+a.dataset.y);
+  else if (act === "shareCard") { try { await navigator.share({files: [window.__card], title: "My year in review"}); } catch (x) {} }
+  else if (act === "pickApp") { view.pickApp = a.dataset.app; view.pick = pickFor(view.pickApp); render(); }
+  else if (act === "pickAgain") { view.pick = pickFor(view.pickApp || "any"); render(); }
+  else if (act === "nextAll") { view.nextAll = view.nextAll === a.dataset.app ? null : a.dataset.app; render(); }
+  else if (act === "linkNew") linkModal(null);
+  else if (act === "linkEdit") linkModal(a.dataset.id);
+  else if (act === "linkSel") { view.linkName = $("#f-lname").value; view.linkSel.push(a.dataset.k); drawLinkModal(""); }
+  else if (act === "linkUnsel") { view.linkName = $("#f-lname").value; view.linkSel = view.linkSel.filter(k => k !== a.dataset.k); drawLinkModal($("#f-lq").value); }
+  else if (act === "linkSave") {
+    const name = $("#f-lname").value.trim() || entities().find(e => e.key === view.linkSel[0])?.title || "Linked works";
+    if (view.linkId) { const L = LINKS.links.find(x => x.id === view.linkId); L.members = view.linkSel; L.name = name; }
+    else LINKS.links.push({id: "l" + Date.now().toString(36), name, members: view.linkSel});
+    closeModal(); await saveLinks(); render(); toastMsg("Link saved");
+  }
+  else if (act === "linkDelete") { LINKS.links = LINKS.links.filter(x => x.id !== view.linkId); closeModal(); await saveLinks(); render(); }
+  else if (act === "linkHide") { LINKS.hidden.push(a.dataset.k); await saveLinks(); render(); }
+  else if (act === "linkUnhide") { LINKS.hidden = []; await saveLinks(); render(); }
   else if (act === "close") closeModal();
   else if (act === "signin") signInModal();
   else if (act === "doSignin") doSignin();
@@ -1035,7 +1426,8 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
   const open = ev => {
     ev.preventDefault(); ev.stopPropagation(); if (m) return close();
     m = document.createElement("div"); m.className = "dsw-menu"; m.setAttribute("role", "menu");
-    m.innerHTML = LIST.map(([k, n, s, u, c]) => `<a role="menuitem" href="${u}" class="${k === ME ? "on" : ""}"><i style="background:${c}"></i><span>${n}<small>${k === ME ? "You're here" : s}</small></span></a>`).join("");
+    m.innerHTML = LIST.map(([k, n, s, u, c]) => `<a role="menuitem" href="${u}" class="${k === ME ? "on" : ""}"><i style="background:${c}"></i><span>${n}<small>${k === ME ? "You're here" : s}</small></span></a>`).join("") +
+      (Cloud.ok ? `<a role="menuitem" href="#" data-act="signin" style="border-top:1px solid rgba(255,255,255,.08);margin-top:4px"><i style="background:#cbd5e1"></i><span>${Cloud.user ? "Your account" : "Sign in"}<small>${Cloud.user ? "Synced · " + esc(Cloud.user.email || "") : "Same account as the diaries' Sync"}</small></span></a>` : "");
     document.body.appendChild(m);
     const r = ev.currentTarget.getBoundingClientRect();
     if (r.top > innerHeight / 2) { m.style.bottom = (innerHeight - r.top + 8) + "px"; m.style.right = "8px"; }
