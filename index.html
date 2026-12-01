@@ -286,7 +286,12 @@ const Cloud = {
     for (let from = 0; ; from += 1000) {
       const {data, error} = await this.client.from("diary_items").select("key,data").range(from, from + 999);
       if (error) throw error;
-      for (const r of data) out.set(r.key, r.data);
+      // Book and Series Diary store {body, updated} (or {removed: true}); the game diary stores the review itself
+      for (const r of data) {
+        const d = r.data;
+        if (/^(book|series):/.test(r.key)) { if (d && !d.removed && d.body !== undefined) out.set(r.key, d.body); else if (d && !d.removed && !("updated" in d)) out.set(r.key, d); }
+        else out.set(r.key, d);
+      }
       if (data.length < 1000) break;
     }
     return out;
@@ -462,6 +467,7 @@ async function load() {
       shows = order.map(id => byId[id] || seedById[id]).filter(Boolean);
       for (const id of Object.keys(byId)) if (!order.includes(id)) shows.push(byId[id]);
       SRC.show = "account";
+      if (!shows.length) { shows = showBase.seed.shows; SRC.show = "file"; }
     } else {
       const local = (await idbGet("series-diary", "kv", "db")) || lsJSON("sd-db");
       if (local && Array.isArray(local.shows)) { shows = local.shows; userImages = local.userImages || {}; SRC.show = "device"; } else SRC.show = "file";
