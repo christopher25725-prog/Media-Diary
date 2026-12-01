@@ -116,16 +116,42 @@ h2{font-size:21px;color:var(--hi);margin:34px 0 14px;letter-spacing:-.01em}
 .cd:hover{background:rgba(255,255,255,.04)}
 .cd.out{color:rgba(255,255,255,.22)}
 .cd.today span:first-child{background:var(--show);color:#062;border-radius:999px;padding:1px 7px}
-.cd .ep{font-size:11px;font-weight:700;color:var(--show);display:flex;align-items:center;gap:3px}
-.cd .ep::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--show)}
-.clane{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:3px;padding:0 3px}
-.sbar{height:22px;border-radius:7px;margin:0 2px;padding:0 8px;font-size:12px;font-weight:650;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;color:#0d1015;text-decoration:none;min-width:0}
-.sbar.book{background:var(--book)}.sbar.game{background:var(--game)}.sbar.show{background:var(--show)}
-.sbar.cl{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}
-.sbar.cr{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0}
-.sbar.go{background-image:linear-gradient(90deg,transparent 70%,rgba(13,16,21,.55))}
-.sbar:hover{filter:brightness(1.1)}
-.wmore{font-size:11.5px;color:var(--mut);padding:3px 9px 0;cursor:pointer}
+.cd .epc{font-size:11px;font-weight:700;color:var(--show);display:flex;align-items:center;gap:3px}
+.cd .epc::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--show)}
+.cd{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;min-height:74px}
+.cd .cdt{display:flex;justify-content:space-between;align-items:center}
+.fin{display:flex;gap:3px;align-items:flex-end}
+.fin .fc{position:relative;width:30px;height:44px;border-radius:5px;overflow:hidden;box-shadow:0 0 0 2px var(--c);flex:none;background:var(--bg3)}
+.fin .fc img{width:100%;height:100%;object-fit:cover;display:block}
+.fin .fc.book{--c:var(--book)}.fin .fc.game{--c:var(--game)}.fin .fc.show{--c:var(--show)}
+.fin .fc b{position:absolute;right:0;bottom:0;font-size:9.5px;line-height:1;padding:2px 3px;border-radius:4px 0 0 0;color:#fff}
+.fin .more{font-size:11px;color:var(--mut);font-weight:700}
+.cd.hasfin{background:rgba(255,255,255,.035)}
+.clines{padding:0 4px 2px}
+.cline{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:3px}
+.sline{height:5px;border-radius:3px;margin:0 3px;opacity:.6;cursor:pointer}
+.sline.book{background:var(--book)}.sline.game{background:var(--game)}.sline.show{background:var(--show)}
+.sline.cl{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}.sline.cr{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0}
+.sline.go{background-image:linear-gradient(90deg,transparent 60%,rgba(13,16,21,.7))}
+.sline:hover{opacity:1}
+/* month at a glance */
+.gl{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-top:12px}
+.glh{display:grid;grid-template-columns:200px 1fr;gap:10px;font-size:11px;color:var(--mut);margin-bottom:4px}
+.glh .ticks{display:grid}
+.glr{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;padding:4px 0;cursor:pointer;border-radius:8px}
+.glr:hover{background:rgba(255,255,255,.03)}
+.glr .lab{display:flex;gap:8px;align-items:center;min-width:0}
+.glr .lab .cov{width:22px;height:32px;border-radius:4px;font-size:6px}
+.glr .lab b{font-size:13px;color:var(--hi);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.glr .lab small{display:block;font-size:11px;color:var(--mut);white-space:nowrap}
+.track{display:grid;height:14px;position:relative;background-image:linear-gradient(to right,rgba(255,255,255,.05) 1px,transparent 1px);background-size:calc(100% / var(--n)) 100%}
+.gbar{height:10px;align-self:center;border-radius:5px;position:relative;opacity:.85}
+.gbar.book{background:var(--book)}.gbar.game{background:var(--game)}.gbar.show{background:var(--show)}
+.gbar.cl{border-top-left-radius:0;border-bottom-left-radius:0}.gbar.cr{border-top-right-radius:0;border-bottom-right-radius:0}
+.gbar.go{background-image:linear-gradient(90deg,transparent 60%,rgba(13,16,21,.7))}
+.gend{width:14px;height:14px;border-radius:50%;align-self:center;justify-self:end;margin-right:-4px;border:3px solid var(--bg2);z-index:1}
+.gend.book{background:var(--book)}.gend.game{background:var(--game)}.gend.show{background:var(--show)}
+.gtick{width:2px;height:14px;align-self:center;justify-self:center;background:#fff;opacity:.5;border-radius:1px;z-index:1}
 .legend2{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:10px}
 .prog{font-size:12px;color:var(--mut);margin-left:6px}
 .calsum{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;color:var(--mut);font-size:13.5px}
@@ -274,9 +300,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
   .cal{gap:4px}.wds{font-size:11px}
   .cweek{border-radius:10px;padding-bottom:4px}
   .cd{padding:4px 3px 2px;min-height:24px;font-size:11.5px;justify-content:center;flex-direction:column;gap:1px}
-  .cd .ep{font-size:0;gap:0}.cd .ep::before{width:5px;height:5px}
-  .clane{margin-top:2px;padding:0 1px}
-  .sbar{height:15px;line-height:15px;font-size:9.5px;padding:0 4px;border-radius:5px;margin:0 1px}
+  .cd .epc{font-size:0;gap:0}.cd .epc::before{width:5px;height:5px}
+  .cd{min-height:58px;align-items:center}
+  .cd .cdt{flex-direction:column;gap:1px}
+  .fin .fc{width:22px;height:32px;box-shadow:0 0 0 1.5px var(--c)}.fin .fc b{display:none}.fin .fc:nth-child(n+2){display:none}
+  .fin .more{font-size:10px}
+  .clines{padding:0 1px 2px}.sline{height:4px;margin:0 1px}
+  .glh,.glr{grid-template-columns:1fr;gap:4px}.glh>span:first-child{display:none}
+  .glr{padding:6px 0}.glr .lab .cov{display:none}
   /* year */
   .yhead{gap:10px}
   .bigyear{font-size:76px}
@@ -678,23 +709,24 @@ function calHTML(list) {
   const first = dnum(`${ym}-01`), last = dnum(`${ym}-${pad(new Date(Y, M, 0).getDate())}`);
   const start = first - ((new Date(Y, M - 1, 1).getDay() + 6) % 7), end = last + (6 - ((new Date(Y, M - 1, new Date(Y, M, 0).getDate()).getDay() + 6) % 7));
   const epsOn = {}; for (const e of dated) if (e.type === "eps") epsOn[e.date] = (epsOn[e.date] || 0) + e.count;
-  const today = todayIso(), maxLanes = innerWidth < 640 ? 4 : 5;
+  const today = todayIso();
+  const finOn = {}; for (const e of dated) if (e.type === "finish" || e.type === "showEnd") (finOn[e.date] = finOn[e.date] || []).push(e);
   const weeks = [];
   for (let w = start; w <= end; w += 7) {
     const cells = [];
     for (let d = w; d < w + 7; d++) {
-      const iso = diso(d), ep = epsOn[iso];
-      cells.push(`<div class="cd ${d < first || d > last ? "out" : ""} ${iso === today ? "today" : ""}" data-act="calDay" data-d="${iso}" role="button" tabindex="0" aria-label="${esc(fullDay(iso))}"><span>${+iso.slice(8)}</span>${ep ? `<span class="ep" title="${ep} episode${ep > 1 ? "s" : ""}">${ep}</span>` : ""}</div>`);
+      const iso = diso(d), ep = epsOn[iso], fins = finOn[iso] || [];
+      cells.push(`<div class="cd ${d < first || d > last ? "out" : ""} ${iso === today ? "today" : ""} ${fins.length ? "hasfin" : ""}" data-act="calDay" data-d="${iso}" role="button" tabindex="0" aria-label="${esc(fullDay(iso))}${fins.length ? ": finished " + esc(fins.map(f => f.title).join(", ")) : ""}">
+        <div class="cdt"><span>${+iso.slice(8)}</span>${ep ? `<span class="epc" title="${ep} episode${ep > 1 ? "s" : ""}">${ep}</span>` : ""}</div>
+        ${fins.length ? `<div class="fin">${fins.slice(0, 2).map(f => `<span class="fc ${f.app}" title="${esc(f.title)}">${f.img ? `<img src="${esc(f.img)}" alt="" loading="lazy" onerror="this.remove()">` : ""}${f.score10 != null ? `<b style="background:${scol(f.score10)}">${esc(f.scoreText)}</b>` : ""}</span>`).join("")}${fins.length > 2 ? `<span class="more">+${fins.length - 2}</span>` : ""}</div>` : ""}</div>`);
     }
-    const segs = spans.map((sp, k) => ({sp, k, a: Math.max(dnum(sp.s), w), b: Math.min(dnum(sp.e), w + 6)})).filter(x => x.a <= x.b)
+    const segs = spans.map((sp, k) => ({sp, k, a: Math.max(dnum(sp.s), w), b: Math.min(dnum(sp.e), w + 6)})).filter(x => x.a <= x.b && x.sp.s !== x.sp.e)
       .sort((x, y) => x.a - y.a || (y.b - y.a) - (x.b - x.a) || "bgs".indexOf(x.sp.app[0]) - "bgs".indexOf(y.sp.app[0]));
     const lanes = [];
     for (const sg of segs) { let l = lanes.find(L => L[L.length - 1].b < sg.a); if (!l) { l = []; lanes.push(l); } l.push(sg); }
-    const shown = lanes.slice(0, maxLanes), hidden = lanes.slice(maxLanes).reduce((n, L) => n + L.length, 0);
     weeks.push(`<div class="cweek"><div class="cdays">${cells.join("")}</div>
-      ${shown.map(L => `<div class="clane">${L.map(sg => { const sp = sg.sp, cl = dnum(sp.s) < sg.a, cr = dnum(sp.e) > sg.b;
-        return `<a class="sbar ${sp.app} ${cl ? "cl" : ""} ${cr ? "cr" : ""} ${sp.ongoing && !cr ? "go" : ""}" style="grid-column:${sg.a - w + 1} / ${sg.b - w + 2}" data-act="spanOpen" data-k="${sg.k}" title="${esc(sp.title)} · ${esc(fullDay(sp.s))} – ${sp.ongoing ? "now" : esc(fullDay(sp.e))}">${cl ? "" : ""}${esc(sp.title)}</a>`; }).join("")}</div>`).join("")}
-      ${hidden ? `<div class="wmore" data-act="calDay" data-d="${diso(w)}" data-week="1">+${hidden} more this week</div>` : ""}</div>`);
+      <div class="clines">${lanes.slice(0, 12).map(L => `<div class="cline">${L.map(sg => { const sp = sg.sp, cl = dnum(sp.s) < sg.a, cr = dnum(sp.e) > sg.b;
+        return `<span class="sline ${sp.app} ${cl ? "cl" : ""} ${cr ? "cr" : ""} ${sp.ongoing && !cr ? "go" : ""}" style="grid-column:${sg.a - w + 1} / ${sg.b - w + 2}" data-act="spanOpen" data-k="${sg.k}" title="${esc(sp.title)} · ${esc(fullDay(sp.s))} – ${sp.ongoing ? "now" : esc(fullDay(sp.e))}"></span>`; }).join("")}</div>`).join("")}</div></div>`);
   }
   const inMonth = sp => dnum(sp.s) <= last && dnum(sp.e) >= first;
   const ms = spans.filter(inMonth), b = ms.filter(x => x.app === "book").length, g = ms.filter(x => x.app === "game").length;
@@ -707,7 +739,26 @@ function calHTML(list) {
       <select data-act-change="calPick" aria-label="Jump to a month">${months.map(m => `<option value="${m}" ${m === ym ? "selected" : ""}>${MONTHS[+m.slice(5) - 1]} ${m.slice(0, 4)}</option>`).join("")}</select>
     </div>
     <div class="cal"><div class="wds">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(x => `<div>${x}</div>`).join("")}</div>${weeks.join("")}</div>
-    <div class="calsum">${b ? `<span class="chip"><span class="dot d-book"></span>${b} book${b > 1 ? "s" : ""} on the go</span>` : ""}${g ? `<span class="chip"><span class="dot d-game"></span>${g} game${g > 1 ? "s" : ""} played</span>` : ""}${epM ? `<span class="chip"><span class="dot d-show"></span>${epM} episode${epM > 1 ? "s" : ""}</span>` : ""}${!ms.length && !epM ? "Nothing this month." : ""}<span style="margin-left:auto">Bars run from start to finish · tap a day or a bar.</span></div>`;
+    <div class="calsum">${b ? `<span class="chip"><span class="dot d-book"></span>${b} book${b > 1 ? "s" : ""} on the go</span>` : ""}${g ? `<span class="chip"><span class="dot d-game"></span>${g} game${g > 1 ? "s" : ""} played</span>` : ""}${epM ? `<span class="chip"><span class="dot d-show"></span>${epM} episode${epM > 1 ? "s" : ""}</span>` : ""}${!ms.length && !epM ? "Nothing this month." : ""}<span style="margin-left:auto">Covers mark the day you finished · lines show what was on the go · tap a day.</span></div>
+    ${glanceHTML(ms, first, last, M, Y, epsOn)}`;
+}
+function glanceHTML(ms, first, last, M, Y, epsOn) {
+  if (!ms.length) return "";
+  const n = last - first + 1;
+  const rows = [...ms].sort((a, b) => a.s.localeCompare(b.s) || "bgs".indexOf(a.app[0]) - "bgs".indexOf(b.app[0]));
+  const ticks = [1, 8, 15, 22, 29].filter(d => d <= n);
+  const lbl = {book: "Reading", game: "Playing", show: "Watching"};
+  return `<h2 style="margin-top:26px">${MONTHS[M - 1]} at a glance</h2>
+    <div class="gl" style="--n:${n}">
+      <div class="glh"><span></span><div class="ticks" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${ticks.map(d => `<span style="grid-column:${d}">${d}</span>`).join("")}</div></div>
+      ${rows.map(sp => { const k = (view.calSpans || []).indexOf(sp), a = Math.max(dnum(sp.s), first), b = Math.min(dnum(sp.e), last), cl = dnum(sp.s) < first, cr = dnum(sp.e) > last;
+        const endIn = !sp.ongoing && dnum(sp.e) >= first && dnum(sp.e) <= last;
+        const epTicks = sp.days ? sp.days.filter(x => dnum(x.date) >= first && dnum(x.date) <= last).map(x => `<span class="gtick" style="grid-column:${dnum(x.date) - first + 1};grid-row:1"></span>`).join("") : "";
+        const span = sp.s === sp.e ? fullDay(sp.e) : `${dayStr(sp.s)} – ${sp.ongoing ? "now" : dayStr(sp.e)}`;
+        return `<div class="glr" data-act="spanOpen" data-k="${k}" role="button" tabindex="0">
+          <div class="lab">${cover(sp.it.img, sp.title)}<div style="min-width:0"><b>${esc(sp.title)}</b><small>${lbl[sp.app]} · ${esc(span)}${sp.eps ? ` · ${sp.eps} ep` : ""}</small></div></div>
+          <div class="track" style="grid-template-columns:repeat(${n},minmax(0,1fr))"><span class="gbar ${sp.app} ${cl ? "cl" : ""} ${cr ? "cr" : ""} ${sp.ongoing && !cr ? "go" : ""}" style="grid-column:${a - first + 1} / ${b - first + 2};grid-row:1"></span>${epTicks}${endIn ? `<span class="gend ${sp.app}" style="grid-column:${b - first + 1};grid-row:1" title="Finished ${esc(fullDay(sp.e))}"></span>` : ""}</div></div>`; }).join("")}
+    </div>`;
 }
 function pageTimeline() {
   const list = filtered(), searching = !!view.q.trim();
@@ -924,7 +975,7 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") closeModal();
-  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".ev[data-act], .cd[data-act]")) { e.preventDefault(); e.target.click(); }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".ev[data-act], .cd[data-act], .glr[data-act]")) { e.preventDefault(); e.target.click(); }
   if (e.key === "Enter" && (e.target.id === "f-pw" || e.target.id === "f-email")) doSignin();
 });
 $("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
