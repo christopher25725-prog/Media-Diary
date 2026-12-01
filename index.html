@@ -199,6 +199,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
   <a class="brand" href="#timeline"><span class="mark"><i></i><i></i><i></i></span><span class="bt">Media Diary</span></a>
   <nav class="tabs" id="tabs"><a href="#timeline" data-p="timeline">Timeline</a><a href="#year" data-p="year">Year in review</a></nav>
   <div class="hr">
+    <button class="btn" id="installBtn" data-act="install" hidden>⤓ <span class="bt2">Install</span></button>
     <button class="btn sync" id="syncBtn" data-act="signin" hidden>☁ <span>Sign in</span></button>
     <button class="btn" id="dswBtn" aria-label="Switch diary" aria-haspopup="menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.6"/><rect x="9" y="1" width="6" height="6" rx="1.6"/><rect x="1" y="9" width="6" height="6" rx="1.6"/><rect x="9" y="9" width="6" height="6" rx="1.6"/></svg><span class="bt2">Diaries</span></button>
   </div>
@@ -657,6 +658,7 @@ document.addEventListener("click", async e => {
   if (act === "open") detail(EV[+a.dataset.i]);
   else if (act === "openNow") { const n = NOW[+a.dataset.i]; if (n.app === "show") location.href = APPS.show.url + "#show-" + encodeURIComponent(n.show.id); else if (n.app === "book") detail({...n, i: -1}); else location.href = APPS.game.url; }
   else if (act === "filter") { view.f = a.dataset.f; view.months = 8; render(); }
+  else if (act === "install") install();
   else if (act === "nowAll") { view.nowAll = !view.nowAll; render(); }
   else if (act === "moreMonths") { view.months += 8; render(); }
   else if (act === "close") closeModal();
@@ -687,6 +689,25 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 })();
 
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && location.hostname !== "localhost") navigator.serviceWorker.register("sw.js").catch(() => {});
+/* ---------------- install as an app ---------------- */
+let installEvt = null;
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+function showInstall() { $("#installBtn").hidden = standalone() || !/^https?:$/.test(location.protocol); }
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; showInstall(); });
+window.addEventListener("appinstalled", () => { installEvt = null; $("#installBtn").hidden = true; closeModal(); });
+async function install() {
+  if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {} installEvt = null; return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const steps = ios
+    ? [["Open this page in Safari", "Other browsers on iPhone can't add apps to the Home Screen."], ["Tap the Share button", "The square with the arrow, at the bottom (or top) of Safari."], ["Choose “Add to Home Screen”", "Scroll down the list if you don't see it, then tap Add."]]
+    : /android/i.test(navigator.userAgent)
+      ? [["Open the browser menu", "The ⋮ in the top right corner of Chrome."], ["Tap “Install app” or “Add to Home screen”", "Then confirm with Install."]]
+      : [["Look at the right end of the address bar", "Chrome and Edge show a small install icon (a screen with an arrow)."], ["Or open the browser menu", "⋮ → “Cast, save and share” → “Install page as app…”, then Install."]];
+  openModal(`<h2 style="margin-top:0">Install Media Diary</h2><p class="muted">It then opens like an app, from your home screen, and works offline.</p>
+    <ol style="padding-left:20px;margin:14px 0 0">${steps.map(([a, b]) => `<li style="margin-bottom:10px"><b style="color:var(--hi)">${a}</b><div class="muted" style="font-size:14px">${b}</div></li>`).join("")}</ol>
+    <div class="drow"><button class="btn pri" data-act="close">Got it</button></div>`, "sm");
+}
+showInstall();
 window.__hub = {ev: () => EV, now: () => NOW};
 load();
 }
