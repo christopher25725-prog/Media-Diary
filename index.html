@@ -97,6 +97,32 @@ h2{font-size:21px;color:var(--hi);margin:34px 0 14px;letter-spacing:-.01em}
 .mchip:hover{background:var(--bg4)}
 .tlfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px}
 .month{scroll-margin-top:170px}
+/* calendar */
+.modes{display:flex;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px;flex:none}
+.modes a{padding:7px 13px;border-radius:999px;color:var(--mut);font-weight:600;font-size:13.5px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.modes a.on{background:var(--bg4);color:var(--hi)}
+.modes svg{width:16px;height:16px}
+.calhead{display:flex;align-items:center;gap:10px;margin:18px 0 12px;flex-wrap:wrap}
+.calhead h3{margin:0;font-size:22px;color:var(--hi);min-width:170px}
+.calhead .navb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:var(--bg2);color:var(--hi);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.calhead .navb:disabled{opacity:.3;cursor:default}
+.calhead select{margin-left:auto;background:var(--bg2);border:1px solid var(--line2);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--hi)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .wd{font-size:12px;color:var(--mut);text-align:center;font-weight:600;padding-bottom:2px}
+.cday{min-height:104px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:5px;position:relative}
+.cday.empty0{background:transparent;border-style:dashed;border-color:rgba(255,255,255,.04)}
+.cday.has{cursor:pointer}.cday.has:hover{border-color:var(--line2)}
+.cday.today{box-shadow:inset 0 0 0 2px var(--show)}
+.cday .n{font-size:12.5px;font-weight:700;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.cday.has .n{color:var(--hi)}
+.cday .cnt{font-size:11px;font-weight:700;color:var(--mut)}
+.thumbs{display:flex;gap:3px;flex:1;align-items:flex-end;min-height:0}
+.thumbs .cov{width:auto;flex:1;max-width:34px;height:auto;aspect-ratio:2/3;border-radius:4px;font-size:8px;border-bottom:3px solid var(--c)}
+.thumbs .cov.book{--c:var(--book)}.thumbs .cov.game{--c:var(--game)}.thumbs .cov.show{--c:var(--show)}
+.thumbs .more{font-size:11px;color:var(--mut);align-self:center;flex:none}
+.dots{display:none;gap:3px;flex-wrap:wrap;justify-content:center}
+.dots i{width:7px;height:7px;border-radius:50%}
+.calsum{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;color:var(--mut);font-size:13.5px}
 /* year */
 .yhead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;justify-content:space-between}
 .ypage{position:relative}
@@ -236,6 +262,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
   .cov{width:40px;height:60px}
   .evt{font-size:15px}.evs2{font-size:13px}
   .tlfoot .btn{flex:1;justify-content:center}
+  .modes{width:100%}.modes a{flex:1;justify-content:center}
+  .calhead{gap:8px}.calhead h3{font-size:19px;min-width:0;flex:1;text-align:center}
+  .calhead select{margin:0;flex-basis:100%;font-size:16px}
+  .cal{gap:3px}.cal .wd{font-size:11px}
+  .cday{min-height:52px;padding:4px 2px;border-radius:9px;gap:3px;align-items:center}
+  .cday .n{font-size:12px;justify-content:center}.cday .cnt{display:none}
+  .thumbs{display:none}.dots{display:flex}
   /* year */
   .yhead{gap:10px}
   .bigyear{font-size:76px}
@@ -384,7 +417,7 @@ const Cloud = {
 
 /* ---------------- turning each diary into one list of things that happened ---------------- */
 let EV = [], NOW = [], SRC = {}, PROBLEMS = [], LOADED = false;
-const view = {f: "all", q: "", tly: null, year: null};
+const view = {f: "all", q: "", tly: null, year: null, calM: null, mode: (() => { try { return localStorage.getItem("media-diary-tl-mode") || "list"; } catch (e) { return "list"; } })()};
 
 function bookItems(base, journal) {
   const norm = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim();
@@ -594,6 +627,38 @@ function evHTML(it) {
       <div class="evt">${esc(it.title)}</div>${it.sub && it.type !== "showStart" && it.type !== "showEnd" ? `<div class="evs2">${esc(it.sub)}</div>` : ""}</div>
     <div class="evr">${scoreHTML(it)}<span class="muted">${it.date ? dayStr(it.date) : ""}</span></div></div>`;
 }
+const addMonth = (ym, d) => { let [y, m] = ym.split("-").map(Number); m += d; while (m < 1) { m += 12; y--; } while (m > 12) { m -= 12; y++; } return `${y}-${pad(m)}`; };
+function calHTML(list) {
+  const dated = list.filter(e => e.date);
+  const months = [...new Set(dated.map(e => e.date.slice(0, 7)))].sort().reverse();
+  if (!months.length) return `<div class="empty" style="margin-top:16px">Nothing with a date here.</div>`;
+  if (!view.calM || view.calM < months[months.length - 1] || view.calM > months[0]) view.calM = months[0];
+  const ym = view.calM, [Y, M] = ym.split("-").map(Number);
+  const byDay = {};
+  for (const e of dated) if (e.date.startsWith(ym)) (byDay[e.date] = byDay[e.date] || []).push(e);
+  const lead = (new Date(Y, M - 1, 1).getDay() + 6) % 7, dim = new Date(Y, M, 0).getDate(), today = todayIso();
+  const units = L => L.reduce((n, e) => n + (e.type === "eps" ? e.count : 1), 0);
+  const cells = [];
+  for (let i = 0; i < lead; i++) cells.push(`<div class="cday empty0" aria-hidden="true"></div>`);
+  for (let d = 1; d <= dim; d++) {
+    const iso = `${ym}-${pad(d)}`, L = (byDay[iso] || []).slice().sort((a, b) => "bgs".indexOf(a.app[0]) - "bgs".indexOf(b.app[0]));
+    const shown = L.slice(0, 3);
+    cells.push(`<div class="cday ${L.length ? "has" : ""} ${iso === today ? "today" : ""}" ${L.length ? `data-act="calDay" data-d="${iso}" role="button" tabindex="0" aria-label="${esc(fullDay(iso))}: ${L.length} entr${L.length > 1 ? "ies" : "y"}"` : ""}>
+      <div class="n"><span>${d}</span>${L.length ? `<span class="cnt">${units(L)}</span>` : ""}</div>
+      ${L.length ? `<div class="thumbs">${shown.map(e => cover(e.img, e.title, e.app)).join("")}${L.length > 3 ? `<span class="more">+${L.length - 3}</span>` : ""}</div><div class="dots">${[...new Set(L.map(e => e.app))].map(a => `<i style="background:var(--${a})"></i>`).join("")}</div>` : ""}</div>`);
+  }
+  const all = Object.values(byDay).flat();
+  const b = all.filter(e => e.app === "book").length, g = all.filter(e => e.app === "game").length, ep = all.filter(e => e.type === "eps").reduce((n, e) => n + e.count, 0);
+  const prev = addMonth(ym, -1), next = addMonth(ym, 1);
+  return `<div class="calhead">
+      <button class="navb" data-act="calGo" data-m="${prev}" ${prev < months[months.length - 1] ? "disabled" : ""} aria-label="Previous month">‹</button>
+      <h3>${MONTHS[M - 1]} ${Y}</h3>
+      <button class="navb" data-act="calGo" data-m="${next}" ${next > months[0] ? "disabled" : ""} aria-label="Next month">›</button>
+      <select data-act-change="calPick" aria-label="Jump to a month">${months.map(m => `<option value="${m}" ${m === ym ? "selected" : ""}>${MONTHS[+m.slice(5) - 1]} ${m.slice(0, 4)}</option>`).join("")}</select>
+    </div>
+    <div class="cal">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(w => `<div class="wd">${w}</div>`).join("")}${cells.join("")}</div>
+    <div class="calsum">${b ? `<span class="chip"><span class="dot d-book"></span>${b} book${b > 1 ? "s" : ""}</span>` : ""}${g ? `<span class="chip"><span class="dot d-game"></span>${g} game${g > 1 ? "s" : ""}</span>` : ""}${ep ? `<span class="chip"><span class="dot d-show"></span>${ep} episode${ep > 1 ? "s" : ""}</span>` : ""}${!all.length ? "Nothing this month." : ""}<span style="margin-left:auto">Tap a day to see it.</span></div>`;
+}
 function pageTimeline() {
   const list = filtered(), searching = !!view.q.trim();
   const yOf = it => it.date ? +it.date.slice(0, 4) : it.year;
@@ -626,11 +691,12 @@ function pageTimeline() {
     ${PROBLEMS.map(p => `<div class="empty" style="padding:12px 16px;text-align:left;margin-bottom:10px;border-color:#ff8a8a;color:var(--txt)">⚠ ${esc(p)}</div>`).join("")}
     ${now.length && !searching ? `<h2 style="margin-top:20px">Right now</h2><div class="now">${now.map(n => `<a class="nowc" data-act="openNow" data-i="${n.ni}">${cover(n.img, n.title)}<div><span class="chip"><span class="dot d-${n.app}"></span>${esc(n.type === "reading" ? "Reading" : n.type === "draft" ? "Review in progress" : "Watching")}</span><b>${esc(n.title)}</b>${n.date ? `<span class="muted" style="font-size:12.5px">${n.type === "reading" ? "since" : "last"} ${esc(fullDay(n.date))}</span>` : ""}</div></a>`).join("")}</div>${nowAll.length > 8 ? `<div style="margin-top:10px"><button class="btn sm" data-act="nowAll">${view.nowAll ? "Show fewer" : "Show all " + nowAll.length}</button></div>` : ""}` : ""}
     <div class="bar"><div class="seg">${[["all", "All"], ["book", "Books"], ["game", "Games"], ["show", "Shows"]].map(([k, l]) => `<a data-act="filter" data-f="${k}" class="${view.f === k ? "on" : ""}">${k !== "all" ? `<span class="dot d-${k}"></span>` : ""}${l}</a>`).join("")}</div>
-      <input class="search" id="q" type="search" placeholder="Search all years" value="${esc(view.q)}" autocomplete="off" aria-label="Search titles"></div>
-    ${nav}
+      <input class="search" id="q" type="search" placeholder="Search all years" value="${esc(view.q)}" autocomplete="off" aria-label="Search titles">
+      <div class="modes" role="tablist"><a data-act="mode" data-m="list" class="${view.mode !== "cal" ? "on" : ""}" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>List</a><a data-act="mode" data-m="cal" class="${view.mode === "cal" ? "on" : ""}" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a></div></div>
+    ${view.mode === "cal" ? calHTML(list) : `${nav}
     ${groups.length ? groups.map(g => `<section class="month" id="m-${g.k}"><div class="mhead"><h3>${esc(title(g.k))}</h3><div class="mcount">${counts(g.items)}</div></div><div class="evs">${g.items.map(evHTML).join("")}</div></section>`).join("")
       : `<div class="empty" style="margin-top:16px">Nothing here${view.q ? " for “" + esc(view.q) + "”" : ""}.</div>`}
-    ${!searching && groups.length ? `<div class="tlfoot">${newer ? `<button class="btn" data-act="tly" data-y="${newer}">← ${bl(newer)}</button>` : "<span></span>"}<button class="btn" data-act="top">↑ Back to top</button>${older ? `<button class="btn" data-act="tly" data-y="${older}">${bl(older)} →</button>` : "<span></span>"}</div>` : ""}`;
+    ${!searching && groups.length ? `<div class="tlfoot">${newer ? `<button class="btn" data-act="tly" data-y="${newer}">← ${bl(newer)}</button>` : "<span></span>"}<button class="btn" data-act="top">↑ Back to top</button>${older ? `<button class="btn" data-act="tly" data-y="${older}">${bl(older)} →</button>` : "<span></span>"}</div>` : ""}`}`;
 }
 const FIRST_YEAR = 2020;
 function yearsWithData() { return [...new Set(EV.map(e => e.year).filter(y => y && y >= FIRST_YEAR))].sort((a, b) => b - a); }
@@ -802,12 +868,13 @@ function render() {
   document.title = page === "year" ? `${view.year} in review · Media Diary` : "Media Diary";
 }
 window.addEventListener("hashchange", () => { closeModal(); render(); window.scrollTo(0, 0); });
+document.addEventListener("change", e => { if (e.target.dataset && e.target.dataset.actChange === "calPick") { view.calM = e.target.value; render(); } });
 document.addEventListener("input", e => {
   if (e.target.id === "q") { view.q = e.target.value; const pos = e.target.selectionStart; render(); const q = $("#q"); if (q) { q.focus(); try { q.setSelectionRange(pos, pos); } catch (x) {} } }
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") closeModal();
-  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".ev[data-act]")) { e.preventDefault(); e.target.click(); }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".ev[data-act], .cday[data-act]")) { e.preventDefault(); e.target.click(); }
   if (e.key === "Enter" && (e.target.id === "f-pw" || e.target.id === "f-email")) doSignin();
 });
 $("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
@@ -830,6 +897,9 @@ document.addEventListener("click", async e => {
   else if (act === "tly") { view.tly = a.dataset.y; render(); window.scrollTo(0, Math.min(window.scrollY, (document.querySelector(".tlnav") || {}).offsetTop || 0)); }
   else if (act === "jump") { const el = document.getElementById("m-" + a.dataset.m); if (el) el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); }
   else if (act === "top") window.scrollTo({top: 0, behavior: "smooth"});
+  else if (act === "mode") { view.mode = a.dataset.m; try { localStorage.setItem("media-diary-tl-mode", view.mode); } catch (x) {} render(); }
+  else if (act === "calGo") { view.calM = a.dataset.m; render(); }
+  else if (act === "calDay") { const d = a.dataset.d, L = filtered().filter(x => x.date === d); openModal(`<h2 style="margin-top:0">${esc(fullDay(d))}</h2><div class="evs">${L.map(evHTML).join("")}</div><div class="drow"><button class="btn pri" data-act="close">Close</button></div>`); }
   else if (act === "nowAll") { view.nowAll = !view.nowAll; render(); }
   else if (act === "close") closeModal();
   else if (act === "signin") signInModal();

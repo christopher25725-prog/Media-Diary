@@ -1,6 +1,6 @@
 // Media Diary offline helper. Network first, so new versions and new diary entries show up whenever you're online.
 // Also keeps the last copy of the three diaries' data files it read, so the hub opens offline.
-const CACHE = "media-diary-v6";
+const CACHE = "media-diary-v7";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-64.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
