@@ -107,21 +107,27 @@ h2{font-size:21px;color:var(--hi);margin:34px 0 14px;letter-spacing:-.01em}
 .calhead .navb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:var(--bg2);color:var(--hi);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .calhead .navb:disabled{opacity:.3;cursor:default}
 .calhead select{margin-left:auto;background:var(--bg2);border:1px solid var(--line2);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--hi)}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.cal .wd{font-size:12px;color:var(--mut);text-align:center;font-weight:600;padding-bottom:2px}
-.cday{min-height:104px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:5px;position:relative}
-.cday.empty0{background:transparent;border-style:dashed;border-color:rgba(255,255,255,.04)}
-.cday.has{cursor:pointer}.cday.has:hover{border-color:var(--line2)}
-.cday.today{box-shadow:inset 0 0 0 2px var(--show)}
-.cday .n{font-size:12.5px;font-weight:700;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
-.cday.has .n{color:var(--hi)}
-.cday .cnt{font-size:11px;font-weight:700;color:var(--mut)}
-.thumbs{display:flex;gap:3px;flex:1;align-items:flex-end;min-height:0}
-.thumbs .cov{width:auto;flex:1;max-width:34px;height:auto;aspect-ratio:2/3;border-radius:4px;font-size:8px;border-bottom:3px solid var(--c)}
-.thumbs .cov.book{--c:var(--book)}.thumbs .cov.game{--c:var(--game)}.thumbs .cov.show{--c:var(--show)}
-.thumbs .more{font-size:11px;color:var(--mut);align-self:center;flex:none}
-.dots{display:none;gap:3px;flex-wrap:wrap;justify-content:center}
-.dots i{width:7px;height:7px;border-radius:50%}
+.cal{display:flex;flex-direction:column;gap:6px}
+.wds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));font-size:12px;color:var(--mut);text-align:center;font-weight:600}
+.cweek{background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden;padding-bottom:6px;
+  background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:calc(100% / 7) 100%;background-position:-1px 0}
+.cdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cd{padding:6px 7px 4px;min-height:30px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:var(--hi);cursor:pointer}
+.cd:hover{background:rgba(255,255,255,.04)}
+.cd.out{color:rgba(255,255,255,.22)}
+.cd.today span:first-child{background:var(--show);color:#062;border-radius:999px;padding:1px 7px}
+.cd .ep{font-size:11px;font-weight:700;color:var(--show);display:flex;align-items:center;gap:3px}
+.cd .ep::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--show)}
+.clane{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:3px;padding:0 3px}
+.sbar{height:22px;border-radius:7px;margin:0 2px;padding:0 8px;font-size:12px;font-weight:650;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;color:#0d1015;text-decoration:none;min-width:0}
+.sbar.book{background:var(--book)}.sbar.game{background:var(--game)}.sbar.show{background:var(--show)}
+.sbar.cl{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}
+.sbar.cr{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0}
+.sbar.go{background-image:linear-gradient(90deg,transparent 70%,rgba(13,16,21,.55))}
+.sbar:hover{filter:brightness(1.1)}
+.wmore{font-size:11.5px;color:var(--mut);padding:3px 9px 0;cursor:pointer}
+.legend2{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:10px}
+.prog{font-size:12px;color:var(--mut);margin-left:6px}
 .calsum{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;color:var(--mut);font-size:13.5px}
 /* year */
 .yhead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;justify-content:space-between}
@@ -265,10 +271,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
   .modes{width:100%}.modes a{flex:1;justify-content:center}
   .calhead{gap:8px}.calhead h3{font-size:19px;min-width:0;flex:1;text-align:center}
   .calhead select{margin:0;flex-basis:100%;font-size:16px}
-  .cal{gap:3px}.cal .wd{font-size:11px}
-  .cday{min-height:52px;padding:4px 2px;border-radius:9px;gap:3px;align-items:center}
-  .cday .n{font-size:12px;justify-content:center}.cday .cnt{display:none}
-  .thumbs{display:none}.dots{display:flex}
+  .cal{gap:4px}.wds{font-size:11px}
+  .cweek{border-radius:10px;padding-bottom:4px}
+  .cd{padding:4px 3px 2px;min-height:24px;font-size:11.5px;justify-content:center;flex-direction:column;gap:1px}
+  .cd .ep{font-size:0;gap:0}.cd .ep::before{width:5px;height:5px}
+  .clane{margin-top:2px;padding:0 1px}
+  .sbar{height:15px;line-height:15px;font-size:9.5px;padding:0 4px;border-radius:5px;margin:0 1px}
   /* year */
   .yhead{gap:10px}
   .bigyear{font-size:76px}
@@ -628,36 +636,78 @@ function evHTML(it) {
     <div class="evr">${scoreHTML(it)}<span class="muted">${it.date ? dayStr(it.date) : ""}</span></div></div>`;
 }
 const addMonth = (ym, d) => { let [y, m] = ym.split("-").map(Number); m += d; while (m < 1) { m += 12; y--; } while (m > 12) { m -= 12; y++; } return `${y}-${pad(m)}`; };
-function calHTML(list) {
-  const dated = list.filter(e => e.date);
-  const months = [...new Set(dated.map(e => e.date.slice(0, 7)))].sort().reverse();
-  if (!months.length) return `<div class="empty" style="margin-top:16px">Nothing with a date here.</div>`;
-  if (!view.calM || view.calM < months[months.length - 1] || view.calM > months[0]) view.calM = months[0];
-  const ym = view.calM, [Y, M] = ym.split("-").map(Number);
-  const byDay = {};
-  for (const e of dated) if (e.date.startsWith(ym)) (byDay[e.date] = byDay[e.date] || []).push(e);
-  const lead = (new Date(Y, M - 1, 1).getDay() + 6) % 7, dim = new Date(Y, M, 0).getDate(), today = todayIso();
-  const units = L => L.reduce((n, e) => n + (e.type === "eps" ? e.count : 1), 0);
-  const cells = [];
-  for (let i = 0; i < lead; i++) cells.push(`<div class="cday empty0" aria-hidden="true"></div>`);
-  for (let d = 1; d <= dim; d++) {
-    const iso = `${ym}-${pad(d)}`, L = (byDay[iso] || []).slice().sort((a, b) => "bgs".indexOf(a.app[0]) - "bgs".indexOf(b.app[0]));
-    const shown = L.slice(0, 3);
-    cells.push(`<div class="cday ${L.length ? "has" : ""} ${iso === today ? "today" : ""}" ${L.length ? `data-act="calDay" data-d="${iso}" role="button" tabindex="0" aria-label="${esc(fullDay(iso))}: ${L.length} entr${L.length > 1 ? "ies" : "y"}"` : ""}>
-      <div class="n"><span>${d}</span>${L.length ? `<span class="cnt">${units(L)}</span>` : ""}</div>
-      ${L.length ? `<div class="thumbs">${shown.map(e => cover(e.img, e.title, e.app)).join("")}${L.length > 3 ? `<span class="more">+${L.length - 3}</span>` : ""}</div><div class="dots">${[...new Set(L.map(e => e.app))].map(a => `<i style="background:var(--${a})"></i>`).join("")}</div>` : ""}</div>`);
+const dnum = iso => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 864e5;
+const diso = n => new Date(n * 864e5).toISOString().slice(0, 10);
+/* what you were in the middle of: books and games from start to finish, shows as watching stretches */
+function spansFor(list) {
+  const sp = [], today = todayIso();
+  for (const it of list) {
+    if ((it.app === "book" || it.app === "game") && it.type === "finish" && it.date) {
+      const st = it.raw && isoOk(it.raw.start) && it.raw.start <= it.date ? it.raw.start : it.date;
+      sp.push({app: it.app, title: it.title, s: st, e: it.date, it});
+    }
   }
-  const all = Object.values(byDay).flat();
-  const b = all.filter(e => e.app === "book").length, g = all.filter(e => e.app === "game").length, ep = all.filter(e => e.type === "eps").reduce((n, e) => n + e.count, 0);
-  const prev = addMonth(ym, -1), next = addMonth(ym, 1);
+  const byShow = new Map();
+  for (const it of list) if (it.type === "eps") { const k = it.show.id; if (!byShow.has(k)) byShow.set(k, []); byShow.get(k).push(it); }
+  for (const days of byShow.values()) {
+    days.sort((a, b) => a.date.localeCompare(b.date));
+    let run = null;
+    const close = () => { if (run) sp.push({app: "show", title: run.items[0].title, s: run.s, e: run.e, it: run.items[run.items.length - 1], eps: run.items.reduce((n, x) => n + x.count, 0), days: run.items}); };
+    for (const d of days) {
+      if (run && dnum(d.date) - dnum(run.e) <= 14) { run.e = d.date; run.items.push(d); }
+      else { close(); run = {s: d.date, e: d.date, items: [d]}; }
+    }
+    close();
+  }
+  const q = view.q.trim().toLowerCase();
+  for (const n of NOW) if (n.type === "reading" && isoOk(n.date) && (view.f === "all" || view.f === "book") && (!q || n.title.toLowerCase().includes(q)))
+    sp.push({app: "book", title: n.title, s: n.date, e: today, it: {...n, i: -1}, ongoing: true, now: n});
+  return sp;
+}
+function calHTML(list) {
+  const spans = spansFor(list);
+  view.calSpans = spans;
+  const dated = list.filter(e => e.date);
+  const monthSet = new Set(dated.map(e => e.date.slice(0, 7)));
+  for (const sp of spans) for (let m = sp.s.slice(0, 7); m <= sp.e.slice(0, 7); m = addMonth(m, 1)) monthSet.add(m);
+  const months = [...monthSet].sort().reverse();
+  if (!months.length) return `<div class="empty" style="margin-top:16px">Nothing with a date here.</div>`;
+  const nowM = todayIso().slice(0, 7);
+  if (!view.calM || !months.includes(view.calM)) view.calM = months.find(m => m <= nowM) || months[0];
+  const ym = view.calM, [Y, M] = ym.split("-").map(Number);
+  const first = dnum(`${ym}-01`), last = dnum(`${ym}-${pad(new Date(Y, M, 0).getDate())}`);
+  const start = first - ((new Date(Y, M - 1, 1).getDay() + 6) % 7), end = last + (6 - ((new Date(Y, M - 1, new Date(Y, M, 0).getDate()).getDay() + 6) % 7));
+  const epsOn = {}; for (const e of dated) if (e.type === "eps") epsOn[e.date] = (epsOn[e.date] || 0) + e.count;
+  const today = todayIso(), maxLanes = innerWidth < 640 ? 4 : 5;
+  const weeks = [];
+  for (let w = start; w <= end; w += 7) {
+    const cells = [];
+    for (let d = w; d < w + 7; d++) {
+      const iso = diso(d), ep = epsOn[iso];
+      cells.push(`<div class="cd ${d < first || d > last ? "out" : ""} ${iso === today ? "today" : ""}" data-act="calDay" data-d="${iso}" role="button" tabindex="0" aria-label="${esc(fullDay(iso))}"><span>${+iso.slice(8)}</span>${ep ? `<span class="ep" title="${ep} episode${ep > 1 ? "s" : ""}">${ep}</span>` : ""}</div>`);
+    }
+    const segs = spans.map((sp, k) => ({sp, k, a: Math.max(dnum(sp.s), w), b: Math.min(dnum(sp.e), w + 6)})).filter(x => x.a <= x.b)
+      .sort((x, y) => x.a - y.a || (y.b - y.a) - (x.b - x.a) || "bgs".indexOf(x.sp.app[0]) - "bgs".indexOf(y.sp.app[0]));
+    const lanes = [];
+    for (const sg of segs) { let l = lanes.find(L => L[L.length - 1].b < sg.a); if (!l) { l = []; lanes.push(l); } l.push(sg); }
+    const shown = lanes.slice(0, maxLanes), hidden = lanes.slice(maxLanes).reduce((n, L) => n + L.length, 0);
+    weeks.push(`<div class="cweek"><div class="cdays">${cells.join("")}</div>
+      ${shown.map(L => `<div class="clane">${L.map(sg => { const sp = sg.sp, cl = dnum(sp.s) < sg.a, cr = dnum(sp.e) > sg.b;
+        return `<a class="sbar ${sp.app} ${cl ? "cl" : ""} ${cr ? "cr" : ""} ${sp.ongoing && !cr ? "go" : ""}" style="grid-column:${sg.a - w + 1} / ${sg.b - w + 2}" data-act="spanOpen" data-k="${sg.k}" title="${esc(sp.title)} · ${esc(fullDay(sp.s))} – ${sp.ongoing ? "now" : esc(fullDay(sp.e))}">${cl ? "" : ""}${esc(sp.title)}</a>`; }).join("")}</div>`).join("")}
+      ${hidden ? `<div class="wmore" data-act="calDay" data-d="${diso(w)}" data-week="1">+${hidden} more this week</div>` : ""}</div>`);
+  }
+  const inMonth = sp => dnum(sp.s) <= last && dnum(sp.e) >= first;
+  const ms = spans.filter(inMonth), b = ms.filter(x => x.app === "book").length, g = ms.filter(x => x.app === "game").length;
+  const epM = Object.entries(epsOn).filter(([d]) => d.startsWith(ym)).reduce((n, [, c]) => n + c, 0);
+  const prev = addMonth(ym, -1), next = addMonth(ym, 1), lo = months[months.length - 1], hi = months[0];
   return `<div class="calhead">
-      <button class="navb" data-act="calGo" data-m="${prev}" ${prev < months[months.length - 1] ? "disabled" : ""} aria-label="Previous month">‹</button>
+      <button class="navb" data-act="calGo" data-m="${prev}" ${prev < lo ? "disabled" : ""} aria-label="Previous month">‹</button>
       <h3>${MONTHS[M - 1]} ${Y}</h3>
-      <button class="navb" data-act="calGo" data-m="${next}" ${next > months[0] ? "disabled" : ""} aria-label="Next month">›</button>
+      <button class="navb" data-act="calGo" data-m="${next}" ${next > hi ? "disabled" : ""} aria-label="Next month">›</button>
       <select data-act-change="calPick" aria-label="Jump to a month">${months.map(m => `<option value="${m}" ${m === ym ? "selected" : ""}>${MONTHS[+m.slice(5) - 1]} ${m.slice(0, 4)}</option>`).join("")}</select>
     </div>
-    <div class="cal">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(w => `<div class="wd">${w}</div>`).join("")}${cells.join("")}</div>
-    <div class="calsum">${b ? `<span class="chip"><span class="dot d-book"></span>${b} book${b > 1 ? "s" : ""}</span>` : ""}${g ? `<span class="chip"><span class="dot d-game"></span>${g} game${g > 1 ? "s" : ""}</span>` : ""}${ep ? `<span class="chip"><span class="dot d-show"></span>${ep} episode${ep > 1 ? "s" : ""}</span>` : ""}${!all.length ? "Nothing this month." : ""}<span style="margin-left:auto">Tap a day to see it.</span></div>`;
+    <div class="cal"><div class="wds">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(x => `<div>${x}</div>`).join("")}</div>${weeks.join("")}</div>
+    <div class="calsum">${b ? `<span class="chip"><span class="dot d-book"></span>${b} book${b > 1 ? "s" : ""} on the go</span>` : ""}${g ? `<span class="chip"><span class="dot d-game"></span>${g} game${g > 1 ? "s" : ""} played</span>` : ""}${epM ? `<span class="chip"><span class="dot d-show"></span>${epM} episode${epM > 1 ? "s" : ""}</span>` : ""}${!ms.length && !epM ? "Nothing this month." : ""}<span style="margin-left:auto">Bars run from start to finish · tap a day or a bar.</span></div>`;
 }
 function pageTimeline() {
   const list = filtered(), searching = !!view.q.trim();
@@ -838,7 +888,7 @@ function detail(it) {
       `<div class="review">${paras((g.paragraphs || []).filter((p, i) => !(i < 3 && (/^\s*playtime/i.test(p) || /^\s*\d{1,2}\.\d{1,2}/.test(p))))) || `<p class="muted">No review written.</p>`}</div>`;
   } else {
     link = APPS.show.url + "#show-" + encodeURIComponent(it.show.id);
-    if (it.type === "eps") body = head([fullDay(it.date), it.count + (it.count > 1 ? " episodes" : " episode")]) + `<div class="eplist">${it.eps.map(e => `<div class="ep"><div class="top2">${typeof e.r === "number" ? `<span class="sc" style="background:${scol(e.r)}">${fmt(e.r)}</span>` : ""}<div><b>${esc(e.t || "Episode " + e.n)}</b><div class="muted" style="font-size:12.5px">${esc(e.se)} · Episode ${e.n}${e.re ? " · rewatch" : ""}</div></div></div>${e.rev ? `<p>${esc(e.rev)}</p>` : ""}</div>`).join("")}</div>`;
+    if (it.type === "eps") body = head([it.runStart ? fullDay(it.runStart) + " – " + fullDay(it.date) : fullDay(it.date), it.count + (it.count > 1 ? " episodes" : " episode")]) + `<div class="eplist">${it.eps.map(e => `<div class="ep"><div class="top2">${typeof e.r === "number" ? `<span class="sc" style="background:${scol(e.r)}">${fmt(e.r)}</span>` : ""}<div><b>${esc(e.t || "Episode " + e.n)}</b><div class="muted" style="font-size:12.5px">${esc(e.se)} · Episode ${e.n}${e.re ? " · rewatch" : ""}${e.d ? " · " + esc(dayStr(e.d)) : ""}</div></div></div>${e.rev ? `<p>${esc(e.rev)}</p>` : ""}</div>`).join("")}</div>`;
     else body = head([it.type === "showEnd" ? "Finished " + fullDay(it.date) : "Started " + fullDay(it.date), it.show.status, (it.show.genres || []).join(", ")]) + `<div class="review">${paras((it.show.thoughts || []).map(b => b && b.x).filter(Boolean)) || ""}</div>`;
   }
   openModal(body + `<div class="drow"><a class="btn" href="${esc(link)}">Open in ${esc(APPS[it.app].name)}</a><button class="btn pri" data-act="close">Close</button></div>`);
@@ -874,7 +924,7 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") closeModal();
-  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".ev[data-act], .cday[data-act]")) { e.preventDefault(); e.target.click(); }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".ev[data-act], .cd[data-act]")) { e.preventDefault(); e.target.click(); }
   if (e.key === "Enter" && (e.target.id === "f-pw" || e.target.id === "f-email")) doSignin();
 });
 $("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
@@ -899,7 +949,23 @@ document.addEventListener("click", async e => {
   else if (act === "top") window.scrollTo({top: 0, behavior: "smooth"});
   else if (act === "mode") { view.mode = a.dataset.m; try { localStorage.setItem("media-diary-tl-mode", view.mode); } catch (x) {} render(); }
   else if (act === "calGo") { view.calM = a.dataset.m; render(); }
-  else if (act === "calDay") { const d = a.dataset.d, L = filtered().filter(x => x.date === d); openModal(`<h2 style="margin-top:0">${esc(fullDay(d))}</h2><div class="evs">${L.map(evHTML).join("")}</div><div class="drow"><button class="btn pri" data-act="close">Close</button></div>`); }
+  else if (act === "calDay") {
+    const d = a.dataset.d, week = a.dataset.week, n0 = dnum(d), n1 = week ? n0 + 6 : n0;
+    const on = (view.calSpans || []).map((sp, k) => ({sp, k})).filter(({sp}) => dnum(sp.s) <= n1 && dnum(sp.e) >= n0);
+    const happened = filtered().filter(x => x.date && dnum(x.date) >= n0 && dnum(x.date) <= n1 && x.type !== "eps");
+    const eps = filtered().filter(x => x.type === "eps" && dnum(x.date) >= n0 && dnum(x.date) <= n1);
+    const lbl = {book: "Reading", game: "Playing", show: "Watching"};
+    const row = ({sp, k}) => { const len = dnum(sp.e) - dnum(sp.s) + 1, at = n0 - dnum(sp.s) + 1;
+      return `<div class="ev ${sp.app}" data-act="spanOpen" data-k="${k}" role="button" tabindex="0">${cover(sp.it.img, sp.title)}<div><div class="evk"><span class="t">${lbl[sp.app]}</span>${!week && len > 1 ? `<span class="prog">day ${at} of ${sp.ongoing ? len + " so far" : len}</span>` : ""}</div><div class="evt">${esc(sp.title)}</div><div class="evs2">${esc(fullDay(sp.s))} – ${sp.ongoing ? "now" : esc(fullDay(sp.e))}${sp.eps ? ` · ${sp.eps} episodes` : ""}</div></div><div class="evr">${scoreHTML(sp.it)}</div></div>`; };
+    const title = week ? `Week of ${fullDay(d)}` : fullDay(d);
+    openModal(`<h2 style="margin-top:0">${esc(title)}</h2>
+      ${on.length ? `<div class="muted" style="font-size:13px;margin:-4px 0 8px">What you were in the middle of</div><div class="evs">${on.map(row).join("")}</div>` : ""}
+      ${eps.length ? `<div class="muted" style="font-size:13px;margin:16px 0 8px">Episodes watched</div><div class="evs">${eps.map(evHTML).join("")}</div>` : ""}
+      ${happened.length ? `<div class="muted" style="font-size:13px;margin:16px 0 8px">Also on this day</div><div class="evs">${happened.filter(x => !on.some(o => o.sp.it === x)).map(evHTML).join("")}</div>` : ""}
+      ${!on.length && !eps.length && !happened.length ? `<p class="muted">Nothing on this day.</p>` : ""}
+      <div class="drow"><button class="btn pri" data-act="close">Close</button></div>`);
+  }
+  else if (act === "spanOpen") { const sp = (view.calSpans || [])[+a.dataset.k]; if (!sp) return; if (sp.now) detail({...sp.now, i: -1}); else if (sp.days && sp.days.length > 1) { const all = {...sp.it, eps: sp.days.flatMap(x => x.eps.map(e => ({...e, d: x.date}))), count: sp.eps, date: sp.e, runStart: sp.s}; detail(all); } else detail(sp.it); }
   else if (act === "nowAll") { view.nowAll = !view.nowAll; render(); }
   else if (act === "close") closeModal();
   else if (act === "signin") signInModal();
