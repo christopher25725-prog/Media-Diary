@@ -1247,6 +1247,7 @@ function wrTick(now) {
 }
 function wrPause(p) { WR.paused = p; const c = $("#wr .wr-card"); if (c) c.classList.toggle("wr-paused", p); const b = $("#wr [data-wr=pause]"); if (b) { b.textContent = p ? "▶" : "❚❚"; b.setAttribute("aria-label", p ? "Play" : "Pause"); } }
 function openWrapped(y) {
+  try { localStorage.setItem("media-diary-wrapped-seen-" + y, "1"); } catch (e) {}
   WR.y = y; WR.slides = wrappedSlides(wrappedData(y)); WR.open = true; WR.paused = false; WR.last = 0;
   let el = $("#wr"); if (!el) { el = document.createElement("div"); el.id = "wr"; document.body.appendChild(el); }
   el.className = "wr"; el.style.cssText = yVars(y); el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", y + " Wrapped");
@@ -1301,6 +1302,7 @@ function wrappedYear() {
 }
 function wrapBanner() {
   const y = wrappedYear(); if (!y) return "";
+  try { if (localStorage.getItem("media-diary-wrapped-seen-" + y)) return ""; } catch (e) {}
   return `<a class="wrap-banner" href="#wrapped-${y}" style="${yVars(y)}"><span class="mark" style="height:26px"><i></i><i></i><i></i></span><div><b>Your ${y} Wrapped is ready</b><span>Your year in books, games and shows, one story at a time.</span></div><span class="btn pri">▶ Play</span></a>`;
 }
 
