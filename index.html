@@ -625,10 +625,25 @@ let EV = [], NOW = [], SRC = {}, PROBLEMS = [], LOADED = false;
 let WANT = [], BACKLOG = [], SHOWLIST = [], TMDBKEY = "", LINKS = {links: [], hidden: []};
 const view = {f: "all", q: "", tly: null, year: null, calM: null, mode: (() => { try { return localStorage.getItem("media-diary-tl-mode") || "list"; } catch (e) { return "list"; } })()};
 
+/* the Book Diary renames messy titles now and then (base.renamed: old → new); move your own changes along, like the diary does */
+function bookRenamed(base, journal) {
+  const map = (base && base.renamed) || {};
+  if (!journal || !Object.keys(map).length) return journal;
+  const fix = v => {
+    if (typeof v === "string") return map[v] || v;
+    if (Array.isArray(v)) return v.map(fix);
+    if (v && typeof v === "object") { const o = {}; for (const [k, x] of Object.entries(v)) o[map[k] && !(map[k] in v) ? map[k] : k] = fix(x); return o; }
+    return v;
+  };
+  const j = {...journal};
+  for (const k of ["edits", "deleted", "wantRemoved"]) if (j[k] != null) j[k] = fix(j[k]);
+  j.books = (j.books || []).map(b => map[b.title] ? {...b, title: map[b.title]} : b);
+  return j;
+}
 function bookItems(base, journal) {
-  const norm = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim();
+  const norm = s => String(s ?? "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
   const key = b => norm(b.title) + "|" + norm(b.author);
-  journal = journal || {};
+  journal = bookRenamed(base, journal || {});
   const deleted = new Set(journal.deleted || []), edits = journal.edits || {};
   const baseKeys = new Set(base.entries.map(key));
   const entries = [
@@ -642,6 +657,13 @@ function bookItems(base, journal) {
     const it = {app: "book", type: "finish", title: b.title, sub: [b.author, b.kind && b.kind !== "Book" ? b.kind : "", b.pages ? b.pages + " pages" : ""].filter(Boolean).join(" · "),
       img: img(b), score10: Number.isFinite(r) ? r : null, scoreText: Number.isFinite(r) ? fmt(r) : "", raw: b, pages: Number(b.pages) || 0,
       words: words((b.body || []).join(" "))};
+    // rereads with a finish date count as books read that year (the diary keeps them on the book itself)
+    for (const rr of Array.isArray(b.rereads) ? b.rereads : []) {
+      if (!rr || !isoOk(rr.end)) continue;
+      const rv = typeof rr.rating === "number" ? rr.rating : null;
+      out.push({...it, sub: ["Reread", it.sub].filter(Boolean).join(" · "), reread: rr, score10: rv ?? it.score10, scoreText: rv != null ? fmt(rv) : it.scoreText, date: rr.end, year: +rr.end.slice(0, 4)});
+    }
+    if (b.status === "dropped" || b.status === "onhold" || b.status === "toread") continue;
     const reading = b.status ? b.status === "reading" : !!(b.start && !b.end && r == null);
     if (reading) { NOW.push({...it, type: "reading", date: b.start || null}); continue; }
     if (isoOk(b.end)) out.push({...it, date: b.end, year: +b.end.slice(0, 4)});
@@ -712,13 +734,31 @@ function showItems(shows, images, userImages) {
         days.get(l.d).push({se: se.label, si, n: e.n, t: e.t, r: l.r, rev: l.rev, re: l.re});
       }
     }));
+    // anime from MyAnimeList: seasons say how many episodes were watched but not when;
+    // spread them evenly over the days between the show's start and finish dates
+    const sDate = toIso(s.dates && s.dates.start), eDate = toIso(s.dates && s.dates.end);
+    const bulk = [];
+    s.seasons.forEach((se, si) => {
+      if ((se.episodes || []).length || !se.mal) return;
+      const n = Math.max(0, Math.round(Number(se.mal.watched) || 0));
+      for (let k = 1; k <= n; k++) bulk.push({se: se.label, si, n: k, t: "", r: null, sr: typeof se.score === "number" ? se.score : (typeof s.rating === "number" ? s.rating : null), rev: "", re: false, est: true});
+    });
+    if (bulk.length && (sDate || eDate)) {
+      const a = sDate || eDate, b = eDate && eDate >= a ? eDate : a;
+      const t0 = Date.parse(a + "T12:00:00Z"), span = Math.round((Date.parse(b + "T12:00:00Z") - t0) / 864e5) + 1;
+      bulk.forEach((e, k) => {
+        const d = new Date(t0 + Math.floor(k * span / bulk.length) * 864e5).toISOString().slice(0, 10);
+        if (!days.has(d)) days.set(d, []);
+        days.get(d).push(e);
+      });
+    }
     for (const [d, eps] of days) {
       eps.sort((a, b) => a.si - b.si || a.n - b.n);
       const rs = eps.map(e => e.r).filter(v => typeof v === "number"), av = mean(rs);
       const short = l => String(l).replace(/^Season\s*/i, "S");
       const span = eps.length === 1 ? `${short(eps[0].se)} E${eps[0].n}${eps[0].t ? " · " + eps[0].t : ""}` : `${short(eps[0].se)} E${eps[0].n} – ${short(eps[eps.length - 1].se)} E${eps[eps.length - 1].n}`;
       out.push({app: "show", type: "eps", title: s.title, sub: (eps.length > 1 ? eps.length + " episodes · " : "") + span, img: poster, date: d, year: +d.slice(0, 4),
-        score10: av, scoreText: av == null ? "" : fmt(av), eps, show: s, count: eps.length, words: eps.reduce((n, e) => n + words(e.rev), 0)});
+        score10: av, scoreText: av == null ? "" : fmt(av), eps, show: s, count: eps.length, est: eps.every(e => e.est), words: eps.reduce((n, e) => n + words(e.rev), 0)});
     }
     const st = toIso(s.dates && s.dates.start), en = toIso(s.dates && s.dates.end);
     const sr = typeof s.rating === "number" ? s.rating : null;
@@ -771,13 +811,14 @@ async function load() {
     if (has("book:")) {
       journal = {books: [], edits: {}, deleted: []};
       const st = rows.get("book:state"); if (st && Array.isArray(st.deleted)) journal.deleted = st.deleted;
-      if (st) { journal.wantAdded = st.wantAdded || []; journal.wantRemoved = st.wantRemoved || []; }
+      if (st) { journal.wantAdded = st.wantAdded || []; journal.wantRemoved = st.wantRemoved || []; journal.wantEdits = st.wantEdits || {}; }
       for (const [k, d] of rows) { if (k.startsWith("book:entry:") && d && d.book) journal.books.push(d.book); else if (k.startsWith("book:edit:") && d && d.title) journal.edits[d.title] = d.changes || {}; }
       SRC.book = "account";
     } else { journal = lsJSON("book-diary-custom-v1"); SRC.book = journal ? "device" : "file"; }
     EV.push(...bookItems(bookBase, journal));
     const removed = new Set((journal && journal.wantRemoved) || []), readT = new Set(EV.filter(e => e.app === "book").map(e => e.title.toLowerCase()));
-    WANT = [...(bookBase.wantToRead || []), ...((journal && journal.wantAdded) || [])].filter(w => w && w.title && !removed.has(w.id) && !readT.has(w.title.toLowerCase()));
+    const wEd = (journal && journal.wantEdits) || {};
+    WANT = [...(bookBase.wantToRead || []).map(w => w && wEd[w.id] ? {...w, ...wEd[w.id]} : w), ...((journal && journal.wantAdded) || [])].filter(w => w && w.title && !removed.has(w.id) && !readT.has(w.title.toLowerCase()));
   } else SRC.book = "missing";
   // games
   if (gameBase) {
@@ -994,7 +1035,7 @@ function pageYear(yArg) {
   const inY = EV.filter(e => e.year === y);
   const books = inY.filter(e => e.app === "book"), games = inY.filter(e => e.app === "game");
   const days = inY.filter(e => e.type === "eps"), epCount = days.reduce((n, d) => n + d.count, 0);
-  const showsWatched = new Map(); days.forEach(d => { const k = d.show.id; if (!showsWatched.has(k)) showsWatched.set(k, {show: d.show, img: d.img, rs: [], n: 0, first: d.date}); const x = showsWatched.get(k); x.n += d.count; d.eps.forEach(e => { if (typeof e.r === "number") x.rs.push(e.r); }); if (d.date < x.first) x.first = d.date; });
+  const showsWatched = new Map(); days.forEach(d => { const k = d.show.id; if (!showsWatched.has(k)) showsWatched.set(k, {show: d.show, img: d.img, rs: [], n: 0, first: d.date}); const x = showsWatched.get(k); x.n += d.count; d.eps.forEach(e => { if (typeof e.r === "number") x.rs.push(e.r); else if (e.est && typeof e.sr === "number") x.rs.push(e.sr); }); if (d.date < x.first) x.first = d.date; });
   const ended = inY.filter(e => e.type === "showEnd");
   const pages = books.reduce((n, b) => n + b.pages, 0), hours = games.reduce((n, g) => n + g.hours, 0);
   const revWords = books.reduce((n, b) => n + b.words, 0) + games.reduce((n, g) => n + g.words, 0) + days.reduce((n, d) => n + d.words, 0);
@@ -1112,7 +1153,7 @@ function wrappedData(y) {
   const books = inY.filter(e => e.app === "book"), games = inY.filter(e => e.app === "game");
   const days = inY.filter(e => e.type === "eps"), eps = days.reduce((n, d) => n + d.count, 0);
   const shows = new Map();
-  days.forEach(d => { const k = d.show.id; if (!shows.has(k)) shows.set(k, {show: d.show, img: d.img, rs: [], n: 0}); const x = shows.get(k); x.n += d.count; d.eps.forEach(e => { if (typeof e.r === "number") x.rs.push(e.r); }); });
+  days.forEach(d => { const k = d.show.id; if (!shows.has(k)) shows.set(k, {show: d.show, img: d.img, rs: [], n: 0}); const x = shows.get(k); x.n += d.count; d.eps.forEach(e => { if (typeof e.r === "number") x.rs.push(e.r); else if (e.est && typeof e.sr === "number") x.rs.push(e.sr); }); });
   const pages = books.reduce((n, b) => n + b.pages, 0), ghours = games.reduce((n, g) => n + g.hours, 0);
   const bh = books.reduce((n, b) => n + bookHours(b), 0), sh = days.reduce((n, d) => n + d.count * showMinutes(d.show), 0) / 60;
   // streak
@@ -1395,7 +1436,7 @@ async function yearCard(y) {
   const eps = days.reduce((n, d) => n + d.count, 0), shows = new Set(days.map(d => d.show.id)).size;
   const pages = books.reduce((n, b) => n + b.pages, 0), hours = games.reduce((n, g) => n + g.hours, 0);
   const best = L => [...L].filter(x => x.score10 != null).sort((a, b) => b.score10 - a.score10)[0];
-  const sAvg = {}; days.forEach(d => d.eps.forEach(e => { if (typeof e.r === "number") (sAvg[d.show.id] = sAvg[d.show.id] || {d, r: []}).r.push(e.r); }));
+  const sAvg = {}; days.forEach(d => d.eps.forEach(e => { const v = typeof e.r === "number" ? e.r : e.est && typeof e.sr === "number" ? e.sr : null; if (v != null) (sAvg[d.show.id] = sAvg[d.show.id] || {d, r: []}).r.push(v); }));
   const bs = Object.values(sAvg).filter(x => x.r.length >= 3).map(x => ({...x.d, title: x.d.show.title, score10: mean(x.r), scoreText: fmt(mean(x.r))})).sort((a, b) => b.score10 - a.score10)[0];
   const picks = [["Book of the year", "book", best(books)], ["Game of the year", "game", best(games)], ["Show of the year", "show", bs]].filter(x => x[2]);
   try { await document.fonts.ready; } catch (e) {}
@@ -1609,8 +1650,8 @@ function detail(it) {
   const head = (meta, extra = "") => `<div class="dtop">${cover(it.img, it.title)}<div style="flex:1"><div class="chip"><span class="dot d-${it.app}"></span>${esc(APPS[it.app].name)}</div><h2>${esc(it.title)}</h2>${it.score10 != null ? scoreHTML(it) : ""}<div class="meta">${meta.filter(Boolean).map(m => `<span>${esc(m)}</span>`).join("")}</div>${extra}</div></div>`;
   let body = "", link = APPS[it.app].url;
   if (it.app === "book") {
-    const b = it.raw;
-    body = head([b.author, b.kind, b.pages ? b.pages + " pages" : "", b.start && b.end ? `${fullDay(b.start)} – ${fullDay(b.end)}` : b.end ? fullDay(b.end) : b.start ? "since " + fullDay(b.start) : ""]) + `<div class="review">${paras(b.body) || `<p class="muted">No review written.</p>`}</div>`;
+    const b = it.reread ? {...it.raw, start: it.reread.start, end: it.reread.end} : it.raw;
+    body = head([b.author, b.kind, b.pages ? b.pages + " pages" : "", it.reread ? "Reread" : "", b.start && b.end ? `${fullDay(b.start)} – ${fullDay(b.end)}` : b.end ? fullDay(b.end) : b.start ? "since " + fullDay(b.start) : ""]) + `<div class="review">${paras(b.body) || `<p class="muted">No review written.</p>`}</div>`;
   } else if (it.app === "game") {
     const g = it.raw, cats = Object.entries(g.categories || {}).filter(([, v]) => Array.isArray(v));
     body = head([g.status, g.hours ? g.hours + " hours" : "", g.start && g.end && g.start !== g.end ? `${fullDay(g.start)} – ${fullDay(g.end)}` : g.end ? fullDay(g.end) : it.year ? String(it.year) : "", g.replay ? "Replay" : ""],
@@ -1618,7 +1659,7 @@ function detail(it) {
       `<div class="review">${paras((g.paragraphs || []).filter((p, i) => !(i < 3 && (/^\s*playtime/i.test(p) || /^\s*\d{1,2}\.\d{1,2}/.test(p))))) || `<p class="muted">No review written.</p>`}</div>`;
   } else {
     link = APPS.show.url + "#show-" + encodeURIComponent(it.show.id);
-    if (it.type === "eps") body = head([it.runStart ? fullDay(it.runStart) + " – " + fullDay(it.date) : fullDay(it.date), it.count + (it.count > 1 ? " episodes" : " episode")]) + `<div class="eplist">${it.eps.map(e => `<div class="ep"><div class="top2">${typeof e.r === "number" ? `<span class="sc" style="background:${scol(e.r)}">${fmt(e.r)}</span>` : ""}<div><b>${esc(e.t || "Episode " + e.n)}</b><div class="muted" style="font-size:12.5px">${esc(e.se)} · Episode ${e.n}${e.re ? " · rewatch" : ""}${e.d ? " · " + esc(dayStr(e.d)) : ""}</div></div></div>${e.rev ? `<p>${esc(e.rev)}</p>` : ""}</div>`).join("")}</div>`;
+    if (it.type === "eps") body = head([it.runStart ? fullDay(it.runStart) + " – " + fullDay(it.date) : fullDay(it.date), it.count + (it.count > 1 ? " episodes" : " episode")]) + (it.est || (it.eps || []).some(e => e.est) ? `<p class="muted" style="font-size:13px">From your MyAnimeList list — the episodes are spread evenly between the dates you started and finished.</p>` : "") + `<div class="eplist">${it.eps.map(e => `<div class="ep"><div class="top2">${typeof e.r === "number" ? `<span class="sc" style="background:${scol(e.r)}">${fmt(e.r)}</span>` : ""}<div><b>${esc(e.t || "Episode " + e.n)}</b><div class="muted" style="font-size:12.5px">${esc(e.se)} · Episode ${e.n}${e.re ? " · rewatch" : ""}${e.d ? " · " + esc(dayStr(e.d)) : ""}</div></div></div>${e.rev ? `<p>${esc(e.rev)}</p>` : ""}</div>`).join("")}</div>`;
     else body = head([it.type === "showEnd" ? "Finished " + fullDay(it.date) : "Started " + fullDay(it.date), it.show.status, (it.show.genres || []).join(", ")]) + `<div class="review">${paras((it.show.thoughts || []).map(b => b && b.x).filter(Boolean)) || ""}</div>`;
   }
   openModal(body + `<div class="drow"><a class="btn" href="${esc(link)}">Open in ${esc(APPS[it.app].name)}</a><button class="btn pri" data-act="close">Close</button></div>`);
