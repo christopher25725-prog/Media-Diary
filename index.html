@@ -703,7 +703,10 @@ function gameItems(base, reviews, drafts) {
     const hours = parseFloat(g.hours);
     const item = {title: g.title, score: g.score, status: g.status, hours: Number.isFinite(hours) ? Math.round(hours * 10) / 10 : null, img: img ? (/^(https?:|data:)/.test(img) ? img : APPS.game.url + img) : null,
       paragraphs: g.paragraphs || [], categories: g.categories || {}, start, end};
-    add(item, end ? {date: end, year: +end.slice(0, 4)} : {date: null, year: parseInt(g.year)});
+    // the year the Video Game Diary files a game under wins; a date from another year in the text (a typo, or written up later) isn't used
+    const filed = parseInt(g.year);
+    if (end && +end.slice(0, 4) !== filed) { item.start = item.end = null; add(item, {date: null, year: filed}); }
+    else add(item, {date: end, year: filed});
   }
   for (const r of reviews || []) {
     if (!r || r.deleted || r.removed || !r.title) continue;
