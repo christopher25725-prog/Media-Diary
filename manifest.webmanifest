@@ -1,7 +1,7 @@
 {
  "name": "Media Diary",
  "short_name": "Media Diary",
- "description": "Christopher's books, games and TV shows in one place: one timeline and one year in review.",
+ "description": "Christopher's books, games, TV shows and films in one place: one timeline and one year in review.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
