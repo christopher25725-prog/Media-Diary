@@ -159,8 +159,11 @@ h2{font-size:21px;color:var(--hi);margin:34px 0 14px;letter-spacing:-.01em}
 .otd{background:linear-gradient(120deg,rgba(245,181,68,.10),rgba(167,139,250,.10),rgba(45,212,191,.10));border:1px solid var(--line2);border-radius:var(--r);padding:14px 16px;margin:6px 0 10px}
 .otd h2{margin:0 0 2px;font-size:18px}
 .otdy{display:flex;gap:10px;overflow-x:auto;margin-top:10px;scrollbar-width:none}.otdy::-webkit-scrollbar{display:none}
+.otdy{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
+.otdy.ml{--fl:44px}.otdy.mr{--fr:44px}.otdy.ml,.otdy.mr{cursor:grab;user-select:none;-webkit-user-select:none}
+.otdy.drag,.otdy.drag *{cursor:grabbing;user-select:none;-webkit-user-select:none}
 .otdc{flex:none;width:250px;display:flex;gap:10px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer}
-.otdc .cov{width:36px;height:54px}
+.otdc .cov{width:36px;height:54px}.otdc>.sc{flex:none;margin-left:auto}
 .otdc .ago{font-size:12px;font-weight:700;color:var(--c)}.otdc.book{--c:var(--book)}.otdc.game{--c:var(--game)}.otdc.show{--c:var(--show)}.otdc.film{--c:var(--film)}
 .otdc b{display:block;color:var(--hi);font-size:14px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* heatmap */
@@ -1432,8 +1435,37 @@ function otdHTML() {
   hits.sort((a, b) => b.date.localeCompare(a.date));
   const what = e => e.type === "eps" ? `Watched ${e.count > 1 ? e.count + " episodes" : "an episode"}` : e.type === "showStart" ? "Started watching" : e.type === "showEnd" ? "Finished the show" : e.app === "book" ? "Finished reading" : e.app === "film" ? (e.rewatch ? "Rewatched the film" : "Watched the film") : "Finished playing";
   return `<div class="otd"><h2>On this day</h2><div class="muted" style="font-size:13.5px">${esc(fullDay(t).replace(/ \d{4}$/, ""))} in earlier years</div>
-    <div class="otdy">${hits.map(e => { const ago = y0 - +e.date.slice(0, 4); return `<div class="otdc ${e.app}" data-act="open" data-i="${e.i}" role="button" tabindex="0">${cover(e.img, e.title)}<div style="min-width:0"><div class="ago">${e.date.slice(0, 4)} · ${ago} year${ago > 1 ? "s" : ""} ago</div><b>${esc(e.title)}</b><span class="muted" style="font-size:12.5px">${esc(what(e))}</span></div>${scoreHTML(e)}</div>`; }).join("")}</div></div>`;
+    <div class="otdy">${hits.map(e => { const ago = y0 - +e.date.slice(0, 4); return `<div class="otdc ${e.app}" data-act="open" data-i="${e.i}" role="button" tabindex="0">${cover(e.img, e.title)}<div style="min-width:0"><div class="ago">${e.date.slice(0, 4)} · ${ago} year${ago > 1 ? "s" : ""} ago</div><b>${esc(e.title)}</b><span class="muted" style="font-size:12.5px">${esc(what(e))}</span></div>${scoreHTML(e.app === "film" ? {...e, scoreText: starsShort(e.score10)} : e)}</div>`; }).join("")}</div></div>`;
 }
+
+/* the strip fades out on the side where there's more */
+function otdFade() {
+  const el = document.querySelector(".otdy"); if (!el) return;
+  el.classList.toggle("ml", el.scrollLeft > 4);
+  el.classList.toggle("mr", el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+}
+document.addEventListener("scroll", e => { if (e.target.classList && e.target.classList.contains("otdy")) otdFade(); }, {capture: true, passive: true});
+window.addEventListener("resize", otdFade);
+/* drag it with the mouse; fingers already swipe it */
+(() => {
+  let el = null, x0 = 0, s0 = 0, moved = false;
+  document.addEventListener("pointerdown", e => {
+    moved = false;
+    const t = e.pointerType === "mouse" && e.button === 0 && e.target.closest(".otdy");
+    if (t && t.scrollWidth > t.clientWidth) { el = t; x0 = e.clientX; s0 = t.scrollLeft; }
+  });
+  document.addEventListener("pointermove", e => {
+    if (!el) return;
+    if (!(e.buttons & 1)) return stop();
+    if (!moved && Math.abs(e.clientX - x0) < 6) return;
+    moved = true; el.classList.add("drag"); el.scrollLeft = s0 - (e.clientX - x0);
+  });
+  const stop = () => { if (el) el.classList.remove("drag"); el = null; };
+  document.addEventListener("pointerup", stop); document.addEventListener("pointercancel", stop);
+  document.addEventListener("dragstart", e => { if (e.target.closest && e.target.closest(".otdy")) e.preventDefault(); });
+  // letting go after a drag isn't a tap on the card underneath
+  document.addEventListener("click", e => { if (moved) { moved = false; e.stopPropagation(); e.preventDefault(); } }, true);
+})();
 
 /* ================= heatmap ================= */
 function heatHTML(y, inY) {
@@ -1817,6 +1849,7 @@ function render() {
   document.querySelectorAll("#tabs a, .bnav a[data-p]").forEach(a => a.classList.toggle("on", a.dataset.p === page));
   $("#app").innerHTML = page === "year" ? pageYear(h.split("-")[1]) : page === "next" ? pageNext() : page === "linked" ? pageLinked() : pageTimeline();
   document.body.style.cssText = page === "year" && view.year ? yVars(view.year) : "";
+  otdFade();
 
   if (wr) { if (!WR.open) openWrapped(view.year); } else if (WR.open) wrClose(true);
   document.title = wr ? `${view.year} Wrapped · Media Diary` : page === "year" ? `${view.year} in review · Media Diary` : page === "next" ? "What's next · Media Diary" : page === "linked" ? "Linked works · Media Diary" : "Media Diary";
