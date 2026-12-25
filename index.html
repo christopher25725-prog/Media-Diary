@@ -61,7 +61,8 @@ h2{font-size:21px;color:var(--hi);margin:34px 0 14px;letter-spacing:-.01em}
 /* now strip */
 .now{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .nowc{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;cursor:pointer}
-.nowc:hover{border-color:var(--line2)}
+.nowc:hover{border-color:var(--line2)}.nowc.off .cov{opacity:.6}
+.nowh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 10px}.nowh h2{margin:0}.now.paused{margin-top:10px}
 .nowc .cov{width:42px;height:62px}
 .nowc b{display:block;color:var(--hi);font-size:14.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* timeline */
@@ -196,9 +197,13 @@ h2{font-size:21px;color:var(--hi);margin:34px 0 14px;letter-spacing:-.01em}
 .fit{font-size:11px;font-weight:700;color:#0d1015;background:var(--y1,var(--show));border-radius:999px;padding:2px 7px;white-space:nowrap}
 .nmore{margin-top:8px}
 /* linked */
-.lgroup{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
-.lghead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.lghead h3{margin:0;font-size:18px;color:var(--hi)}
+.lgroup{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);margin-bottom:8px;padding:0 16px}.lgroup[open]{padding-bottom:14px}
+.lgroup summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 0;cursor:pointer;list-style:none}.lgroup summary::-webkit-details-marker{display:none}
+.lgroup summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}.lgroup[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.lgroup summary>b{flex:1;min-width:0;color:var(--hi);font-size:15.5px;line-height:1.3}
+.lgsc{display:flex;gap:12px;font-size:13.5px;font-weight:700;color:var(--hi)}.lgsc>span{display:flex;gap:5px;align-items:center}
+.lgfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:12.5px}
+.lghid{background:var(--bg2);border:1px dashed var(--line2);border-radius:var(--r);padding:6px 16px;margin-bottom:14px}.lghid>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}.lghid b{color:var(--hi);font-size:14.5px}
 .lgcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
 .lgcol h4{margin:0 0 6px;font-size:13px;color:var(--c);display:flex;gap:6px;align-items:center}.lgcol.book{--c:var(--book)}.lgcol.game{--c:var(--game)}.lgcol.show{--c:var(--show)}.lgcol.film{--c:var(--film)}
 .verdict{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--bg3);font-size:14px}
@@ -340,6 +345,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
   .nowc{flex:none;width:72%;scroll-snap-align:start}
   .bar{margin:14px 0 10px}.seg{width:100%;justify-content:space-between}.seg a{flex:1;justify-content:center;padding:8px 6px}
   .search{flex-basis:100%}
+  .tllead{display:none}.tlbar{margin-top:0}.tlbar .search{flex:1 1 0;min-width:0;max-width:none}.tlbar .modes{width:auto}.tlbar .modes a{padding:8px 13px}.tlbar .modes a span{display:none}.tlbar .modes svg{width:18px;height:18px}
+  .wrap-banner .mark,.wrap-banner div span{display:none}
+  a.wrap-banner{flex-wrap:nowrap;padding:8px 8px 8px 16px}a.wrap-banner div{flex:1;min-width:0}a.wrap-banner b{font-size:15.5px}a.wrap-banner .btn{flex:none;width:auto}
   .tlnav{top:52px;padding:8px 16px}
   .month{scroll-margin-top:150px;margin-top:20px}
   .mhead h3{font-size:16.5px}
@@ -933,9 +941,17 @@ function footer() {
 }
 
 /* ---------------- pages ---------------- */
+/* forgiving search: accents, apostrophes, capitals and word order don't matter, every word just has to be in there */
+const sNorm = s => String(s ?? "").toLowerCase().replace(/['’‘´`ʼ]/g, "").replace(/ß/g, "ss").normalize("NFKD").replace(/\p{M}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const hayOf = t => { const n = sNorm(t); return {n, c: n.replace(/ /g, "")}; };
+function matcher(q) {
+  const T = sNorm(q).split(" ").filter(Boolean);
+  // longer words also match across a gap, so "spiderman" finds "Spider-Man"
+  return h => T.length > 0 && T.every(t => h.n.includes(t) || (t.length > 4 && h.c.includes(t)));
+}
 function filtered() {
-  const q = view.q.trim().toLowerCase();
-  return EV.filter(it => (view.f === "all" || it.app === view.f) && (!q || (it.title + " " + (it.sub || "")).toLowerCase().includes(q)));
+  const hit = view.q.trim() ? matcher(view.q) : null;
+  return EV.filter(it => (view.f === "all" || it.app === view.f) && (!hit || hit(it.hay || (it.hay = hayOf(it.title + " " + (it.sub || ""))))));
 }
 function evHTML(it) {
   const what = {finish: it.app === "book" ? "Finished reading" : it.app === "film" ? (it.imdb ? "Seen before Letterboxd" : it.rewatch ? "Rewatched" : "Watched") : (it.raw && /dnf/i.test(it.raw.status || "") ? "Stopped playing" : "Finished playing"), eps: "Watched", showEnd: "Finished the show", showStart: "Started watching"}[it.type] || "";
@@ -970,8 +986,8 @@ function spansFor(list) {
     }
     close();
   }
-  const q = view.q.trim().toLowerCase();
-  for (const n of NOW) if (n.type === "reading" && isoOk(n.date) && (view.f === "all" || view.f === "book") && (!q || n.title.toLowerCase().includes(q)))
+  const hit = view.q.trim() ? matcher(view.q) : null;
+  for (const n of NOW) if (n.type === "reading" && isoOk(n.date) && (view.f === "all" || view.f === "book") && (!hit || hit(hayOf(n.title))))
     sp.push({app: "book", title: n.title, s: n.date, e: today, it: {...n, i: -1}, ongoing: true, now: n});
   return sp;
 }
@@ -1042,6 +1058,24 @@ function glanceHTML(ms, first, last, M, Y, epsOn) {
     </div>`;
 }
 function pageTimeline() {
+  return `<h1>Timeline</h1><p class="lead tllead">Everything you finished, played and watched, across all four diaries. Pick a year, then jump to a month.</p>
+    ${PROBLEMS.map(p => `<div class="empty" style="padding:12px 16px;text-align:left;margin-bottom:10px;border-color:#ff8a8a;color:var(--txt)">⚠ ${esc(p)}</div>`).join("")}
+    <div class="bar tlbar"><div class="seg">${[["all", "All"], ["book", "Books"], ["game", "Games"], ["show", "Shows"], ["film", "Films"]].map(([k, l]) => `<a data-act="filter" data-f="${k}" class="${view.f === k ? "on" : ""}">${k !== "all" ? `<span class="dot d-${k}"></span>` : ""}${l}</a>`).join("")}</div>
+      <input class="search" id="q" type="search" placeholder="Search all years" value="${esc(view.q)}" autocomplete="off" aria-label="Search titles">
+      <div class="modes" role="tablist"><a data-act="mode" data-m="list" class="${view.mode !== "cal" ? "on" : ""}" role="tab" aria-label="List"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>List</span></a><a data-act="mode" data-m="cal" class="${view.mode === "cal" ? "on" : ""}" role="tab" aria-label="Calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendar</span></a></div></div>
+    <div id="tlbody">${tlBody()}</div>`;
+}
+/* what's really on the go: something from the last six months; the rest is paused */
+function nowHTML() {
+  const all = NOW.filter(n => view.f === "all" || n.app === view.f); if (!all.length) return "";
+  const cut = new Date((dnum(todayIso()) - 183) * 864e5).toISOString().slice(0, 10), fresh = n => n.type === "draft" || (n.date && n.date >= cut);
+  const now = all.filter(fresh), paused = all.filter(n => !fresh(n));
+  const card = (n, off) => `<a class="nowc ${off ? "off" : ""}" data-act="openNow" data-i="${n.ni}">${cover(n.img, n.title)}<div><span class="chip"><span class="dot d-${n.app}"></span>${esc(n.type === "draft" ? "Review in progress" : off ? "Paused" : n.type === "reading" ? "Reading" : "Watching")}</span><b>${esc(n.title)}</b>${n.date ? `<span class="muted" style="font-size:12.5px">${n.type === "reading" ? "since" : "last"} ${esc(fullDay(n.date))}</span>` : ""}</div></a>`;
+  return `<div class="nowh"><h2>Right now</h2>${paused.length ? `<button class="btn sm" data-act="nowAll" aria-expanded="${!!view.nowAll}">${view.nowAll ? "Hide paused" : "Paused · " + paused.length}</button>` : ""}</div>
+    ${now.length ? `<div class="now">${now.map(n => card(n)).join("")}</div>` : `<p class="muted" style="margin:0">Nothing from the last six months.</p>`}
+    ${view.nowAll && paused.length ? `<div class="now paused">${paused.map(n => card(n, true)).join("")}</div>` : ""}`;
+}
+function tlBody() {
   const list = filtered(), searching = !!view.q.trim();
   const yOf = it => it.date ? +it.date.slice(0, 4) : it.year;
   const bucket = it => { const y = yOf(it); return y && y >= FIRST_YEAR ? String(y) : "earlier"; };
@@ -1054,7 +1088,11 @@ function pageTimeline() {
     if (!groups.length || groups[groups.length - 1].k !== g) groups.push({k: g, items: []});
     groups[groups.length - 1].items.push(it);
   }
-  const nowAll = NOW.filter(n => view.f === "all" || n.app === view.f), now = view.nowAll ? nowAll : nowAll.slice(0, 8);
+  // a search can match thousands of entries: draw the first hundred, the rest on request
+  const total = items.length;
+  let left = searching ? view.qMax || 100 : Infinity;
+  const shown = groups.map(g => { const part = left > 0 ? g.items.slice(0, left) : []; left -= part.length; return {k: g.k, items: g.items, part}; }).filter(g => g.part.length);
+  const more = total - shown.reduce((n, g) => n + g.part.length, 0);
   const counts = items => {
     const b = items.filter(x => x.app === "book").length, g = items.filter(x => x.app === "game").length;
     const e = items.filter(x => x.type === "eps").reduce((n, x) => n + x.count, 0), f = items.filter(x => x.app === "film").length;
@@ -1065,19 +1103,13 @@ function pageTimeline() {
   const bi = buckets.indexOf(view.tly), newer = bi > 0 ? buckets[bi - 1] : null, older = bi >= 0 && bi < buckets.length - 1 ? buckets[bi + 1] : null;
   const bl = b => b === "earlier" ? "Before " + FIRST_YEAR : b;
   const nav = `<div class="tlnav">
-      ${searching ? `<div class="muted" style="font-size:13.5px">${items.length} result${items.length === 1 ? "" : "s"} for “${esc(view.q)}” across all years</div>` :
+      ${searching ? `<div class="muted" style="font-size:13.5px">${total.toLocaleString("en-GB")} result${total === 1 ? "" : "s"} for “${esc(view.q)}” across all years</div>` :
       `<div class="yrow">${buckets.map(b => `<a class="ychip ${b === view.tly ? "on" : ""}" data-act="tly" data-y="${b}" style="${b === "earlier" ? "--y1:#94a3b8;--y2:#cbd5e1" : yVars(+b)}">${bl(b)}</a>`).join("")}</div>`}
-      ${groups.length > 1 ? `<div class="mrow">${groups.map(g => `<a class="mchip" data-act="jump" data-m="${g.k}">${short(g.k)}<span>${g.items.length}</span></a>`).join("")}</div>` : ""}
+      ${shown.length > 1 ? `<div class="mrow">${shown.map(g => `<a class="mchip" data-act="jump" data-m="${g.k}">${short(g.k)}<span>${g.items.length}</span></a>`).join("")}</div>` : ""}
     </div>`;
-  return `<h1>Timeline</h1><p class="lead">Everything you finished, played and watched, across all four diaries. Pick a year, then jump to a month.</p>
-    ${PROBLEMS.map(p => `<div class="empty" style="padding:12px 16px;text-align:left;margin-bottom:10px;border-color:#ff8a8a;color:var(--txt)">⚠ ${esc(p)}</div>`).join("")}
-    ${!searching ? wrapBanner() + otdHTML() : ""}
-    ${now.length && !searching ? `<h2 style="margin-top:20px">Right now</h2><div class="now">${now.map(n => `<a class="nowc" data-act="openNow" data-i="${n.ni}">${cover(n.img, n.title)}<div><span class="chip"><span class="dot d-${n.app}"></span>${esc(n.type === "reading" ? "Reading" : n.type === "draft" ? "Review in progress" : "Watching")}</span><b>${esc(n.title)}</b>${n.date ? `<span class="muted" style="font-size:12.5px">${n.type === "reading" ? "since" : "last"} ${esc(fullDay(n.date))}</span>` : ""}</div></a>`).join("")}</div>${nowAll.length > 8 ? `<div style="margin-top:10px"><button class="btn sm" data-act="nowAll">${view.nowAll ? "Show fewer" : "Show all " + nowAll.length}</button></div>` : ""}` : ""}
-    <div class="bar"><div class="seg">${[["all", "All"], ["book", "Books"], ["game", "Games"], ["show", "Shows"], ["film", "Films"]].map(([k, l]) => `<a data-act="filter" data-f="${k}" class="${view.f === k ? "on" : ""}">${k !== "all" ? `<span class="dot d-${k}"></span>` : ""}${l}</a>`).join("")}</div>
-      <input class="search" id="q" type="search" placeholder="Search all years" value="${esc(view.q)}" autocomplete="off" aria-label="Search titles">
-      <div class="modes" role="tablist"><a data-act="mode" data-m="list" class="${view.mode !== "cal" ? "on" : ""}" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>List</a><a data-act="mode" data-m="cal" class="${view.mode === "cal" ? "on" : ""}" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</a></div></div>
+  return `${!searching && view.mode !== "cal" ? wrapBanner() + otdHTML() + nowHTML() : ""}
     ${view.mode === "cal" ? calHTML(list) : `${nav}
-    ${groups.length ? groups.map(g => `<section class="month" id="m-${g.k}"><div class="mhead"><h3>${esc(title(g.k))}</h3><div class="mcount">${counts(g.items)}</div></div><div class="evs">${g.items.map(evHTML).join("")}</div></section>`).join("")
+    ${shown.length ? shown.map(g => `<section class="month" id="m-${g.k}"><div class="mhead"><h3>${esc(title(g.k))}</h3><div class="mcount">${counts(g.items)}</div></div><div class="evs">${g.part.map(evHTML).join("")}</div></section>`).join("") + (more > 0 ? `<div style="margin:18px 0;text-align:center"><button class="btn" data-act="qMore">Show ${Math.min(200, more)} more</button></div>` : "")
       : `<div class="empty" style="margin-top:16px">Nothing here${view.q ? " for “" + esc(view.q) + "”" : ""}.</div>`}
     ${!searching && groups.length ? `<div class="tlfoot">${newer ? `<button class="btn" data-act="tly" data-y="${newer}">← ${bl(newer)}</button>` : "<span></span>"}<button class="btn" data-act="top">↑ Back to top</button>${older ? `<button class="btn" data-act="tly" data-y="${older}">${bl(older)} →</button>` : "<span></span>"}</div>` : ""}`}`;
 }
@@ -1430,7 +1462,9 @@ function wrapBanner() {
 /* ================= On this day ================= */
 function otdHTML() {
   const t = todayIso(), md = t.slice(5), y0 = +t.slice(0, 4);
-  const hits = EV.filter(e => e.date && e.date.slice(5) === md && +e.date.slice(0, 4) < y0 && (view.f === "all" || e.app === view.f));
+  // anime episodes from MyAnimeList only have estimated days, so they don't belong here
+  const hits = EV.filter(e => e.date && e.date.slice(5) === md && +e.date.slice(0, 4) < y0 && (view.f === "all" || e.app === view.f))
+    .map(e => e.type === "eps" && e.eps.some(x => x.est) ? {...e, count: e.eps.filter(x => !x.est).length} : e).filter(e => e.type !== "eps" || e.count);
   if (!hits.length) return "";
   hits.sort((a, b) => b.date.localeCompare(a.date));
   const what = e => e.type === "eps" ? `Watched ${e.count > 1 ? e.count + " episodes" : "an episode"}` : e.type === "showStart" ? "Started watching" : e.type === "showEnd" ? "Finished the show" : e.app === "book" ? "Finished reading" : e.app === "film" ? (e.rewatch ? "Rewatched the film" : "Watched the film") : "Finished playing";
@@ -1646,7 +1680,7 @@ function wrapText(g, text, x, y, maxW, lh, maxLines) {
   g.fillText(line, x, y + n * lh);
 }
 let toastTimer = null;
-function toastMsg(t) { let el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.style.cssText = "position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--hi);color:#0d1015;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.4)"; document.body.appendChild(el); } el.textContent = t; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => el.hidden = true, 2200); }
+function toastMsg(t, undo) { let el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.style.cssText = "position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--hi);color:#0d1015;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.4)"; document.body.appendChild(el); } el.textContent = t; if (undo) { const b = document.createElement("button"); b.textContent = "Undo"; b.style.cssText = "margin:-6px -8px -6px 12px;padding:8px 14px;border:0;border-radius:999px;background:#0d1015;color:var(--hi);font:inherit;cursor:pointer"; b.onclick = () => { el.hidden = true; undo(); }; el.append(b); } el.style.whiteSpace = "nowrap"; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => el.hidden = true, undo ? 7000 : 2200); }
 
 /* ================= what's next ================= */
 const TASTE_ALIAS = {"science fiction": "sci-fi", "scifi": "sci-fi", "sci-fi & fantasy": "sci-fi", "action & adventure": "action", "rpg": "rpg", "role-playing": "rpg", "horror": "horror", "survival horror": "horror", "psychological horror": "horror", "mystery": "mystery", "crime": "crime", "thriller": "thriller", "fantasy": "fantasy", "drama": "drama", "comedy": "comedy", "sitcom": "comedy", "animation": "animation", "anime": "anime"};
@@ -1739,37 +1773,52 @@ function franchiseKey(title) {
   const k = w.join(" ");
   return k.length >= 4 ? k : "";
 }
-function linkGroups() {
+function linkGroups(hidden) {
   const ents = entities(), byKey = Object.fromEntries(ents.map(e => [e.key, e]));
   const groups = [], used = new Set();
-  for (const L of LINKS.links) {
+  for (const L of hidden ? [] : LINKS.links) {
     const members = L.members.map(k => byKey[k]).filter(Boolean);
     if (members.length >= 2) { groups.push({id: L.id, name: L.name, members, manual: true}); }
   }
   const fk = {};
   for (const e of ents) { const k = franchiseKey(e.title); if (k) (fk[k] = fk[k] || []).push(e); }
   for (const [k, members] of Object.entries(fk)) {
-    if (new Set(members.map(m => m.app)).size < 2 || LINKS.hidden.includes(k)) continue;
+    if (new Set(members.map(m => m.app)).size < 2 || LINKS.hidden.includes(k) !== !!hidden) continue;
     if (groups.some(g => g.manual && g.members.every(m => members.includes(m)))) continue;
     groups.push({id: "auto:" + k, name: members.find(m => m.app === "show")?.title || members[0].title.split(":")[0], members, auto: k});
   }
   return groups;
 }
+async function linkBack(k) { LINKS.hidden = LINKS.hidden.filter(x => x !== k); if (location.hash.startsWith("#linked")) render(); await saveLinks(); }
+let LG = [], LGH = [];
 function pageLinked() {
-  const groups = linkGroups(), label = {book: "Books", game: "Games", show: "Show", film: "Films"};
+  LG = linkGroups(); LGH = LINKS.hidden.length ? linkGroups(true) : []; if (!LGH.length) view.lgHid = false;
+  return `<h1>Linked works</h1><p class="lead">The same story across books, games, shows and films, with what you thought of each. Tap one to open it.</p>
+    <div class="bar tlbar"><div class="seg">${[["all", "All"], ["book", "Books"], ["game", "Games"], ["show", "Shows"], ["film", "Films"]].map(([k, l]) => `<a data-act="lgF" data-f="${k}" class="${(view.lgF || "all") === k ? "on" : ""}">${k !== "all" ? `<span class="dot d-${k}"></span>` : ""}${l}</a>`).join("")}</div>
+      <input class="search" id="lq" type="search" placeholder="Search linked works" value="${esc(view.lq || "")}" autocomplete="off" aria-label="Search linked works"></div>
+    <div class="links" style="margin:0 0 14px"><button class="btn sm" data-act="linkNew">＋ Link works yourself</button>${LGH.length ? `<button class="btn sm" data-act="linkUnhide" aria-expanded="${!!view.lgHid}">${view.lgHid ? "Close hidden" : LGH.length + " hidden"}</button>` : ""}</div>
+    ${view.lgHid ? `<div class="lghid">${LGH.map(g => `<div><b>${esc(g.name)}</b><button class="btn sm" data-act="linkBack" data-k="${esc(g.auto)}">Bring back</button></div>`).join("")}</div>` : ""}
+    <div id="lgbody">${lgBody()}</div>`;
+}
+function lgBody() {
+  const f = view.lgF || "all", hit = (view.lq || "").trim() ? matcher(view.lq) : null;
+  const groups = LG.filter(g => (f === "all" || g.members.some(m => m.app === f)) && (!hit || hit(hayOf([g.name, ...g.members.map(m => m.title)].join(" ")))));
+  const label = {book: "Books", game: "Games", show: "Show", film: "Films"};
   const card = g => {
     const by = {}; g.members.forEach(m => (by[m.app] = by[m.app] || []).push(m));
     const avgs = Object.entries(by).map(([app, L]) => [app, mean(L.map(m => m.score10).filter(v => v != null))]).filter(x => x[1] != null).sort((a, b) => b[1] - a[1]);
     const word = {book: "the book" + ((by.book || []).length > 1 ? "s" : ""), game: "the game" + ((by.game || []).length > 1 ? "s" : ""), show: "the show", film: "the film" + ((by.film || []).length > 1 ? "s" : "")};
     const verdict = avgs.length >= 2 ? (Math.abs(avgs[0][1] - avgs[avgs.length - 1][1]) < .5 ? `You liked them about the same (${avgs.map(([a, v]) => word[a] + " " + fmt(v)).join(", ")}).` : `You liked <b>${word[avgs[0][0]]}</b> more: ${fmt(avgs[0][1])} against ${fmt(avgs[avgs.length - 1][1])} for ${word[avgs[avgs.length - 1][0]]}.`) : "";
-    return `<div class="lgroup"><div class="lghead"><h3>${esc(g.name)}</h3><span class="muted" style="font-size:12.5px">${g.manual ? "linked by you" : "found by title"}</span><span style="margin-left:auto"></span>${g.manual ? `<button class="btn sm" data-act="linkEdit" data-id="${esc(g.id)}">Edit</button>` : `<button class="btn sm" data-act="linkHide" data-k="${esc(g.auto)}">Not related</button>`}</div>
+    const open = view.lgOpen && view.lgOpen.has(g.id);
+    return `<details class="lgroup" data-id="${esc(g.id)}" ${open ? "open" : ""}><summary><b>${esc(g.name)}</b><span class="lgsc">${["book", "game", "show", "film"].filter(a => by[a]).map(a => { const v = (avgs.find(x => x[0] === a) || [])[1]; return `<span title="${label[a]}"><span class="dot d-${a}"></span>${v == null ? "–" : fmt(v)}</span>`; }).join("")}</span></summary>
       <div class="lgcols">${["book", "game", "show", "film"].filter(a => by[a]).map(a => `<div class="lgcol ${a}"><h4><span class="dot d-${a}"></span>${label[a]}</h4>${by[a].map(m => `<div class="nitem" ${m.i != null ? `data-act="open" data-i="${m.i}" style="cursor:pointer"` : ""}>${cover(m.img, m.title)}<div style="min-width:0"><b>${esc(m.title)}</b>${m.year ? `<span class="muted">${m.year}</span>` : ""}</div>${m.score10 != null ? `<span class="sc" style="background:${scol(m.score10)}">${esc(m.scoreText)}</span>` : ""}</div>`).join("")}</div>`).join("")}</div>
-      ${verdict ? `<div class="verdict">${verdict}</div>` : ""}</div>`;
+      ${verdict ? `<div class="verdict">${verdict}</div>` : ""}
+      <div class="lgfoot"><span class="muted">${g.manual ? "Linked by you" : "Found by title"}</span>${g.manual ? `<button class="btn sm" data-act="linkEdit" data-id="${esc(g.id)}">Edit</button>` : `<button class="btn sm" data-act="linkHide" data-k="${esc(g.auto)}">Not related</button>`}</div></details>`;
   };
-  return `<h1>Linked works</h1><p class="lead">The same story across books, games, shows and films, with what you thought of each. Found by matching titles, plus any you link yourself.</p>
-    <div class="links" style="margin:0 0 16px"><button class="btn pri" data-act="linkNew">＋ Link works yourself</button>${LINKS.hidden.length ? `<button class="btn" data-act="linkUnhide">Show ${LINKS.hidden.length} hidden</button>` : ""}</div>
-    ${groups.length ? groups.map(card).join("") : `<div class="empty">No links yet — try linking a book and its show.</div>`}`;
+  return groups.length ? `<div class="muted" style="font-size:13px;margin:0 0 8px">${groups.length} linked work${groups.length > 1 ? "s" : ""} · scores out of 10</div>${groups.map(card).join("")}`
+    : `<div class="empty">${LG.length ? "Nothing matches." : "No links yet — try linking a book and its show."}</div>`;
 }
+document.addEventListener("toggle", e => { const d = e.target; if (!d.classList || !d.classList.contains("lgroup")) return; const S = view.lgOpen = view.lgOpen || new Set(); if (d.open) S.add(d.dataset.id); else S.delete(d.dataset.id); }, true);
 async function saveLinks() {
   try { localStorage.setItem("media-diary-links", JSON.stringify(LINKS)); } catch (e) {}
   if (Cloud.user) { try { await Cloud.put("hub:links", LINKS); } catch (e) { toastMsg("Saved on this device (couldn't reach your account)"); } }
@@ -1781,8 +1830,8 @@ function linkModal(id) {
 }
 function drawLinkModal(q) {
   const ents = entities(), byKey = Object.fromEntries(ents.map(e => [e.key, e]));
-  const ql = q.trim().toLowerCase();
-  const res = ql ? ents.filter(e => e.title.toLowerCase().includes(ql) && !view.linkSel.includes(e.key)).slice(0, 30) : [];
+  const hit = q.trim() ? matcher(q) : null;
+  const res = hit ? ents.filter(e => hit(hayOf(e.title)) && !view.linkSel.includes(e.key)).slice(0, 30) : [];
   const sel = view.linkSel.map(k => byKey[k]).filter(Boolean);
   openModal(`<h2 style="margin-top:0">${view.linkId ? "Edit link" : "Link works"}</h2>
     <p class="muted" style="margin-top:0">Pick two or more books, games, shows or films that belong together.</p>
@@ -1796,8 +1845,13 @@ function drawLinkModal(q) {
 }
 
 /* ---------------- detail window ---------------- */
-function openModal(html, cls = "") { const d = $("#dlg"); d.className = "dlg " + cls; d.innerHTML = html; $("#modal").classList.add("open"); d.scrollTop = 0; }
-function closeModal() { $("#modal").classList.remove("open"); }
+function openModal(html, cls = "") { const d = $("#dlg"); d.className = "dlg " + cls; d.innerHTML = html; const m = $("#modal"); if (!m.classList.contains("open") && !DLG) { DLG = true; try { history.pushState({dlg: 1}, ""); } catch (e) {} } m.classList.add("open"); d.scrollTop = 0; }
+/* an open window is its own step in the history, so the phone's Back button closes it instead of leaving the page */
+let DLG = false;
+const inDlg = () => !!(history.state && history.state.dlg);
+function closeModal() { const m = $("#modal"); if (!m.classList.contains("open")) return; m.classList.remove("open"); if (DLG) { DLG = false; if (inDlg()) history.back(); } }
+window.addEventListener("popstate", () => { if (DLG && !inDlg()) { DLG = false; $("#modal").classList.remove("open"); } });
+if (inDlg()) history.back();
 function paras(list) {
   return (list || []).map(p => { const t = String(p).trim(); if (!t) return ""; if (/^[A-Z][\w &'-]{1,30}:$/.test(t)) return `<div class="h">${esc(t.slice(0, -1))}</div>`; if (/^\(\d+\s*\/\s*\d+\)$/.test(t)) return ""; return `<p>${esc(t)}</p>`; }).join("");
 }
@@ -1847,17 +1901,40 @@ function render() {
   const wr = h.startsWith("wrapped");
   const page = wr || h.startsWith("year") ? "year" : h.startsWith("next") ? "next" : h.startsWith("linked") ? "linked" : "timeline";
   document.querySelectorAll("#tabs a, .bnav a[data-p]").forEach(a => a.classList.toggle("on", a.dataset.p === page));
-  $("#app").innerHTML = page === "year" ? pageYear(h.split("-")[1]) : page === "next" ? pageNext() : page === "linked" ? pageLinked() : pageTimeline();
+  stripsSave();
+  $("#app").innerHTML = page === "year" ? pageYear(h.split("-")[1] || view.year) : page === "next" ? pageNext() : page === "linked" ? pageLinked() : pageTimeline();
   document.body.style.cssText = page === "year" && view.year ? yVars(view.year) : "";
-  otdFade();
+  stripsLoad();
+  if (PLACE) { const y = +PLACE.y || 0; PLACE = null; window.scrollTo(0, y); }
 
   if (wr) { if (!WR.open) openWrapped(view.year); } else if (WR.open) wrClose(true);
   document.title = wr ? `${view.year} Wrapped · Media Diary` : page === "year" ? `${view.year} in review · Media Diary` : page === "next" ? "What's next · Media Diary" : page === "linked" ? "Linked works · Media Diary" : "Media Diary";
 }
-window.addEventListener("hashchange", () => { closeModal(); render(); window.scrollTo(0, 0); });
+/* every page remembers how far down you were, and every sideways row how far along */
+const POS = {}, STRIPS = {}, STRIP_SEL = ".yrow,.mrow,.otdy,.now,.recs,.ysel,.heat";
+const pageOf = h => { h = h.replace(/^[^#]*#?\/?/, ""); return /^(wrapped|year)/.test(h) ? "year" : h.startsWith("next") ? "next" : h.startsWith("linked") ? "linked" : "timeline"; };
+const stripKey = el => el.className.split(" ").filter(c => c !== "ml" && c !== "mr").join(".") + "|" + el.childElementCount + "|" + el.textContent.slice(0, 80);
+function stripsSave() { document.querySelectorAll(STRIP_SEL).forEach(el => { STRIPS[stripKey(el)] = el.scrollLeft; }); }
+function stripsLoad() { document.querySelectorAll(STRIP_SEL).forEach(el => { const x = STRIPS[stripKey(el)]; if (x) el.scrollLeft = x; }); otdFade(); }
+try { history.scrollRestoration = "manual"; } catch (e) {}
+window.addEventListener("hashchange", e => {
+  const from = pageOf(new URL(e.oldURL).hash), to = pageOf(location.hash), y = window.scrollY;
+  const wrap = /#wrapped/.test(e.oldURL + location.hash);
+  POS[from] = y; DLG = false; $("#modal").classList.remove("open");
+  if (from === "year" && /^#year$/.test(location.hash)) view.year = null;
+  render();
+  window.scrollTo(0, from === to ? (wrap ? y : 0) : POS[to] || 0);
+});
+/* leaving for one of the diaries and coming back lands in the same spot */
+window.addEventListener("pagehide", () => { try { sessionStorage.setItem("media-diary-place", JSON.stringify({p: pageOf(location.hash), y: window.scrollY, f: view.f, tly: view.tly, q: view.q})); } catch (e) {} });
+let PLACE = null;
+try { const n = performance.getEntriesByType("navigation")[0]; if (n && n.type !== "navigate") PLACE = JSON.parse(sessionStorage.getItem("media-diary-place")); } catch (e) {}
+if (PLACE && PLACE.p === pageOf(location.hash)) { if (APPS[PLACE.f]) view.f = PLACE.f; if (PLACE.tly) view.tly = String(PLACE.tly); view.q = String(PLACE.q || ""); } else PLACE = null;
 document.addEventListener("change", e => { if (e.target.dataset && e.target.dataset.actChange === "calPick") { view.calM = e.target.value; render(); } });
 document.addEventListener("input", e => {
-  if (e.target.id === "q") { view.q = e.target.value; const pos = e.target.selectionStart; render(); const q = $("#q"); if (q) { q.focus(); try { q.setSelectionRange(pos, pos); } catch (x) {} } }
+  // only the part below the box is redrawn, so the keyboard stays put while you type
+  if (e.target.id === "q") { view.q = e.target.value; view.qMax = 0; stripsSave(); $("#tlbody").innerHTML = tlBody(); stripsLoad(); }
+  else if (e.target.id === "lq") { view.lq = e.target.value; $("#lgbody").innerHTML = lgBody(); }
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") closeModal();
@@ -1877,7 +1954,7 @@ async function doSignin() {
 document.addEventListener("click", async e => {
   const a = e.target.closest("[data-act]"); if (!a) return;
   const act = a.dataset.act;
-  if (a.tagName === "A" && !a.getAttribute("href")) e.preventDefault();
+  if (a.tagName === "A" && (!a.getAttribute("href") || a.getAttribute("href") === "#")) e.preventDefault();
   if (act === "open") detail(EV[+a.dataset.i]);
   else if (act === "openNow") { const n = NOW[+a.dataset.i]; if (n.app === "show") location.href = APPS.show.url + "#show-" + encodeURIComponent(n.show.id); else if (n.app === "book") detail({...n, i: -1}); else location.href = APPS.game.url; }
   else if (act === "filter") { view.f = a.dataset.f; render(); }
@@ -1904,6 +1981,7 @@ document.addEventListener("click", async e => {
       <div class="drow"><button class="btn pri" data-act="close">Close</button></div>`);
   }
   else if (act === "spanOpen") { const sp = (view.calSpans || [])[+a.dataset.k]; if (!sp) return; if (sp.now) detail({...sp.now, i: -1}); else if (sp.days && sp.days.length > 1) { const all = {...sp.it, eps: sp.days.flatMap(x => x.eps.map(e => ({...e, d: x.date}))), count: sp.eps, date: sp.e, runStart: sp.s}; detail(all); } else detail(sp.it); }
+  else if (act === "qMore") { view.qMax = (view.qMax || 100) + 200; stripsSave(); $("#tlbody").innerHTML = tlBody(); stripsLoad(); }
   else if (act === "nowAll") { view.nowAll = !view.nowAll; render(); }
   else if (act === "yearCard") yearCard(+a.dataset.y);
   else if (act === "shareCard") { try { await navigator.share({files: [window.__card], title: "My year in review"}); } catch (x) {} }
@@ -1921,8 +1999,10 @@ document.addEventListener("click", async e => {
     closeModal(); await saveLinks(); render(); toastMsg("Link saved");
   }
   else if (act === "linkDelete") { LINKS.links = LINKS.links.filter(x => x.id !== view.linkId); closeModal(); await saveLinks(); render(); }
-  else if (act === "linkHide") { LINKS.hidden.push(a.dataset.k); await saveLinks(); render(); }
-  else if (act === "linkUnhide") { LINKS.hidden = []; await saveLinks(); render(); }
+  else if (act === "linkHide") { const k = a.dataset.k; if (!LINKS.hidden.includes(k)) LINKS.hidden.push(k); render(); toastMsg("Link hidden", () => linkBack(k)); await saveLinks(); }
+  else if (act === "linkBack") await linkBack(a.dataset.k);
+  else if (act === "linkUnhide") { view.lgHid = !view.lgHid; render(); }
+  else if (act === "lgF") { view.lgF = a.dataset.f; render(); }
   else if (act === "close") closeModal();
   else if (act === "signin") signInModal();
   else if (act === "doSignin") doSignin();
